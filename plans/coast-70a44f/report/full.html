@@ -1,0 +1,348 @@
+<!doctype html><html lang="en"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coast Functional Fitness: Your next 6 months</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Layout: a research-report column. Numbered findings, each with evidence, a numbered figure, recommendation and plan link. GymGrow dark brand, one look on purpose. */
+:root{
+  --bg:#121417; --card:#1B1D21; --line:#2E3238; --fg:#F4F5F6; --body:#B5BAC2; --muted:#8B919B;
+  --yel:#F4F262; --grn:#74ED94; --red:#F28B82;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--body);font-family:var(--font);font-size:17px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:880px;margin:0 auto;padding-block:48px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{color:var(--fg);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(32px,6vw,46px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,4vw,30px);font-weight:700;letter-spacing:-.01em}
+h3{font-size:clamp(20px,3vw,24px);font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.label{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.yel{color:var(--yel)} .grn{color:var(--grn)} .red{color:var(--red)} strong{color:var(--fg);font-weight:600}
+.mono{font-family:var(--mono)}
+section{display:flex;flex-direction:column;gap:20px}
+.lead{font-size:19px;color:var(--fg);max-width:68ch}
+header{display:flex;flex-direction:column;gap:16px;border-bottom:1px solid var(--line);padding-bottom:32px}
+.meta{display:flex;flex-wrap:wrap;gap:12px 32px;font-size:15px}
+.meta div{display:flex;flex-direction:column;gap:2px}
+.meta b{color:var(--fg);font-weight:600}
+/* tables */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--mono);color:var(--muted);font-weight:500;font-size:12px;text-transform:uppercase;letter-spacing:.08em;background:var(--card)}
+td{color:var(--body)} td.m{color:var(--yel);font-weight:700;white-space:nowrap} td.n{color:var(--fg);font-weight:600;white-space:nowrap}
+td.id{font-family:var(--mono);color:var(--yel);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+/* findings */
+.finding{border-top:1px solid var(--line);padding-top:32px;display:flex;flex-direction:column;gap:18px}
+.fno{font-family:var(--mono);font-size:13px;color:var(--yel);letter-spacing:.06em}
+.block{display:grid;grid-template-columns:200px 1fr;gap:8px 24px}
+.block>.label{padding-top:4px}
+.block>div{min-width:0;display:flex;flex-direction:column;gap:10px}
+.block.rec>div{color:var(--fg)}
+.fit{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--yel);border-radius:6px;padding:12px 16px;color:var(--fg)}
+ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+li::marker{color:var(--muted)}
+.rec li::marker{color:var(--grn)}
+.src{font-family:var(--mono);font-size:12px;color:var(--muted);line-height:1.5}
+.cost{background:#24221A;border:1px solid #4A4724;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;color:var(--fg);font-size:17px}
+.cost .label{color:var(--yel)}
+.phase{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px;display:flex;flex-direction:column;gap:18px}
+.phead{display:flex;flex-direction:column;gap:8px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.pm{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0;color:var(--fg);font-size:16px;background:var(--bg)}
+.pm.res{border-color:var(--grn)} .pm.res .label{color:var(--grn)}
+.phase .block{grid-template-columns:180px 1fr}
+@media (max-width:600px){ .phase{padding:16px} .phase .block{grid-template-columns:1fr} }
+.why{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line);padding-top:18px}
+.why>.label{color:var(--yel)}
+.why .finding{border-top:1px dashed var(--line);padding-top:22px;margin-top:18px}
+.why .finding:first-of-type{border-top:0;margin-top:8px;padding-top:0}
+.planhd{border-top:1px solid var(--line);padding-top:18px}
+.planhd .label{color:var(--grn)}
+/* figures */
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+figcaption{font-size:14px;color:var(--muted);line-height:1.5}
+figcaption b{font-family:var(--mono);color:var(--fg);font-weight:500}
+.chart{overflow-x:auto}
+.chart svg{display:block;width:100%;height:auto}
+.chart.wide svg{min-width:560px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:15px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:22px;height:0;border-top:4px solid var(--yel)} .sw.t{border-top:3px dashed var(--muted)}
+.callout{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.callout>div{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.callout .n{font-family:var(--mono);font-size:28px;font-weight:600;color:var(--fg);line-height:1.1}
+.callout .d{font-size:14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.opt.rec{border-color:var(--yel)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 28px}
+.cols>div{min-width:0;display:flex;flex-direction:column;gap:6px}
+.asks{counter-reset:a;list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px}
+.asks li{counter-increment:a;display:grid;grid-template-columns:30px 1fr;gap:10px;color:var(--fg)}
+.asks li::before{content:counter(a) ".";color:var(--yel);font-weight:700;font-family:var(--mono)}
+footer{border-top:1px solid var(--line);padding-top:24px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+@media (max-width:600px){ .block{grid-template-columns:1fr} body{font-size:16px} }
+
+/* v2: training-plan page. Phase 1 zoomed in; detail behind collapsibles. */
+.hero{display:flex;flex-direction:column;gap:20px;border-bottom:1px solid var(--line);padding-bottom:36px}
+.hero h1 em{font-style:normal;color:var(--yel)}
+.track{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column;gap:10px}
+.track svg{display:block;width:100%;height:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.tile .big{font-family:var(--mono);font-size:26px;font-weight:600;color:var(--fg);line-height:1.15}
+.tile .big .to{color:var(--muted);font-weight:400;padding:0 4px}
+.tile .big .g{color:var(--yel)}
+.tile p{font-size:14px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--card)}
+details>summary{list-style:none;cursor:pointer;padding:16px 18px;display:flex;align-items:center;gap:14px;color:var(--fg);font-weight:600}
+details>summary::-webkit-details-marker{display:none}
+.chev{margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(-135deg)}
+details>summary:focus-visible{outline:2px solid var(--yel);outline-offset:2px;border-radius:12px}
+.fb{padding:4px 18px 20px;display:flex;flex-direction:column;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+.fd .fno{font-family:var(--mono);color:var(--yel);font-size:14px;flex:none}
+.fd .ft{flex:1;min-width:0}
+.tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 9px;flex:none;white-space:nowrap}
+.tag{align-self:center;line-height:1.4}
+.tag.p1{color:var(--bg);background:var(--yel);border-color:var(--yel)}
+.stack{display:flex;flex-direction:column;gap:10px}
+.fb .block{grid-template-columns:150px 1fr}
+@media (max-width:600px){.fb .block{grid-template-columns:1fr} .tag{display:none}}
+/* roadmap */
+.road{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stop{border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card);position:relative;min-width:0}
+.stop.now{border:2px solid var(--yel);background:#1F2014}
+.stop .pn{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.stop.now .pn{color:var(--yel)}
+.stop h3{font-size:18px}
+.stop p{font-size:14px}
+.bar{height:6px;border-radius:99px;background:var(--line)}
+.stop.now .bar{background:var(--yel)}
+@media (max-width:760px){.road{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.road{grid-template-columns:1fr}}
+/* phase 1 */
+.ph1{border:2px solid var(--yel);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:22px;background:linear-gradient(180deg,#1C1D14 0,var(--bg) 320px)}
+@media (max-width:600px){.ph1{padding:16px}}
+.gauge{display:flex;flex-direction:column;gap:8px}
+.gauge svg{display:block;width:100%;height:auto}
+.weeks{display:flex;flex-direction:column;gap:10px;position:relative}
+.wk>summary{align-items:flex-start}
+.wk .wn{font-family:var(--mono);flex:none;width:58px;display:flex;flex-direction:column;line-height:1.2}
+.wk .wn b{font-size:22px;color:var(--yel);font-weight:600}
+.wk .wn span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wk .wt{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.wk .wt small{font-weight:400;color:var(--body);font-size:15px}
+.wk .chev{margin-top:10px}
+.todo{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}
+.todo li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--fg)}
+.todo li::before{content:"";width:16px;height:16px;border:2px solid var(--grn);border-radius:4px;margin-top:4px}
+.done{background:var(--bg);border:1px solid var(--line);border-left:3px solid var(--grn);border-radius:8px;padding:10px 14px;font-size:15px}
+.bet{background:#24221A;border:1px solid #4A4724;border-left:3px solid var(--yel);border-radius:8px;padding:10px 14px;font-size:15px;color:var(--fg);display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.bet b{color:var(--yel)}
+sup.ref{font-size:.6em;line-height:0;vertical-align:super;margin-left:1px}
+sup.ref a{color:var(--yel);text-decoration:none;font-family:var(--mono)}
+.refs{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;font-size:13px}
+.refs li::marker{color:var(--yel);font-family:var(--mono)}
+.done b{color:var(--grn);font-weight:600}
+.trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.trio>div{border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.trio .label{color:var(--grn)}
+.trio ul{font-size:15px}
+.quote{font-size:19px;color:var(--fg);border-left:3px solid var(--yel);padding:4px 0 4px 18px;max-width:64ch}
+.later .fb p{font-size:16px}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;font-size:15px}
+.kv dt{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding-top:3px}
+.kv dd{margin:0;color:var(--fg)}
+@media (max-width:600px){.kv{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div class="wrap">
+
+<header class="hero">
+  <span class="label">GymGrow · Your next 6 months · Coast Functional Fitness</span>
+  <h1>Kevin, here are the <em>8 things</em> standing between Coast and 102 members</h1>
+  <p class="lead">I went through your starting-numbers answers of 25 November, Lewis's catch-up with you on 24 November, your Slack channel, your Grow Sales numbers, your ads since they went live on 30 October, and your Instagram. This report is the evidence behind <a href="../" style="color:var(--yel)">Your next 6 weeks</a>: what's working, what's holding Coast back, and which part of the plan fixes each one.</p>
+  <div class="track"><svg viewBox="0 0 800 120" role="img" aria-label="Members: 82 today, 102 by the end of May, 120 in 12 months">
+<g font-family="Inter, system-ui, sans-serif">
+<rect x="20" y="52" width="760" height="14" rx="7" fill="#2E3238"/>
+<rect x="20" y="52" width="506" height="14" rx="7" fill="#F4F5F6"/>
+<rect x="526" y="52" width="123" height="14" fill="#F4F262"/>
+<line x1="526" y1="40" x2="526" y2="78" stroke="#F4F5F6" stroke-width="2"/>
+<line x1="649" y1="40" x2="649" y2="78" stroke="#F4F262" stroke-width="2"/>
+<line x1="760" y1="40" x2="760" y2="78" stroke="#8B919B" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="526" y="30" text-anchor="middle" fill="#F4F5F6" font-size="20" font-weight="800">82</text>
+<text x="649" y="30" text-anchor="middle" fill="#F4F262" font-size="20" font-weight="800">102</text>
+<text x="752" y="30" text-anchor="end" fill="#8B919B" font-size="20" font-weight="800">120</text>
+<text x="526" y="100" text-anchor="middle" fill="#B5BAC2" font-size="14">Today</text>
+<text x="649" y="100" text-anchor="middle" fill="#F4F262" font-size="14">31 May</text>
+<text x="752" y="100" text-anchor="end" fill="#8B919B" font-size="14">In 12 months</text>
+</g></svg></div>
+</header>
+
+<section>
+  <h2>Where you are, and where you want to be</h2>
+  <p>"Members" here means adults paying for your Unlimited membership at £69 a month. People on your intro programme come on top.</p>
+  <div class="tiles">
+    <div class="tile"><span class="label">Members</span><span class="big">82<span class="to">→</span><span class="g">102</span></span><p>By 31 May: your 6-month goal of 20 more. Your 12-month goal is 120.</p></div>
+    <div class="tile"><span class="label">MRR</span><span class="big" style="font-size:20px">£5,658<span class="to">→</span><span class="g">£7,038</span></span><p>MRR (monthly recurring revenue): 82 members × £69. 20 more members × £69 = £1,380 more MRR, close to the £7k you wrote for 6 months.</p></div>
+    <div class="tile"><span class="label">Your hours</span><span class="big" style="font-size:20px">50 to 60+<span class="to">→</span><span class="g">Fewer, set together</span></span><p>A week, by your guess. Only 10 to 15 are coaching. Your big goal is to run Coast from somewhere warm.</p></div>
+    <div class="tile"><span class="label">Members leaving</span><span class="big" style="font-size:20px">About 2%<span class="to">→</span><span class="g">Hold it</span></span><p>A month. 5 left in the last 3 months out of about 80. Under 3% is the best band we see, so we hold it there.</p></div>
+    <div class="tile"><span class="label">Lead to booking</span><span class="big">0%<span class="to">→</span><span class="g">30%</span></span><p>Lead to booking: the share of new leads who book a consultation. 0 of 33 ad leads since 30 October. 30% is the share we aim for.</p></div>
+    <div class="tile"><span class="label">Show rate</span><span class="big" style="font-size:20px">Not counted<span class="to">→</span><span class="g">50% or more</span></span><p>Show rate: of booked consultations, the share where the person turns up. No ad lead has booked yet.</p></div>
+    <div class="tile"><span class="label">Close rate</span><span class="big" style="font-size:20px">2 of 2<span class="to">→</span><span class="g">Hold 50% or more</span></span><p>Close rate: of the people who came to a consultation, the share who signed up. Last month 2 came and 2 joined, from your answers.</p></div>
+    <div class="tile"><span class="label">Intro to recurring</span><span class="big" style="font-size:20px">All<span class="to">→</span><span class="g">Hold 75% or more</span></span><p>Intro to recurring: of the people who finished your £99 intro programme, the share who went onto a membership. You wrote "all of them" for the last 3 months.</p></div>
+  </div>
+  <details><summary>How I worked out 102 by 31 May<span class="chev" aria-hidden="true"></span></summary><div class="fb"><figure>
+    <div class="legend"><span><i class="sw"></i><strong>The plan</strong></span><span><i class="sw t"></i>If nothing changes</span></div>
+    <div class="chart wide">
+    <svg viewBox="0 0 800 320" role="img" aria-label="Members at each month end: the plan rises from 82 to 102 by May; if nothing changes, about 92.">
+      <g font-family="Inter, system-ui, sans-serif" font-size="13" fill="#8B919B">
+        <g stroke="#2E3238" stroke-width="1">
+          <line x1="70" y1="82" x2="760" y2="82"/><line x1="70" y1="166" x2="760" y2="166"/><line x1="70" y1="250" x2="760" y2="250"/>
+        </g>
+        <line x1="70" y1="65" x2="760" y2="65" stroke="#8B919B" stroke-width="1" stroke-dasharray="3 4"/>
+        <text x="64" y="61" text-anchor="end" fill="#F4F5F6">102 goal</text>
+        <text x="64" y="90" text-anchor="end">100</text><text x="64" y="170" text-anchor="end">90</text><text x="64" y="254" text-anchor="end">80</text>
+        <g fill="#B5BAC2" text-anchor="middle" font-size="14">
+          <text x="90" y="304">Today</text><text x="200" y="304">Dec</text><text x="310" y="304">Jan</text><text x="420" y="304">Feb</text><text x="530" y="304">Mar</text><text x="640" y="304">Apr</text><text x="750" y="304">May</text>
+        </g>
+        <polyline fill="none" stroke="#8B919B" stroke-width="3" stroke-dasharray="6 5" points="90,233 200,216 310,208 420,191 530,174 640,166 750,149"/>
+        <text x="750" y="176" text-anchor="middle" fill="#8B919B" font-size="14">92</text>
+        <polyline fill="none" stroke="#F4F262" stroke-width="4" stroke-linejoin="round" points="90,233 200,216 310,183 420,149 530,124 640,99 750,65"/>
+        <g fill="#F4F262"><circle cx="90" cy="233" r="6" fill="#F4F5F6"/><circle cx="200" cy="216" r="5"/><circle cx="310" cy="183" r="5"/><circle cx="420" cy="149" r="5"/><circle cx="530" cy="124" r="5"/><circle cx="640" cy="99" r="5"/><circle cx="750" cy="65" r="6"/></g>
+        <text x="90" y="220" text-anchor="middle" fill="#F4F5F6" font-weight="700" font-size="14">82</text>
+        <text x="200" y="203" text-anchor="middle" fill="#F4F262" font-weight="700" font-size="14">84</text>
+        <text x="310" y="170" text-anchor="middle" fill="#F4F262" font-weight="700" font-size="14">88</text>
+        <text x="420" y="136" text-anchor="middle" fill="#F4F262" font-weight="700" font-size="14">92</text>
+        <text x="530" y="111" text-anchor="middle" fill="#F4F262" font-weight="700" font-size="14">95</text>
+        <text x="640" y="86" text-anchor="middle" fill="#F4F262" font-weight="700" font-size="14">98</text>
+        <text x="750" y="50" text-anchor="middle" fill="#F4F262" font-weight="800" font-size="18">102</text>
+      </g>
+    </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Members at the end of each month. The yellow line is the plan. The grey line is what happens if the last 3 months carry on.</figcaption>
+  </figure>
+  <div class="tbl"><table>
+    <thead><tr><th>Month</th><th>Joining</th><th>Leaving</th><th>Leaving, % of members</th><th>Members at month end</th></tr></thead>
+    <tbody>
+      <tr><td class="m">December</td><td>4</td><td>2</td><td>2.4%</td><td class="n">84</td></tr>
+      <tr><td class="m">January</td><td>6</td><td>2</td><td>2.4%</td><td class="n">88</td></tr>
+      <tr><td class="m">February</td><td>6</td><td>2</td><td>2.3%</td><td class="n">92</td></tr>
+      <tr><td class="m">March</td><td>5</td><td>2</td><td>2.2%</td><td class="n">95</td></tr>
+      <tr><td class="m">April</td><td>5</td><td>2</td><td>2.1%</td><td class="n">98</td></tr>
+      <tr><td class="m">May</td><td>6</td><td>2</td><td>2.0%</td><td class="n grn">102</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Today: 82 members on Unlimited at £69, from your answers on 25 Nov 2026. Leaving: 2 a month, about what you have now (5 in the last 3 months).</p>
+  <p class="src">If nothing changes: 10 joined and 5 left in the last 3 months, so about 5 more members every 3 months. 82 + 10 = about 92 by 31 May.</p>
+  <p class="src">What 5 to 6 joining a month takes: about 2 a month already come from walk-ins and people you know (6 in 3 months). The other 3 to 4 come from your ads. Your ads bring about 33 leads a month. At 30% booking, half turning up and half joining, that's about 2 to 3 members a month (33 × 30% × 50% × 50% = 2.5), so January's 6 also leans on your quiet classes and members bringing friends.</p>
+  <p class="src">Money: 20 more members × £69 = £1,380 more MRR, taking it from £5,658 to £7,038. Plan figures are targets, not forecasts.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>When, roughly</th><th>What we're working on</th><th>The numbers that tell us it's working</th><th>Members at the end</th></tr></thead>
+    <tbody>
+      <tr><td class="m">First 6 weeks<br>(Dec to mid Jan)</td><td><strong>Stage 1:</strong> a person speaks to every ad lead within a working day, leads get a fair chance before they're closed, a call that books consultations, ads that name a real problem, and Instagram without the sales post.</td><td>Leads hearing from a person within a working day: 8 of 33 → all. Lead to booking: 0% → 30%.</td><td class="n">82 → 88 by 31 Jan</td></tr>
+      <tr><td class="m">Months 3 to 6<br>(about Feb to May)</td><td><strong>Stage 2:</strong> fill your quiet classes, and a monthly P&amp;L.<br><strong>Stage 3:</strong> hand over coaching and upkeep, so your hours come down.<br><strong>Stage 4:</strong> members bring friends and PT is offered at set points, then lock it in.</td><td>People in your 7am and 9:30am classes: up. Your hours a week: down. Extras income: up from £990.</td><td class="n grn">102 by 31 May</td></tr>
+    </tbody>
+  </table></div></div></details>
+</section>
+
+<section>
+  <h2>What's working, and the 8 things holding Coast back</h2>
+  <p>A lot already works. Members stay about 2.5 years, only 5 left in the last 3 months, and every member who wants to cancel speaks to a coach first. Everyone who did your £99 intro programme in the last 3 months went onto a membership, and last month 2 of 2 people you met joined. You message quiet members yourself, run member events, plan every class in writing, and post on Instagram every day, mostly showing your members. Your ads find people cheaply: 33 leads at £9.43 each. The gap is between those leads and you: none of them has booked yet. The problems sit in three places: what happens to ad leads, how the ads speak to people, and how much of the work sits with you.</p>
+  <div class="stack">
+<details class="fd" id="f1"><summary><span class="fno">01</span><span class="ft">None of your 33 ad leads has booked, while the people you meet nearly all join</span><span class="tag p1">Stage 1</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Your 6-month goal needs about 3 to 4 members a month from ads on top of walk-ins. At 30% booking, the same 33 leads a month would bring about 10 consultations, and at your close rate most of them join. Today they bring none, so £311 of ads has brought £0 of MRR.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>33 leads from your ads from 30 October to 29 November. 0 booked a consultation.</li><li>The people who reach you on Facebook or Instagram are another story: last month 2 came to an intro chat and 2 joined, and everyone on your intro programme in the last 3 months went onto a membership.</li><li>You wrote that the one thing to fix in the next 30 days is ads and new leads.</li></ul></div></div>
+    <p class="src">Source: Grow Sales and Meta ads through GymGrow, Coast Functional Fitness, 30 Oct to 30 Nov 2026; your answers, 25 Nov 2026 (questions 15, 49, 52 to 54).</p>
+  </div></details>
+<details class="fd" id="f2"><summary><span class="fno">02</span><span class="ft">Ad leads wait about a day and a half to hear from a person, and 13 never did</span><span class="tag p1">Stage 1</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Ad leads cool off within hours. A lead who waits 35 hours, or never hears from you, rarely books. Every one of them is ad money spent for nothing.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>Every lead got the automatic text within about a minute.</li><li>20 of 33 got a message from a person. 8 heard within a day, and the middle wait was about 35 hours. 12 waited more than a day.</li><li>13 of 33 have no call or message from a person logged at all.</li><li>No calls are logged in Grow Sales. 35 messages are.</li><li>You reply to people who message you on Facebook or Instagram within the hour, and spend about 2 hours a week on sales.</li></ul></div></div>
+    <p class="src">Source: Grow Sales, 30 Oct to 30 Nov 2026; your answers, 25 Nov 2026 (questions 43, 50 and 51). If you've been calling from your own phone, those calls don't show here; tell me and I'll take it into account.</p>
+  </div></details>
+<details class="fd" id="f3"><summary><span class="fno">03</span><span class="ft">26 leads are closed as "not interested", 9 of them without a word from a person</span><span class="tag p1">Stage 1</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Those 9 leads are already paid for. And with no reasons noted, we can't see what puts people off, so we can't fix the ads or the call.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>26 of 33 leads are marked "not interested". 9 of those had no call or message from a person first.</li><li>None of the 26 has a reason noted.</li><li>6 leads are still open with no booking (30 November).</li><li>You wrote that follow-up on people who don't book is usually no more than a week.</li></ul></div></div>
+    <p class="src">Source: Grow Sales, 30 Oct to 30 Nov 2026; your answers, 25 Nov 2026 (question 56).</p>
+  </div></details>
+<details class="fd" id="f4"><summary><span class="fno">04</span><span class="ft">Your ads say who and where, but not what problem you solve</span><span class="tag p1">Stage 1</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>An ad that names a problem brings people who want to talk about it, so more of them book. With one ad doing most of the work, leads will drop when it wears out.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>Every headline is who plus where, for example "Train with Coast in South Ayrshire" and "Meet your South Ayrshire coach". None names a problem.</li><li>"Men · Coach portrait" brought 22 of your 33 leads, at £8.16 each.</li><li>Your two women's ads brought 10 leads at £8.67 and are now switched off, so all new leads come from the men's ads.</li><li>£311 spent so far, at about £70 a week.</li></ul></div></div>
+    <p class="src">Source: Meta ads through GymGrow, Coast Functional Fitness, 30 Oct to 30 Nov 2026.</p>
+  </div></details>
+<details class="fd" id="f5"><summary><span class="fno">05</span><span class="ft">Your Instagram is strong, but one day a week is a sales post</span><span class="tag p1">Stage 1</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Small, but easy to fix. Most people check your Instagram before they book. Organic posts work best when they build trust, show your values and show what training at Coast is like, so people want to come in. Selling is the ads' job.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>1,374 followers. 12 posts from 17 to 29 November, most of them videos from inside the gym.</li><li>You wrote that most posts show your members, and you have a plan for every day of the week.</li><li>Friday in that plan is "Sales/Membership".</li></ul></div></div>
+    <p class="src">Source: Instagram @coastfunctionalfitness, checked 30 Nov 2026; your answers, 25 Nov 2026 (questions 66 to 70). I haven't checked your website or Facebook page yet.</p>
+  </div></details>
+<details class="fd" id="f6"><summary><span class="fno">06</span><span class="ft">Your 7am and 9:30am classes have room for more members</span><span class="tag p2">Stage 2</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>20 more members need somewhere to train. Your 6am class is full and 5:30pm nearly is, so new members need to go into the quieter classes without adding any.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>19 classes a week, capped at 12.</li><li>6am is usually full, and 5:30pm has 8 to 12.</li><li>7am has 3 to 5, and 9:30am has 5 to 8.</li></ul></div></div>
+    <p class="src">Source: your answers, 25 Nov 2026 (questions 57 and 58).</p>
+  </div></details>
+<details class="fd" id="f7"><summary><span class="fno">07</span><span class="ft">You work 50 to 60+ hours a week, and most of it isn't coaching</span><span class="tag p3">Stage 3</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Your big goal is to run Coast remotely. While upkeep, cleaning and admin sit with you, the gym can't run without you.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>About 50 to 60+ hours a week, by your guess: 10 to 15 coaching, 10 admin, 6 cleaning, 15 to 20+ maintenance, 5+ other.</li><li>Gemma coaches 4 hours a week and Calum 7. Your wage bill is £550 a month.</li><li>Some of your main tasks are written down. You'd hand over coaching first.</li><li>If you were away for 2 weeks, systems and loading the programming would go wrong.</li></ul></div></div>
+    <p class="src">Source: your answers, 25 Nov 2026 (questions 42 and 45 to 61).</p>
+  </div></details>
+<details class="fd" id="f8"><summary><span class="fno">08</span><span class="ft">There's no monthly P&amp;L, so profit is a guess</span><span class="tag p2">Stage 2</span><span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <div class="cost"><span class="label">What this costs your goal</span><p>Your 6-month goal includes higher income for you and your partner. Without a monthly P&amp;L (profit and loss), we can't see whether a month made money, or what to change.</p></div>
+    <div class="block"><span class="label">Evidence</span><div><ul><li>You don't do a monthly P&amp;L.</li><li>Your costs are £3,669 a month before your pay, including £500 for GymGrow. You pay yourself £1,500.</li><li>Last month's income, from your answers, was about £6,648: £5,658 MRR plus £840 PT plus £150 strength programme. That leaves about £1,479 after your pay, roughly 22%. Our target is 20% profit after all costs, your pay included.</li><li>Your yearly revenue guess of £65,000 to £70,000 is about £5,400 to £5,800 a month, lower than last month. A P&amp;L will show which is right.</li></ul></div></div>
+    <p class="src">Source: your answers, 25 Nov 2026 (questions 18 to 20 and 36 to 41). £5,658 + £840 + £150 = £6,648. £6,648 − £3,669 − £1,500 = £1,479. Estimates until we see your P&amp;L.</p>
+  </div></details>
+  </div>
+</section>
+
+<section>
+  <h2>Your roadmap</h2>
+  <p class="quote">You'd get a new member moving well before you load the bar. First your ad leads become members, through a call within a day and a call that books them in. Then the classes fill and you can see your profit. Then you hand over the work that keeps you in the building.</p>
+  <div class="road">
+    <div class="stop now"><div class="bar"></div><span class="pn">Stage 1 · Now</span><h3>Turn your ad leads into members</h3><p>Fixes: leads not booking, leads waiting, leads closed early, ads, the Friday post</p></div>
+    <div class="stop"><div class="bar"></div><span class="pn">Stage 2</span><h3>Fill your classes and see your profit</h3><p>Fixes: quiet 7am and 9:30am classes, no P&amp;L</p></div>
+    <div class="stop"><div class="bar"></div><span class="pn">Stage 3</span><h3>Hand over the work</h3><p>Fixes: 50 to 60+ hours, most of it not coaching</p></div>
+    <div class="stop"><div class="bar"></div><span class="pn">Stage 4</span><h3>Lock it in, and set your next goal</h3><p>Builds on: everything before it, towards 120 members and running Coast remotely</p></div>
+  </div>
+  <p>Every step, with what to do, the number we track each week and what happens if it doesn't move, is in <a href="../" style="color:var(--yel)">Your next 6 weeks</a>.</p>
+  <p>Each step also leaves a routine behind, such as a call to every new lead within a working day and a call before every consultation. From now on, these are how Coast runs, so the numbers hold after the plan ends. The full list is under "Habits that keep going" in your plan.</p>
+  <!-- PLATFORM ROUTINES LINE: remove the hidden attribute once Routines is live for clients -->
+  <p class="src" hidden>Every routine is added to your Routines in the platform, so it's tracked for you each week.</p>
+</section>
+
+<section>
+  <h2>Who calls your leads</h2>
+  <p>You run your sales yourself, and nobody runs ads without someone calling every lead within a working day. The plan starts with you calling at set times around your coaching. If that doesn't fit your week, a GymGrow setter can call your leads and book them in with you, from £247 a month. We can talk it through on your call.</p>
+</section>
+
+<section>
+  <h2>What I need from you this week</h2>
+  <ol class="asks">
+    <li>For your 6-month goal you wrote 7k, 1k and 5k+. Which is revenue, which is profit and which is your pay? Same for the 12-month numbers.</li>
+    <li>Have you been calling ad leads from your own phone? If so, tell me roughly how many, and make the next calls from Grow Sales.</li>
+    <li>Where did your 6 new members in the last 3 months come from? You wrote walk-ins and partners, but also that you have no partnerships right now.</li>
+    <li>Send me your Google Business profile link.</li>
+  </ol>
+  <details><summary>What I'll measure next<span class="chev" aria-hidden="true"></span></summary><div class="fb">
+    <ul><li>Your real monthly revenue and profit, once your first P&amp;L is in.</li><li>Your Google reviews: how many, and how recent.</li><li>Show rate and close rate on ad leads, once they start booking and every outcome is marked.</li><li>Your website and Facebook page: you wrote that booking on the website takes minutes and brought no enquiries last month.</li></ul>
+  </div></details>
+</section>
+
+<section>
+  <h2>How we work together</h2>
+  <p>You do each step yourself. Each step in the platform tells you what to do and gives you the template. You build it and bring it to the group call named on the step, where a GymGrow coach checks it with you. Every Monday your numbers are checked, and if one hasn't moved in 2 weeks, you'll hear about it in your Slack channel, so we can change how you're doing it.</p>
+</section>
+
+<footer>
+  <span class="label">Where every number comes from</span>
+  <p>Your starting-numbers answers, dated 25 November 2026. Lewis's message in your Slack channel after your catch-up, 24 November 2026. Grow Sales, Coast Functional Fitness, 30 October to 30 November 2026. Meta ads through GymGrow, 30 October to 30 November 2026. Instagram @coastfunctionalfitness, checked 30 November 2026. Your members are in Wodify, which I can't see, so member numbers come from your answers. Plan figures are targets, not forecasts.</p>
+  <p>Prepared by Lewis Clare, GymGrow, 30 November 2026.</p>
+</footer>
+</div>
+</body></html>

@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RESTORE Postnatal Pilates | Mpowered Fitness</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="RESTORE: a 6 week postnatal Pilates course in Bredbury, Stockport. Bring your baby. 6 classes for £60, starting Monday 4 or Thursday 7 January.">
+<meta name="theme-color" content="#F6F4EB">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500&display=swap">
+<!--
+  DRAFT for Tara's review, then Marianna's approval. Nothing here is live until the PR is merged.
+  TO DO before launch:
+  1. Create the RESTORE lead form in GymGrow (name, phone, email, which class) and swap the stand-in form
+     below for the embed: <div data-gymgrow-form="SLUG"></div> plus <script src="https://revenueos.gymgrow.ai/embed.js" async></script>
+  2. Set the form's redirect to Marianna's GrowHQ RESTORE checkout link (not added yet: we haven't been able to open and test it).
+  3. Photos load from Marianna's current website (framerusercontent.com). Copy them into img/ before her Framer site is switched off.
+-->
+<style>
+:root{
+  --base:#F6F4EB; --paper:#FFFDF7; --sand:#EDE5D6; --ink:#1E2B2C; --soft:rgba(30,43,44,.70);
+  --teal:#3F8A91; --teal-deep:#2F6E74; --teal-mist:#DCEBEA; --line:rgba(30,43,44,.14);
+  --head:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --body:"Inter","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--base);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--head);font-weight:600;margin:0;letter-spacing:-.015em;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.hl{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--teal);color:#fff;font-family:var(--head);font-weight:600;font-size:18px;line-height:1.2;padding:18px 28px;border-radius:16px;border:0;cursor:pointer;text-decoration:none;transition:background-color .4s var(--ease),transform .3s var(--ease),box-shadow .4s var(--ease)}
+.btn:hover{background:var(--teal-deep);box-shadow:0 14px 30px -16px rgba(47,110,116,.9)}
+.btn:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+
+/* top */
+.top .wrap{padding-block:22px;display:flex;align-items:center;justify-content:space-between}
+.top img{width:150px;height:auto}
+
+/* hero */
+.hero{padding-bottom:clamp(56px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(32px,5vw,72px);align-items:start}
+.hero h1{font-size:clamp(38px,4.6vw,62px);line-height:1.04;margin-top:clamp(10px,3vw,40px)}
+.hero .sub{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:36ch;margin-top:22px}
+.who{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:15px;color:var(--soft)}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 20%}
+.who b{color:var(--ink);font-weight:500}
+.photo{position:relative;margin-top:36px}
+.photo .frame{border-radius:28px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 40px 70px -45px rgba(30,43,44,.55)}
+.photo .frame img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.photo .note{position:absolute;right:-8px;bottom:-22px;background:var(--paper);border-radius:16px;padding:12px 16px;font-size:14px;line-height:1.35;box-shadow:0 18px 40px -24px rgba(30,43,44,.5);max-width:220px}
+.photo .note b{font-family:var(--head);font-weight:600;display:block;font-size:15px}
+
+/* booking card */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,3vw,36px);box-shadow:0 40px 80px -50px rgba(30,43,44,.45);display:flex;flex-direction:column;gap:20px;min-width:0}
+.card h2{font-size:clamp(26px,2.4vw,32px);line-height:1.1}
+.facts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;font-size:16px}
+.facts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:baseline}
+.facts li::before{content:"";width:10px;height:10px;border-radius:50%;border:2px solid var(--teal);transform:translateY(-1px)}
+.facts b{font-weight:500}
+.form-slot form{display:flex;flex-direction:column;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px;border:0;padding:0;margin:0;min-width:0}
+.field label,.field legend{font-size:14px;color:var(--soft);padding:0}
+.field input[type=text],.field input[type=email],.field input[type=tel]{font:inherit;font-size:17px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;transition:border-color .3s}
+.field input:focus{outline:none;border-color:var(--teal)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.days{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.day{position:relative}
+.day input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.day span{display:block;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.35;transition:border-color .3s,background-color .3s}
+.day span b{display:block;font-family:var(--head);font-weight:600;font-size:16px}
+.day input:checked+span{border-color:var(--teal);background:var(--teal-mist)}
+.day input:focus-visible+span{outline:3px solid var(--teal);outline-offset:2px}
+.form-slot .btn{width:100%;margin-top:4px}
+.small{font-size:14px;color:var(--soft);text-align:center}
+.done{display:none;flex-direction:column;gap:10px;padding-block:8px}
+.done h3{font-size:28px;line-height:1.1}
+.form-slot.sent form{display:none}
+.form-slot.sent .done{display:flex}
+.bad{border-color:#C0563B!important}
+
+/* sound familiar */
+.familiar{background:var(--paper);padding-block:clamp(70px,9vw,120px)}
+.familiar .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:start}
+.familiar h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1}
+.moments{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.moments li{padding:20px 0;border-bottom:1px solid var(--line);font-size:19px}
+.moments li:first-child{border-top:1px solid var(--line)}
+.familiar .after{margin-top:26px;color:var(--soft);max-width:46ch}
+.familiar q{font-family:var(--head);font-weight:600;font-size:clamp(22px,2vw,26px);line-height:1.3;display:block;margin-top:28px;quotes:"“" "”"}
+
+/* six weeks */
+.six{padding-block:clamp(80px,10vw,140px)}
+.six .head{text-align:center;max-width:720px;margin:0 auto clamp(46px,6vw,70px)}
+.six h2{font-size:clamp(34px,4.4vw,56px);line-height:1.06}
+.six .head p{color:var(--soft);margin-top:16px}
+.dots{display:flex;justify-content:center;gap:clamp(14px,3vw,34px);margin-bottom:clamp(40px,5vw,60px)}
+.dot{width:clamp(34px,5vw,54px);aspect-ratio:1;border-radius:50%;border:2px solid var(--teal);display:grid;place-items:center;font-family:var(--head);font-weight:600;font-size:clamp(14px,1.6vw,18px);color:var(--teal);transition:background-color .9s var(--ease),color .9s var(--ease),transform .9s var(--ease)}
+.dot.on{background:var(--teal);color:#fff}
+.dot.now{animation:breathe 3.2s var(--ease) infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+.stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.stage{display:flex;flex-direction:column;gap:10px;opacity:.45;transition:opacity .9s var(--ease)}
+.stage.on{opacity:1}
+.stage .when{font-family:var(--head);font-weight:600;font-size:14px;color:var(--teal);letter-spacing:.02em}
+.stage h3{font-size:22px;line-height:1.2}
+.stage p{font-size:16px;color:var(--soft)}
+
+/* each class */
+.each{background:var(--sand);padding-block:clamp(70px,9vw,120px)}
+.each .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.each h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin-bottom:24px}
+.each ul{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:12px}
+.each li::marker{color:var(--teal)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pair img{border-radius:22px;aspect-ratio:3/4;object-fit:cover;width:100%}
+.pair img:last-child{margin-top:44px}
+
+/* marianna */
+.meet{padding-block:clamp(70px,9vw,120px)}
+.meet .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,80px);align-items:center}
+.meet img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;width:100%}
+.meet h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin-bottom:20px}
+.meet p+p{margin-top:16px}
+.meet p{color:var(--soft);max-width:52ch}
+
+/* voices */
+.voices{background:var(--paper);padding-block:clamp(70px,9vw,120px)}
+.voices h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;text-align:center;margin-bottom:clamp(36px,5vw,56px)}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,48px)}
+.quotes figure{margin:0;display:flex;flex-direction:column;gap:14px}
+.quotes blockquote{margin:0;font-size:clamp(18px,1.6vw,20px);line-height:1.5}
+.quotes blockquote::before{content:"“";display:block;font-family:var(--head);font-weight:700;font-size:64px;line-height:.7;color:var(--teal);height:30px}
+.quotes figcaption{font-size:15px;color:var(--soft)}
+.quotes figcaption b{color:var(--ink);font-weight:500}
+
+/* faq */
+.faq{padding-block:clamp(70px,9vw,120px)}
+.faq .wrap{max-width:860px}
+.faq h2{font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin-bottom:26px}
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 48px 20px 0;position:relative;font-family:var(--head);font-size:clamp(18px,1.7vw,21px);font-weight:600;line-height:1.3}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-52%);font-family:var(--body);font-size:28px;color:var(--teal);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:translateY(-52%) rotate(45deg)}
+details p{padding:0 0 22px;max-width:62ch;color:var(--soft)}
+
+/* final */
+.final{background:var(--teal-mist);padding-block:clamp(80px,10vw,130px) 0}
+.final .inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:center}
+.final h2{font-size:clamp(36px,4.6vw,58px);line-height:1.05}
+.final .card h2{font-size:clamp(26px,2.4vw,32px);line-height:1.1}
+.final .lead{color:var(--soft);margin-top:18px;max-width:36ch}
+.foot{margin-top:clamp(70px,9vw,110px);border-top:1px solid var(--line);padding-block:28px 36px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 40px;font-size:14px;color:var(--soft)}
+.foot a{color:var(--ink)}
+
+/* phone bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:12px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:rgba(246,244,235,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--line);display:none;transform:translateY(110%);transition:transform .6s var(--ease)}
+.bar.show{transform:none}
+.bar .btn{width:100%;padding:16px}
+
+/* entrance */
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.hero-copy>*{animation:rise .9s var(--ease) both}
+.hero-copy>*:nth-child(2){animation-delay:.08s}.hero-copy>*:nth-child(3){animation-delay:.16s}.hero-copy>*:nth-child(4){animation-delay:.24s}
+.hero .card{animation:rise 1s .2s var(--ease) both}
+
+@media (max-width:960px){
+  .hero .wrap,.familiar .wrap,.each .wrap,.meet .wrap,.final .inner{grid-template-columns:minmax(0,1fr)}
+  .stages{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:36px}
+  .quotes{grid-template-columns:minmax(0,1fr)}
+  .meet img{max-width:420px}
+  .photo .note{right:12px}
+}
+@media (max-width:640px){
+  body{font-size:17px}
+  .top .wrap{padding-block:16px}
+  .top img{width:124px}
+  .hero h1{margin-top:4px}
+  .photo{margin-top:26px}
+  .row2,.days{grid-template-columns:minmax(0,1fr)}
+  .stages{grid-template-columns:minmax(0,1fr)}
+  .dots{gap:10px}
+  .pair img:last-child{margin-top:24px}
+  .bar{display:block}
+  .foot{padding-bottom:110px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.stage{opacity:1}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="https://www.mpowered.fitness/" aria-label="Mpowered Fitness website"><img src="https://framerusercontent.com/images/AzFO8ElttJJ10KR2K33G2BQpl3g.png?scale-down-to=512" alt="Mpowered Fitness" width="150" height="45"></a></div></header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <h1>Postnatal Pilates in Bredbury, with your baby <span class="hl">on the mat next to you</span></h1>
+      <p class="sub">RESTORE is a 6 week course that rebuilds your core and pelvic floor safely, whether you had your baby naturally or by c-section. It's 6 classes for £60, starting Monday 4 or Thursday 7 January.</p>
+      <div class="who"><img src="https://framerusercontent.com/images/XZYM64dkeI8EEUrozm7YEdiX4.jpg?scale-down-to=512" alt="Marianna, founder of Mpowered Fitness"><span><b>Taught by Marianna</b>, postnatal specialist, Mummy MOT Fit Pro and mum of two</span></div>
+      <div class="photo">
+        <div class="frame"><img src="https://framerusercontent.com/images/TQZrQ7A9FJyfK9oV3AhPkbGrHcw.jpg?scale-down-to=1024" alt="A mum exercising on a mat at RESTORE while her baby plays next to her"></div>
+        <div class="note"><b>Babies welcome</b>Pre-walking babies roll and play beside you.</div>
+      </div>
+    </div>
+
+    <div class="card" id="book">
+      <h2>Book your place on RESTORE</h2>
+      <ul class="facts">
+        <li><span><b>6 classes</b>, 45 minutes each, once a week</span></li>
+        <li><span><b>Monday 1:30pm</b> from 4 January, or <b>Thursday 10:30am</b> from 7 January</span></li>
+        <li><span>St Barnabas Parish Church, Bredbury</span></li>
+        <li><span><b>£60</b> for the whole course</span></li>
+      </ul>
+      <div class="form-slot" data-form-slot>
+        <!-- Stand-in form for the draft. Swap for the GymGrow form embed before launch (see notes at the top). -->
+        <form novalidate>
+          <div class="row2">
+            <div class="field"><label for="fn1">First name</label><input id="fn1" type="text" name="first_name" autocomplete="given-name" required></div>
+            <div class="field"><label for="ph1">Mobile number</label><input id="ph1" type="tel" name="phone" autocomplete="tel" required></div>
+          </div>
+          <div class="field"><label for="em1">Email</label><input id="em1" type="email" name="email" autocomplete="email" required></div>
+          <fieldset class="field"><legend>Which class suits you?</legend>
+            <div class="days">
+              <label class="day"><input type="radio" name="class_day" value="Monday 1:30pm" required><span><b>Monday</b>1:30pm, from 4 Jan</span></label>
+              <label class="day"><input type="radio" name="class_day" value="Thursday 10:30am"><span><b>Thursday</b>10:30am, from 7 Jan</span></label>
+            </div>
+          </fieldset>
+          <button class="btn" type="submit">Book my place</button>
+          <p class="small">Next, you'll pay £60 to secure your place.</p>
+        </form>
+        <div class="done" aria-live="polite"><h3>Thanks<span data-name></span>.</h3><p>Next, you'll pay £60 on the checkout page to secure your place on RESTORE.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="familiar">
+  <div class="wrap">
+    <h2>You had your baby a few weeks ago and you're not sure what's <span class="hl">safe to do yet</span></h2>
+    <div>
+      <ul class="moments">
+        <li>You sneeze or pick up the car seat and have to cross your legs.</li>
+        <li>You've noticed a gap down the middle of your tummy and you're scared of making it worse.</li>
+        <li>Your back aches by bedtime from feeding, rocking and carrying.</li>
+        <li>You were told to do your pelvic floor exercises, but nobody showed you how.</li>
+      </ul>
+      <q>Will my body ever feel like mine again?</q>
+      <p class="after">RESTORE starts gently. In your first class you lie on the mat and learn how to breathe into your core, and each week builds from there.</p>
+    </div>
+  </div>
+</section>
+
+<section class="six" id="six">
+  <div class="wrap">
+    <div class="head">
+      <h2>What happens over your <span class="hl">6 weeks</span></h2>
+      <p>One class a week, with options for wherever you are in your recovery.</p>
+    </div>
+    <div class="dots" id="dots" aria-hidden="true"><span class="dot">1</span><span class="dot">2</span><span class="dot">3</span><span class="dot">4</span><span class="dot">5</span><span class="dot">6</span></div>
+    <div class="stages" id="stages">
+      <div class="stage" data-upto="1"><span class="when">Week 1</span><h3>You learn to breathe into your core</h3><p>Marianna shows you core breathing and checks where you are in your recovery.</p></div>
+      <div class="stage" data-upto="3"><span class="when">Weeks 2 and 3</span><h3>Each class gets a little harder</h3><p>You pick the option that suits your body, so nothing feels too much.</p></div>
+      <div class="stage" data-upto="5"><span class="when">Weeks 4 and 5</span><h3>You work your whole body</h3><p>You use resistance bands and small Pilates balls to work your core, pelvic floor and glutes.</p></div>
+      <div class="stage" data-upto="6"><span class="when">Week 6</span><h3>You finish feeling stronger</h3><p>Marianna talks you through what comes next: another term of RESTORE, or moving on to ELEVATE.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="each">
+  <div class="wrap">
+    <div>
+      <h2>What every RESTORE class includes</h2>
+      <ul>
+        <li>45 minutes of low impact, Pilates based exercise</li>
+        <li>Mats, resistance bands and Pilates balls, so you only bring yourself and your baby</li>
+        <li>Space for your baby to roll and play on the mat beside you</li>
+        <li>A cool down lit by fairy lights</li>
+        <li>A recording of the class, so you can catch up at home if you miss one</li>
+        <li>Other mums on maternity leave to chat to</li>
+      </ul>
+    </div>
+    <div class="pair">
+      <img src="https://framerusercontent.com/images/mF1XQ1tCy7nPrp8zNpE7yy7KKA.jpeg?scale-down-to=1024" alt="A mum on a mat with her baby lying beside her" loading="lazy">
+      <img src="https://framerusercontent.com/images/eOee3QjCcLJ3IOrU0oDGSlIoQE.jpeg?scale-down-to=1024" alt="Marianna on a mat with a baby sitting in front of her" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="meet">
+  <div class="wrap">
+    <img src="https://framerusercontent.com/images/XZYM64dkeI8EEUrozm7YEdiX4.jpg?scale-down-to=1024" alt="Marianna, founder of Mpowered Fitness" loading="lazy">
+    <div>
+      <h2>Hi, I'm Marianna</h2>
+      <p>I'm a personal trainer, a postnatal specialist and a mum of two. I'm also a Mummy MOT Fit Pro, so every move in RESTORE is safe for diastasis recti and pelvic floor problems.</p>
+      <p>You don't need to have done Pilates before, and you don't need to be fit. I'll give you an option for every exercise based on where you are in your recovery, so you just need to turn up with your baby.</p>
+    </div>
+  </div>
+</section>
+
+<section class="voices">
+  <div class="wrap">
+    <h2>What mums say about training with Marianna</h2>
+    <div class="quotes">
+      <figure><blockquote>I started out with no confidence in my core after having a c-section and she has helped me to recover and become the strongest I've ever been.</blockquote><figcaption><b>Helen W.</b> did RESTORE on maternity leave</figcaption></figure>
+      <figure><blockquote>Can't believe how much confidence I gained in just under a year.</blockquote><figcaption><b>Sarah J.</b> Mpowered client</figcaption></figure>
+      <figure><blockquote>I'm so happy and I feel better with my body and stronger thanks to her.</blockquote><figcaption><b>Niv H.</b> started at 3 months postpartum</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="faq">
+  <div class="wrap">
+    <h2>Before your first class</h2>
+    <details><summary>How soon after having my baby can I start?</summary><p>From 6 weeks after a natural birth, or 10 weeks after a c-section. If you're not sure, check with your GP or health visitor first.</p></details>
+    <details><summary>Can I bring my baby?</summary><p>Yes. Babies who aren't walking yet come into class with you and play on the mat next to you.</p></details>
+    <details><summary>Is it safe if I have a gap in my tummy or pelvic floor problems?</summary><p>Yes. Every exercise has an option for diastasis recti (the gap down the middle of your tummy) and for pelvic floor problems. Tell Marianna before class and she'll show you which option to use.</p></details>
+    <details><summary>What if I miss a class?</summary><p>You get a recording of each class, so you can do it at home when your baby naps.</p></details>
+    <details><summary>Should I book Monday or Thursday?</summary><p>Pick the day that suits you on the form. Both are the same 6 week course for £60 at St Barnabas Parish Church.</p></details>
+    <details><summary>Where is it?</summary><p>St Barnabas Parish Church, Osborne St, Bredbury, Stockport SK6 2DA.</p></details>
+    <details><summary>What can I do after the 6 weeks?</summary><p>From 12 weeks after birth you can move on to ELEVATE, a low impact class with light dumbbells, and your baby can still come with you.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <div class="inner">
+      <div>
+        <h2>The first RESTORE class is on <span class="hl">Monday 4 January</span></h2>
+        <p class="lead">Pop your details in, choose Monday or Thursday, and pay £60 to secure your place.</p>
+      </div>
+      <div class="card">
+        <h2>Book your place on RESTORE</h2>
+        <div class="form-slot" data-form-slot>
+          <form novalidate>
+            <div class="row2">
+              <div class="field"><label for="fn2">First name</label><input id="fn2" type="text" name="first_name" autocomplete="given-name" required></div>
+              <div class="field"><label for="ph2">Mobile number</label><input id="ph2" type="tel" name="phone" autocomplete="tel" required></div>
+            </div>
+            <div class="field"><label for="em2">Email</label><input id="em2" type="email" name="email" autocomplete="email" required></div>
+            <fieldset class="field"><legend>Which class suits you?</legend>
+              <div class="days">
+                <label class="day"><input type="radio" name="class_day2" value="Monday 1:30pm" required><span><b>Monday</b>1:30pm, from 4 Jan</span></label>
+                <label class="day"><input type="radio" name="class_day2" value="Thursday 10:30am"><span><b>Thursday</b>10:30am, from 7 Jan</span></label>
+              </div>
+            </fieldset>
+            <button class="btn" type="submit">Book my place</button>
+            <p class="small">Next, you'll pay £60 to secure your place.</p>
+          </form>
+          <div class="done" aria-live="polite"><h3>Thanks<span data-name></span>.</h3><p>Next, you'll pay £60 on the checkout page to secure your place on RESTORE.</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>Mpowered Fitness, Romiley, Stockport</span><span><a href="https://www.mpowered.fitness/">mpowered.fitness</a></span></div>
+  </div>
+</section>
+</main>
+
+<div class="bar" id="bar"><a class="btn" href="#book">Book RESTORE for £60</a></div>
+
+<script>
+(function(){
+  // Stand-in form behaviour for the draft. The GymGrow form embed replaces this and redirects to the GrowHQ checkout.
+  document.querySelectorAll('[data-form-slot]').forEach(function(slot){
+    var f=slot.querySelector('form');if(!f)return;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var ok=true;
+      f.querySelectorAll('input[type=text],input[type=email],input[type=tel]').forEach(function(i){var bad=!i.value.trim();i.classList.toggle('bad',bad);if(bad)ok=false;});
+      var picked=f.querySelector('input[type=radio]:checked');
+      f.querySelectorAll('.day span').forEach(function(s){s.classList.toggle('bad',!picked);});
+      if(!picked)ok=false;
+      if(!ok)return;
+      var n=f.querySelector('[name=first_name]').value.trim();
+      slot.querySelectorAll('[data-name]').forEach(function(s){s.textContent=n?', '+n:'';});
+      slot.classList.add('sent');
+    });
+  });
+  var bar=document.getElementById('bar'),book=document.getElementById('book'),fin=document.querySelector('.final .card');
+  var dots=[].slice.call(document.querySelectorAll('#dots .dot')),stages=[].slice.call(document.querySelectorAll('#stages .stage')),six=document.getElementById('six');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function tick(){
+    var vh=window.innerHeight;
+    var bb=book.getBoundingClientRect(),fb=fin.getBoundingClientRect();
+    bar.classList.toggle('show',bb.bottom<0&&fb.top>vh);
+    var r=six.getBoundingClientRect();
+    var p=reduce?1:Math.max(0,Math.min(1,(vh*.8-r.top)/(r.height*.75)));
+    var n=Math.round(p*6);
+    dots.forEach(function(d,i){d.classList.toggle('on',i<n);d.classList.toggle('now',!reduce&&n<6&&i===n-1);});
+    stages.forEach(function(s){s.classList.toggle('on',n>=+s.dataset.upto);});
+  }
+  var raf=0;window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(function(){raf=0;tick();});},{passive:true});
+  window.addEventListener('resize',tick);tick();
+})();
+</script>
+</body>
+</html>

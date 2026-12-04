@@ -6,7 +6,7 @@
 <style>:root{
   --void:#0A0B0D; --bg:#121417; --card:#1A1D21; --card2:#1F2328; --line:#2E333A;
   --fg:#F3F4F6; --body:#B4BAC3; --muted:#8A919C;
-  --lime:#D4FF3A; --violet:#B44DFF; --vdeep:#7A2BE8; --grn:#2BF08A;
+  --lime:#F5F23D; --violet:#F5F23D; --vdeep:#1F2328; --grn:#2BF08A;
   --yel:var(--lime);
   --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;
@@ -60,18 +60,18 @@ section{display:flex;flex-direction:column;gap:24px}
 .road li::after{content:"";position:absolute;top:6px;left:24px;right:0;height:2px;background:var(--line)}
 .road li:last-child::after{display:none}
 .road li.today::before{background:var(--fg)}
-.road li.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px rgba(212,255,58,.16)}
-.road li.bigg::before{border:2px dashed var(--violet)}
+.road li.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px rgba(245,242,61,.16)}
+.road li.bigg::before{border:2px dashed var(--muted)}
 .road small{font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
 .road b{font-family:var(--display);font-size:clamp(30px,4.6vw,52px);font-weight:700;letter-spacing:-.04em;color:var(--fg);line-height:1}
 .road li.on b{color:var(--lime)}
-.road li.bigg b{color:var(--violet)}
+.road li.bigg b{color:var(--fg)}
 .road span{font-size:14px;color:var(--body);line-height:1.4}
 @media (max-width:640px){
   .road{grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
   .road li{padding:16px;border:1px solid var(--line);border-radius:14px}
   .road li::before,.road li::after{display:none}
-  .road li.on{border-color:rgba(212,255,58,.45)}
+  .road li.on{border-color:rgba(245,242,61,.45)}
   .road small{margin-bottom:2px}
 }
 
@@ -115,7 +115,7 @@ section{display:flex;flex-direction:column;gap:24px}
 .steps{display:flex;flex-direction:column;gap:10px}
 .stage{display:flex;align-items:center;gap:14px;margin:30px 0 6px;font-family:var(--font);font-size:15px;line-height:1.35;font-weight:600;color:var(--fg)}
 .steps>.stage:first-child{margin-top:8px}
-.stage i{font-style:normal;font-size:13px;color:var(--violet);letter-spacing:.08em}
+.stage i{font-style:normal;font-size:13px;color:var(--lime);letter-spacing:.08em}
 .stage span{flex:0 1 auto}
 .stage::after{content:"";flex:1;height:1px;background:var(--line);order:2;min-width:24px}
 .stage small{order:3;font-size:13px;font-weight:400;color:var(--muted);white-space:nowrap}
@@ -133,7 +133,7 @@ section{display:flex;flex-direction:column;gap:24px}
 .chev{flex:none;width:9px;height:9px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
 .step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
 .step[open]{background:var(--card)}
-.step.now{border-color:rgba(212,255,58,.45);background:var(--card);border-radius:24px}
+.step.now{border-color:rgba(245,242,61,.45);background:var(--card);border-radius:24px}
 .step.now>summary{padding:28px 32px 20px;align-items:flex-start}
 .step.now .now-tag{display:block}
 .step.now .num{width:48px;height:48px;background:var(--lime);border-color:var(--lime);color:var(--bg);font-family:var(--display);font-weight:700;font-size:20px}
@@ -159,7 +159,7 @@ section{display:flex;flex-direction:column;gap:24px}
 .todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
 .todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .callfor{font-size:14px;line-height:1.55;background:var(--card2);border-radius:14px;padding:18px 20px}
-.callfor b{display:block;color:var(--violet);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.callfor b{display:block;color:var(--lime);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
 .done{border:1px solid rgba(43,240,138,.35);background:rgba(43,240,138,.06);border-radius:14px;padding:18px 20px;font-size:15px;line-height:1.55;color:var(--fg)}
 .done b{display:block;color:var(--grn);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
 .mark{margin-top:6px;font:inherit;font-weight:600;font-size:15px;background:var(--lime);color:var(--bg);border:0;border-radius:999px;padding:15px 24px;cursor:pointer;width:100%}
@@ -209,19 +209,19 @@ section{display:flex;flex-direction:column;gap:24px}
 @media (max-width:560px){.calls{grid-template-columns:1fr}}
 
 /* monday number */
-.panel{background:var(--vdeep);border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:32px;color:rgba(255,255,255,.8)}
+.panel{background:var(--vdeep);border:1px solid var(--line);border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:32px;color:rgba(255,255,255,.8)}
 .pin{display:flex;gap:56px;align-items:center}
 .ptext{flex:1;display:flex;flex-direction:column;gap:20px}
 .panel .kick{color:rgba(255,255,255,.72)}
 .panel h2{color:#fff;font-size:clamp(24px,3vw,36px);letter-spacing:-.03em}
 .panel p{font-size:15px}
-.meter{flex:0 0 380px;background:rgba(10,11,13,.28);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.meter{flex:0 0 380px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:14px}
 .big{font-family:var(--display);color:var(--lime);font-weight:700;font-size:clamp(64px,9vw,88px);letter-spacing:-.05em;line-height:.95}
 .from{color:#fff;font-weight:500}
-.panel .bar{height:10px;background:rgba(255,255,255,.18);margin-top:6px}
+.panel .bar{height:10px;background:var(--line);margin-top:6px}
 .ends{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:rgba(255,255,255,.75)}
 .ends span:first-child{color:#fff;font-weight:500}
-.pfoot{padding-top:24px;border-top:1px solid rgba(255,255,255,.2);font-size:14px!important;color:rgba(255,255,255,.75)}
+.pfoot{padding-top:24px;border-top:1px solid var(--line);font-size:14px!important;color:rgba(255,255,255,.75)}
 @media (max-width:860px){.pin{flex-direction:column;align-items:stretch;gap:24px}.meter{flex:none}}
 
 /* every monday */

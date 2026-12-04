@@ -2,89 +2,106 @@
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>CrossFit Crawley: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work, a client plan read on a phone between classes
-   IDEA a transit line map: 4 named stations, you are here, next train
-   PICTURE the "Right now" card plus the 4-stage line with one number per stage
-   COLOUR deep green ground first screen, white, lime-white, coral for the gap
-   TYPE Inter Tight 700 + Inter
-   LAYOUT card full width first; stage line beneath; steps as one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#12211d,#e8efe9);--mute:light-dark(#53625d,#9fb0a9);--line:light-dark(#dfe6e2,#26332e);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--panel:light-dark(#f3f7f1,#16221e);--good:light-dark(#0a6b4f,#8fe0b4)}
-:root[data-theme=light]{color-scheme:light}
-:root[data-theme=dark]{color-scheme:dark}
+/* GymGrow brand: Graphite ground, Steel cards, Line borders, Cloud/Fog/Muted text,
+   electric lime for actions, violet secondary, bright green only for small highlights. Inter Tight throughout. */
+:root{color-scheme:dark;--void:#0A0B0D;--bg:#121417;--carbon:#1A1D21;--steel:#1F2328;--line:#2E333A;--ink:#F3F4F6;--fog:#B4BAC3;--mute:#8A919C;--lime:#D4FF3A;--violet:#B44DFF;--vdeep:#7A2BE8;--grid:#5B1FE0;--green:#2BF08A;--panel:var(--carbon);--good:var(--violet);--coral:var(--lime)}
 *{box-sizing:border-box;min-width:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
-h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
-.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:860px;margin:0 auto}
-.draft{background:var(--coral);color:#1a1210;font-size:14px;font-weight:600;padding-block:8px;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 8px)}
-.hero{background:var(--green);color:#fff}
-.hero h1{font-size:clamp(28px,4.4vw,42px)}
-.hero .why{color:#cfe3d9;margin:10px 0 0;max-width:62ch}
-.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:20px 0 0;padding:0;list-style:none}
-.road li{border-top:3px solid #2f6b5e;padding-top:8px;font-size:13px;color:#cfe3d9}
-.road li.goal{border-color:var(--lime)}
-.road b{display:block;font:700 clamp(20px,3vw,28px)/1.1 "Inter Tight",sans-serif;color:#fff;white-space:nowrap}
-.card{background:#fff;color:#12211d;border-radius:6px;padding:20px;margin-top:24px;box-shadow:0 0 0 1px #0b5a4d}
-.card .now{font-size:13px;font-weight:600;color:#0a6b4f}
-.card .one{font:700 clamp(20px,2.8vw,26px)/1.2 "Inter Tight",sans-serif;margin:6px 0 16px}
-.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0;font-size:15px}
-.card dt{font-weight:600;white-space:nowrap;color:#0a6b4f}
-.card dd{margin:0}
-.meter{height:10px;background:#e3ebe6;border-radius:5px;margin-top:6px;position:relative}
-.meter i{position:absolute;inset:0 auto 0 0;background:var(--coral);border-radius:5px}
-h2{font-size:clamp(22px,3vw,28px);margin-bottom:6px}
-.lede{color:var(--mute);margin:0 0 18px;max-width:64ch}
+body{background:var(--bg);color:var(--fog);font:16px/1.6 "Inter Tight",Inter,system-ui,sans-serif;overflow-x:clip;margin:0;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0;color:var(--ink)}
+b,strong{color:var(--ink);font-weight:600}
+a{color:var(--lime)}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:900px;margin:0 auto}
+.hero{background:var(--bg);color:var(--fog);padding-top:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(34px,6vw,64px);letter-spacing:-.045em;line-height:1.02}
+.hero h1 em{font-style:normal;color:var(--lime)}
+.hero .why{color:var(--fog);margin:18px 0 0;max-width:56ch;font-size:clamp(16px,1.6vw,18px)}
+.road{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:36px 0 0;padding:0;list-style:none}
+.road li{border-top:2px solid var(--line);padding-top:14px;font-size:14px;color:var(--fog);position:relative}
+.road li::before{content:"";position:absolute;top:-8px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.road li:first-child::before{background:var(--ink)}
+.road li.goal::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 5px rgba(212,255,58,.16)}
+.road li:last-child::before{border:2px dashed var(--violet)}
+.road b{display:block;margin-top:10px;font:700 clamp(24px,4vw,44px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em;color:var(--ink);white-space:nowrap}
+.road li.goal b{color:var(--lime)}
+.road li:last-child b{color:var(--violet)}
+.card{background:var(--steel);color:var(--fog);border-radius:22px;padding:clamp(20px,3vw,32px);margin-top:40px;border:1px solid rgba(212,255,58,.45)}
+.card .now{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--bg);background:var(--lime);padding:3px 10px;border-radius:999px}
+.card .one{font:700 clamp(22px,3vw,30px)/1.15 "Inter Tight",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:14px 0 22px}
+.card dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 24px;margin:0;font-size:15px}
+.card dt,.card dd{padding:14px 0;border-top:1px solid var(--line)}
+.card dt{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;white-space:nowrap;color:var(--violet);padding-top:17px}
+.card dd{margin:0;color:var(--fog)}
+.meter{height:8px;background:var(--line);border-radius:99px;margin-top:10px;position:relative;overflow:hidden}
+.meter i{position:absolute;inset:0 auto 0 0;background:var(--lime);border-radius:99px}
+h2{font-size:clamp(26px,3.6vw,40px);letter-spacing:-.035em;margin-bottom:10px}
+.lede{color:var(--fog);margin:0 0 24px;max-width:62ch}
 .line{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative}
-.line li{border:1px solid var(--line);border-radius:6px;padding:14px;background:var(--bg)}
-.line li.on{border-color:var(--coral);box-shadow:inset 0 4px 0 var(--coral)}
-.line .st{font-size:13px;color:var(--mute)}
-.line h3{font-size:20px;margin:2px 0 6px}
-.line p{margin:0;font-size:14px}
-.line .n{font-weight:600}
-.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:10px;margin-top:8px;background:var(--panel);color:var(--mute)}
-.on .pill{background:var(--coral);color:#1a1210}
-.step{border-top:1px solid var(--line);padding:18px 0}
-.step h3{font-size:19px;margin-bottom:4px}
-.step .k{font-size:13px;font-weight:600;color:var(--coral)}
-.step p{margin:0 0 10px}
-.three{display:grid;gap:6px;background:var(--panel);border-radius:4px;padding:12px 14px;font-size:15px;margin-bottom:12px}
-.three b{color:var(--good)}
-ul.todo{list-style:none;padding:0;margin:0 0 10px}
-ul.todo li{display:flex;gap:10px;align-items:flex-start;padding:4px 0}
-ul.todo input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#00463c}
-.done{font-size:15px}
-.done b{color:var(--good)}
-details{border-top:1px solid var(--line);padding:14px 0}
-details summary{cursor:pointer;font:600 17px/1.3 "Inter Tight",sans-serif}
-details ol,details ul{margin:10px 0 0;padding-left:20px}
-details li{margin-bottom:6px}
+.line li{border:1px solid var(--line);border-radius:18px;padding:20px;background:transparent;display:flex;flex-direction:column}
+.line li.on{background:var(--steel);border-color:rgba(212,255,58,.45)}
+.line .st{font-size:12px;letter-spacing:.06em;color:var(--mute)}
+.line h3{font-size:24px;margin:6px 0 8px}
+.line p{margin:0;font-size:14px;color:var(--fog)}
+.line .n{font-weight:600;color:var(--ink);margin-top:10px;flex:1}
+.pill{display:inline-block;align-self:flex-start;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:14px;background:var(--steel);color:var(--mute)}
+.on .pill{background:var(--lime);color:var(--bg)}
+.step{border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,32px);margin-top:12px;background:var(--steel)}
+.step h3{font-size:clamp(21px,2.6vw,26px);margin:8px 0 10px}
+.step .k{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--violet)}
+.step p{margin:0 0 16px}
+.three{display:grid;gap:0;background:var(--bg);border-radius:14px;padding:6px 18px;font-size:15px;margin-bottom:16px}
+.three>div{padding:12px 0;border-top:1px solid var(--line)}
+.three>div:first-child{border-top:0}
+.three b{color:var(--ink)}
+ul.todo{list-style:none;padding:0;margin:0 0 16px}
+ul.todo li{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid var(--line);color:var(--ink);font-size:15px}
+ul.todo input{appearance:none;-webkit-appearance:none;width:22px;height:22px;margin:1px 0 0;flex:none;border:1.5px solid #4A5059;border-radius:7px;display:grid;place-items:center;cursor:pointer}
+ul.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+ul.todo input:checked{background:var(--lime);border-color:var(--lime)}
+ul.todo input:checked::after{opacity:1}
+ul.todo input:checked+span{color:var(--mute);text-decoration:line-through}
+ul.todo input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.done{font-size:15px;color:var(--ink);border:1px solid rgba(180,77,255,.45);background:rgba(180,77,255,.08);border-radius:14px;padding:14px 18px;margin-bottom:0!important}
+.done b{color:var(--violet)}
+details{border-top:1px solid var(--line);padding:16px 0}
+.step details{margin-top:16px;padding-bottom:0}
+details summary{cursor:pointer;font:600 17px/1.35 "Inter Tight",sans-serif;color:var(--ink)}
+details ol,details ul{margin:12px 0 0;padding-left:20px;color:var(--fog)}
+details li{margin-bottom:8px}
 .small{font-size:14px;color:var(--mute)}
 @media(max-width:700px){.line{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.card dl{grid-template-columns:minmax(0,1fr)}.card dt{margin-top:4px}}
+@media(max-width:520px){
+  .road{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px}
+  .card dl{grid-template-columns:minmax(0,1fr)}.card dt{padding-bottom:0}.card dd{border-top:0;padding-top:4px}
+  .line{grid-template-columns:minmax(0,1fr)}
+}
 
-.navband{background:var(--green);padding-top:env(safe-area-inset-top,0px)}
-.navband .gg-tabs{max-width:900px}
-.navband .gg-tab{background:transparent;border-color:#2f6b5e;color:#fff}
-.navband .gg-tab[aria-selected="true"]{background:var(--lime);border-color:var(--lime);color:#12211d}
+.navband{background:var(--void);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.navin{max-width:900px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px max(5vw,16px)}
+.navin .logo{display:block;width:118px;height:auto}
+.navband .gg-tabs{max-width:none;margin:0;padding:4px;gap:4px;border:1px solid var(--line);border-radius:999px}
+.navband .gg-tab{background:transparent;border:0;color:var(--fog);padding:8px 16px;font-size:14px;font-weight:500}
+.navband .gg-tab[aria-selected="true"]{background:var(--lime);color:var(--bg);font-weight:600}
+@media(max-width:560px){.navband .gg-tabs{width:100%}.navband .gg-tab{flex:1 1 0;text-align:center;padding:9px 6px;font-size:13px}}
 </style>
 <style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
+.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:"Inter Tight",Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
+.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E333A;background:#1F2328;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
+.gg-tab[aria-selected="true"]{background:#D4FF3A;border-color:#D4FF3A;color:#121417}
+.gg-tab:focus-visible{outline:2px solid #D4FF3A;outline-offset:2px}
 #gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
 @media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
 </style>
 </head><body>
-<div class="navband"><nav class="gg-tabs" role="tablist" aria-label="Your plan">
+<div class="navband"><div class="navin"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><nav class="gg-tabs" role="tablist" aria-label="Your plan">
 <a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your plan</a>
 <a class="gg-tab" role="tab" data-tab="report" href="#report">Your Growth Report</a>
-</nav></div>
+</nav></div></div>
 <div id="gg-plan">
 <section class="band hero"><div class="wrap">
-  <h1>Sean, your plan to £15,000 a month by 31 May</h1>
+  <h1>Sean, your plan to <em>£15,000&nbsp;a&nbsp;month</em> by 31&nbsp;May</h1>
   <p class="why">You want three full-time coaches, systems instead of firefighting, and the choice to coach the classes you love. £15k a month is the first stop.</p>
   <ol class="road">
     <li><b>£11.2k</b>a month today</li>

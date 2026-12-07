@@ -15,6 +15,6 @@ Winback pages for clients who give churn notice. Static HTML, deployed by Vercel
 
 ## Plan pages on a phone
 
-HOTBOX, CrossFit Crawley, and later plans in that same layout share `plans/plan.css`. Link it from the page (`href="../plan.css"`). Do not paste a second copy of the layout into the page.
+HOTBOX, CrossFit Crawley, and later plans in that same layout share `plans/plan.css`. Link it with the absolute path `href="/plans/plan.css"`. A relative `../plan.css` 404s when the page is opened without a trailing slash. Do not paste a second copy of the layout into the page.
 
 Check every plan page at 390px wide before shipping. The page should not scroll sideways. Body text should be at least 16px. Tap targets should be at least 44px. On small screens, tables stack into cards. Every table cell needs a `data-label` set to that column's heading, so the card still names the figure.

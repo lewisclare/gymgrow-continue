@@ -1,345 +1,153 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en-GB"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Soma Club: Your next 6 weeks</title>
+<title>Soma Club: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>:root{
-  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
-  --yel:#F4F262; --grn:#74ED94;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--yel)}
-h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
-h4{font-size:16px;font-weight:700;margin-top:8px}
-p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
-a{color:var(--yel)}
-section{display:flex;flex-direction:column;gap:20px}
-.sub{font-size:20px;color:var(--body);max-width:56ch}
-
-/* hero */
-.hero{display:flex;flex-direction:column;gap:24px}
-.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{color:var(--fg)}
-
-/* choice */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.opt h3{font-size:20px;font-weight:700}
-.opt p{font-size:16px}
-.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
-@media (max-width:620px){.choice{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-.step>summary::-webkit-details-marker{display:none}
-.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
-.num i{font-style:normal}
-.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
-.wk{font-size:14px;color:var(--muted)}
-.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
-.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
-.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
-.step.now{border-color:var(--yel)}
-.step.now .now-tag{display:block}
-.step.now .num{border-color:var(--yel);color:var(--yel)}
-.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
-.step.done .num i{display:none}
-.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.step.done .tt{color:var(--body)}
-.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:520px){.body{padding:0 18px 20px}}
-.why{color:var(--body)}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--yel);border-color:var(--yel)}
-.todo input:checked::after{opacity:1}
-.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
-.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
-.done b{display:block;color:var(--yel);margin-bottom:2px}
-.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
-.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.how{border-top:1px solid var(--line);padding-top:14px}
-.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
-.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.how dt{color:var(--fg);font-weight:600}
-.how dd{margin:2px 0 0}
-
-/* monday number */
-.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.big span{color:var(--muted);font-size:.5em;font-weight:600}
-.big em{font-style:normal;color:var(--yel)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:18px;font-weight:700}
-.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-
-/* road */
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
-.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
-.road li.on::before{background:var(--yel);border-color:var(--yel)}
-.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
-.road li.on b{color:var(--yel)}
-.road li.first::before{border-color:var(--yel)}
-.road{margin:8px 0}
-.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
-
-/* folds */
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
-.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
-.steps>.stage:first-child{margin-top:0}
-.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
-.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
-.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.howin *{font-size:inherit!important}
-.howin div,.howin p,.howin span{display:block;margin:0}
-.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
-.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
-.howin details summary{color:var(--muted);cursor:pointer}
-.why b{color:var(--fg)}
-.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.card p{margin:0}
-.fold li span{color:var(--muted)}
-
-.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
-.big.long span{font-size:.55em}
-.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
-.callfor b{color:var(--fg)}
-.calls{display:flex;flex-direction:column;gap:12px}
-.calls .card p{font-size:16px}
-.calls .for{color:var(--muted);font-size:15px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
 </style>
-<style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
-#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
-@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
-</style>
+
 </head><body>
-<nav class="gg-tabs" role="tablist" aria-label="Your plan">
-<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
-<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
-</nav>
-<div id="gg-plan">
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>Soma Club</b><span>Ben, Mark and Felix&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
 <main class="wrap">
-<header class="hero">
-  <h1>Ben, Mark and Felix, your plan to <em>558 members</em> by 31 May</h1>
-  <p class="sub">Ben, you told me this is about building something you're proud of, not just the money.</p>
-  <ol class="road"><li class=""><b>429</b><span>paying members today</span></li><li class="first"><b>489</b><span>by 28 Feb</span></li><li class="on"><b>558</b><span>by 31 May, your 6-month goal</span></li><li class=""><b>650</b><span>your big goal</span></li></ol>
-  <p>Your first steps keep the members you already have, then build a 28-day intro that fits the people joining, then open it to everyone and turn ads on. Members may dip slightly at first, as some quiet members decide to cancel when you call. Do one step at a time, roughly one a week, and tick things off as you go.</p>
-  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 7</b> steps done</p></div>
-</header>
-<section id="choice"><h2>First, choose who calls your enquiries</h2><p>Ads only work if someone calls every new enquiry within one working day. Last time, half of enquiries waited 47 hours or more, and 114 of 147 were never booked in. Before ads go on in step 6, choose who calls.</p><div class="choice"><div class="opt"><h3>Felix calls them</h3><p>Felix calls every enquiry within one working day, alongside the Monday check. Ads at about £500 a month bring around 2 to 3 enquiries a day.</p><p class="cost">No extra cost</p></div><div class="opt"><h3>A setter calls them</h3><p>A setter calls each enquiry within one working day, works through the 114 older enquiries, and books people into the 28-day intro. Felix stays free for members.</p><p class="cost">Your own setter, or ours at £347 a month</p></div></div></section>
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>Soma sells well without ads, but about 1 in 18 members leaves each month, so most sales only replace people who have gone. Keep the members you have first.</h1>
+  <p class="focus">Our focus: keeping the members you have.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 31 May 2027, Soma should be at 558 members, with Ben&#x27;s hours in the gym down from 24 a week towards 8.</h2>
+    </div>
+    <p class="aside">Right now we&#x27;re keeping the members you have, then building a 28-day intro that fits the people joining, then turning ads on.</p>
+  </div>
+  <ol class="road" aria-label="Now: 429. Paying members. GymFlow, 12 November 2026.; 1 January 2027: 26. Of the 30 annual members renewed.; 28 February 2027: 489. Paying members.; 31 May 2027: 558. 6-month goal.; No date set: 650. Big goal. About 48,000 to 50,000 pounds a month."><li class="today"><small>Now</small><b>429</b><span>Paying members. GymFlow, 12 November 2026.</span></li><li><small>1 January 2027</small><b>26</b><span>Of the 30 annual members renewed.</span></li><li><small>28 February 2027</small><b>489</b><span>Paying members.</span></li><li class="on"><small>31 May 2027</small><b>558</b><span>6-month goal.</span></li><li class="bigg"><small>No date set</small><b>650</b><span>Big goal. About 48,000 to 50,000 pounds a month.</span></li></ol>
+  <p>Monthly revenue is about 35,700 pounds today. The 90 extra members in the plan add about 6,100 pounds a month in membership fees.</p>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">Your members are in GymFlow, not GrowHQ, so these figures are from GymFlow on 12 November 2026, not live data.</p>
+  </div>
+  <div class="deliver track"><table><thead><tr><th>Figure</th><th>Today</th></tr></thead><tbody><tr><td data-label="Figure">Active members</td><td data-label="Today">429 paying</td></tr><tr><td data-label="Figure">Members not in for 7 days</td><td data-label="Today">Felix counts them every Monday from 23 November</td></tr><tr><td data-label="Figure">Members not in for 30 days or more</td><td data-label="Today">74</td></tr><tr><td data-label="Figure">Members leaving a month</td><td data-label="Today">5.7% (October, GymFlow)</td></tr><tr><td data-label="Figure">Membership revenue a month</td><td data-label="Today">About 35,700 pounds total revenue (about 67.60 pounds a member)</td></tr></tbody></table></div>
+</section>
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>Too many members leave.</h3><b>5.7%</b><span>5.7% of members left in October. About 1 in 18 members leaves each month. At that rate Soma stops growing at about 600 members, however hard you sell. 47% of leavers left in their first 3 months.</span></li><li><h3>Too many paying members have stopped coming in.</h3><b>74</b><span>74 members have not been in for 30 days or more. That is about 1 in 6 paying members. If they cancel, about 5,000 pounds a month goes with them.</span></li><li><h3>Many annual memberships renew on the same day.</h3><b class="word">About 26,000</b><span>About 26,000 pounds of annual memberships renew on 1 January. About 30 annual members renew that day. If only half renew, about 13,000 pounds goes in the first week of 2027.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>A call before anyone leaves.</h3><p>Every member who asks to cancel gets a call that finds the real reason and offers a fix first. New members get a 28-day intro that fits them, so they come 2 or more times a week.</p><p class="focus">Aim: members leaving a month to 4.1% by end of February.</p></article><article class="card"><h3>The Monday check.</h3><p>Every Monday, Felix calls every paying member not in for 7 days and books their next class on the call. Start with the 74.</p><p class="focus">Aim: members not in for 7 days down by a third by end of December.</p></article><article class="card"><h3>A conversation with every annual member in December.</h3><p>Call each of the 30 before 1 January. Talk about their goal and what is coming in January, including red light, reformer and the lymphatic roller.</p><p class="focus">Aim: 85% of annual members renewed (about 26 of 30).</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">34</td><td data-label="End of December">34</td><td data-label="End of January">42</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">5.7%</td><td data-label="End of December">5.0%</td><td data-label="End of January">4.5%</td><td data-label="End of February">4.1%</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 67.60 pounds</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr></tbody></table></div>
+</section>
+
 <section id="steps">
-  <h2>Your 7 steps</h2>
-  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
-  <div class="steps">
-<h3 class="stage">Get your members to stay</h3>
-<details class="step" id="step-1" data-n="1" open>
-<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Get set up and agree the plan</span><span class="wk">Step 1 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Everything after this builds on knowing the plan and your numbers.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s1t0"><span>Go through this plan together on your coaching call.</span></label></li><li><label><input type="checkbox" data-k="s1t1"><span>Go through the welcome steps in the platform.</span></label></li><li><label><input type="checkbox" data-k="s1t2"><span>On your phone, time how long it takes to join Soma and to book a class. Note every step.</span></label></li><li><label><input type="checkbox" data-k="s1t3"><span>Decide who will call every new enquiry once ads are on: Felix, or our setter (see “Who calls your enquiries” below).</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> All 4 Monday numbers are entered on Mon 23 Nov, and the plan is agreed.</p>
-<button type="button" class="mark" data-step="1">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> Agreeing the plan and recording your starting numbers now means we can tell within 2 weeks whether it's working.</span><span><b>What you count each week:</b> Monday numbers entered by Felix: visits last week, paying members, members not in during the last 7 days, and members not in for 30+ days. Today: 0 of 4. Target: 4 of 4 on Mon 23 Nov, then every Monday.</span><span><b>What it should change:</b> A starting count for each of the 4 numbers. Today: 0 of 4. Target: 4 of 4 on Mon 23 Nov.</span><span><b>If it hasn't changed in 2 weeks:</b> If Felix can't find a number in GymFlow, he asks on the Wednesday 1pm Q&amp;A group call.</span></div></div></details>
-</div></details>
-<details class="step" id="step-2" data-n="2">
-<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Catch members before they leave, and renew your annual members</span><span class="wk">Step 2 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">74 members haven't been in for 30+ days, and about £26k of annual memberships renew on 1 January.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s2t0"><span>First, make your member survey from the GymGrow template (in the platform, step 11). Bring it to a group call to be checked, then send it to every member.</span></label></li><li><label><input type="checkbox" data-k="s2t1"><span>Start the Monday check (every Monday, Felix pulls from GymFlow the list of paying members who haven't been in for 7 days or more, then calls each one, and sends a message to anyone he can't reach).</span></label></li><li><label><input type="checkbox" data-k="s2t2"><span>On every call, book their next visit there and then: a day and a time.</span></label></li><li><label><input type="checkbox" data-k="s2t3"><span>Name one person who owns making sure they come in (we suggest Felix). They call the morning of the visit to check they're still coming, check they came in, and follow up afterwards to congratulate them.</span></label></li><li><label><input type="checkbox" data-k="s2t4"><span><span>Felix calls the 74 members who haven't been in for 30+ days, starting with the 50 who haven't been in for 60+ days. Ask what's stopped them coming, and book their next visit, a class or the sauna, on the call.</span></span></label></li><li><label><input type="checkbox" data-k="s2t5"><span>Record the calls if you can, or write a few notes on each one: what you said, what they said, and whether they booked. If that number doesn't fall, this is how we work out why.</span></label></li><li><label><input type="checkbox" data-k="s2t6"><span>Speak to every annual member about renewing before Thu 24 Dec. If someone doesn't want to renew, ask why and write it down. Remind them what's included: the sauna pods, the Reset Lounge, and the new rooms opening in January.</span></label></li><li><label><input type="checkbox" data-k="s2t7"><span>Every Monday, write down how many were on the list, how many Felix called or messaged, how many booked a visit, and how many came in.</span></label></li></ul>
-<p class="callfor"><b>Coaching calls for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec) and Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your call script and call recordings or notes to the sales call, and your work from this step and your questions to the Q&amp;A call.</p>
-<p class="done"><b>Done when</b> Felix contacts everyone on the Monday list for 2 weeks in a row, members not in during the last 7 days are falling, and 85% of the annual members you've spoken to have said yes.</p>
-<button type="button" class="mark" data-step="2">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Part 1, members who stop coming:</b> Calling every member who hasn't been in for 7 days, and booking their next visit on the call, brings them back before they cancel.</span><span><b>What you count each week:</b> Felix calls or messages every member who hasn't been in for 7 days or more. The first list is made on Monday 23 November. Aim: all of them, every week.</span><span><b>What it should change:</b> Paying members who haven't been in during the last 7 days. Today: not counted yet (first count Mon 23 Nov). Target: down by a third from that count by 31 Dec. Also: members not in for 30+ days, 74 of 429 → 40 by 31 Dec.</span><span><b>If it hasn't changed in 2 weeks:</b> If Felix is calling everyone on the list and that number hasn't fallen in 2 weeks, Felix listens back to the calls or reads his notes, finds out why, and brings them to the Tuesday 1pm sales group call, where we help him change the call: who makes it, what they say, when, or the reason to come back.</span></div><div class="bet"><span><b>Part 2, annual members:</b> Speaking to every annual member yourself before 1 January keeps more of them than letting the renewal happen on its own.</span><span><b>What you count each week:</b> Share of your about 30 annual members you've spoken to about renewing. Today: 0. Target: 100% by Thu 24 Dec.</span><span><b>What it should change:</b> Share of the annual members you've spoken to who said yes to renewing. Today: 0 of about 30. Target: 85% (about 26) by Thu 24 Dec.</span><span><b>If it hasn't changed in 2 weeks:</b> If under 85% of those spoken to say yes, write down why. Don't offer anything yet: we agree any offer together on the coaching call first.</span></div></div></details>
-</div></details>
-<h3 class="stage">Build a 28-day intro that fits the people joining</h3>
-<details class="step" id="step-3" data-n="3">
-<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Map out your 28-day intro journey</span><span class="wk">Step 3 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Ben told Tara the intro programme didn't fit the members coming in.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s3t0"><span>Look back at your last 20 new members: when could they train, what did they want, and why did the ones who left stop coming? Note it down.</span></label></li><li><label><input type="checkbox" data-k="s3t1"><span>Using the 28-day template in the platform, write down each part of the first 28 days: who does it, on which day, and what they say.</span></label></li><li><label><input type="checkbox" data-k="s3t2"><span><span>Make the start flexible: new members begin at a time that suits them, not only at fixed intro times.</span></span></label></li><li><label><input type="checkbox" data-k="s3t3"><span>Bring the journey to a group call to be checked.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> All 6 parts of the 28-day journey are written down and checked on a group call.</p>
-<button type="button" class="mark" data-step="3">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> A first 28 days built around the people actually joining Soma (their times, their goals, what they're nervous about) keeps more of them past the first 3 months.</span><span><b>What you count each week:</b> Parts of the 28-day journey written down, from the platform's 28-day template: day 1 welcome, a goal session, a booked second visit, and check-ins at day 7, 14 and 21. Today: 0 of 6. Target: 6 of 6, checked on a group call.</span><span><b>What it should change:</b> Share of members in their first 28 days who visited 2+ times last week. Today: not counted yet (first count the Monday after the journey starts). Target: 75% by 31 Jan.</span><span><b>If it hasn't changed in 2 weeks:</b> If the journey isn't agreed after one group call, bring the questions to the next Wednesday 1pm Q&amp;A group call.</span></div></div></details>
-</div></details>
-<details class="step" id="step-4" data-n="4">
-<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Run the 28-day journey with every new member</span><span class="wk">Step 4 · week of Monday 4 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">A journey only works if every new member gets every part of it.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s4t0"><span>Start the journey with the next new member who joins.</span></label></li><li><label><input type="checkbox" data-k="s4t1"><span>Show every new member the sauna pods and lounge on day 1.</span></label></li><li><label><input type="checkbox" data-k="s4t2"><span>Call any new member who hasn't been in for 7 days, the same way as the Monday check.</span></label></li><li><label><input type="checkbox" data-k="s4t3"><span>Every Monday, count your members in their first 28 days and how many visited 2+ times last week.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;5&nbsp;Jan). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every new member gets every part of the journey, and 75% or more of members in their first 28 days visit twice a week, 2 weeks in a row.</p>
-<button type="button" class="mark" data-step="4">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> Every new member who gets the full 28 days trains twice a week and stays.</span><span><b>What you count each week:</b> Share of new members who got every part of the journey due that week. Today: not counted yet (first count the Monday after it starts). Target: 100% every week.</span><span><b>What it should change:</b> Share of members in their first 28 days who visited 2+ times last week. Target: 75% by 31 Jan. Longer term: share of leavers who leave in their first 3 months, 47% (61 of 130) → under 35% by 31 May. Intro to recurring (share of people who finish the 28-day intro and carry on to a recurring membership): no one has finished yet. Target: 75% from the first intros to finish.</span><span><b>If it hasn't changed in 2 weeks:</b> If every part is done and under 75% visit twice a week for 2 weeks running, call the ones who aren't, write down why, and bring the notes to a group call to change the journey.</span></div></div></details>
-</div></details>
-<h3 class="stage">Open the 28-day intro to everyone, then run ads</h3>
-<details class="step" id="step-5" data-n="5">
-<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Open the 28-day intro to everyone: posts, past enquiries and a Black Friday offer</span><span class="wk">Step 5 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">People who already know Soma are the quickest to start.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s5t0"><span>Agree the Black Friday offer for the 28-day intro with Lewis on your coaching call first. Black Friday is Fri 27 Nov. If step 3 isn't ready by then, the same offer runs in January instead.</span></label></li><li><label><input type="checkbox" data-k="s5t1"><span>Add one question to your sign-up form: “How did you hear about Soma?” From now on, every new member answers it.</span></label></li><li><label><input type="checkbox" data-k="s5t2"><span><span>Call the 114 ad enquiries who were never booked in, newest first, and invite them to the 28-day intro.</span></span></label></li><li><label><input type="checkbox" data-k="s5t3"><span>Call past members who left because they no longer needed it, didn't use it enough, or had a failed payment. Invite them back.</span></label></li><li><label><input type="checkbox" data-k="s5t4"><span>Post 3 times a week from the 90-day content plan: one post to build trust, one showing a value, one showing what training at Soma is like. No selling in these posts. Offers and prices belong in ads.</span></label></li><li><label><input type="checkbox" data-k="s5t5"><span><span>Claim your Google profile and fill it in. It's live with 19 reviews.</span></span></label></li><li><label><input type="checkbox" data-k="s5t6"><span><span>Mark every outcome in Grow Sales, starting with the 6 who came in.</span></span></label></li></ul>
-<p class="callfor"><b>Coaching calls for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec) and Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your call script and call recordings or notes to the sales call, and your work from this step and your questions to the Q&amp;A call.</p>
-<p class="done"><b>Done when</b> Every enquiry is called within one working day, lead to booking is 30% or more, and close rate is 50% or more.</p>
-<button type="button" class="mark" data-step="5">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> People who already asked about Soma, trained here, or follow you will start the 28-day intro when someone invites them and there's a reason to start now.</span><span><b>What you count each week:</b> Share of new enquiries called within one working day. Today: half waited 47 hours or more. Target: 100% within one working day, every week. Also: posts published, 3 a week.</span><span><b>What it should change:</b> Lead to booking (share of enquiries who book a visit): 18% (27 of 150) → 30% by 31 Jan. Close rate (share of people who come in who join): 0 of 6 marked, Ben says 2 joined → 50% by 31 Jan.</span><span><b>If it hasn't changed in 2 weeks:</b> If, after the first 30 people you speak to, lead to booking is under 30% or close rate is under 50%, you listen back to the calls or read your notes, find out why, and bring them to the Tuesday 1pm sales group call, where we help you change the call: who makes it, what they say, when, or the reason to come back.</span></div></div></details>
-</div></details>
-<details class="step" id="step-6" data-n="6">
-<summary><span class="num" aria-hidden="true"><i>6</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Run ads to the 28-day intro</span><span class="wk">Step 6 · week of Monday 11 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Ads bring in new people, once someone calls every enquiry fast.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s6t0"><span>Ads go on once step 3 is checked and someone is ready to call every enquiry within one working day (see “Who calls your enquiries” below).</span></label></li><li><label><input type="checkbox" data-k="s6t1"><span>My team runs your ads to the 28-day intro, at about £500 a month.</span></label></li><li><label><input type="checkbox" data-k="s6t2"><span>Every Monday, write down: enquiries, how many were called within one working day, and your lead to booking, show rate and close rate from the dashboard.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;12&nbsp;Jan). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every enquiry is called within one working day, and lead to booking is 30% or more, show rate 50% or more and close rate 50% or more.</p>
-<button type="button" class="mark" data-step="6">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> Ads to a 28-day intro that fits, with every enquiry called within one working day, bring in more new members than last time.</span><span><b>What you count each week:</b> Share of ad enquiries called within one working day. Today: half waited 47 hours or more. Target: 100% every week.</span><span><b>What it should change:</b> On ad enquiries: lead to booking 30% or more, show rate 50% or more (86% today, so we keep it there), and close rate 50% or more, by 28 Feb. New members a month: 34 → 42 in January.</span><span><b>If it hasn't changed in 2 weeks:</b> If every enquiry is called within a day and lead to booking or close rate is under for 2 weeks, listen back to the calls, write down why, and bring them to the Tuesday 1pm sales group call.</span></div></div></details>
-</div></details>
-<details class="step" id="step-7" data-n="7">
-<summary><span class="num" aria-hidden="true"><i>7</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Know your profit, and set the owners' pay</span><span class="wk">Step 7 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Soma makes about £13,900 a month before owners' pay, and the owners take none of it.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s7t0"><span>Agree how much you and Mark take each month, keeping profit at 20% or more after it.</span></label></li><li><label><input type="checkbox" data-k="s7t1"><span>Pick a date each month to update your P&amp;L.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;16&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Owners' pay is agreed, and profit after it is 20% or more.</p>
-<button type="button" class="mark" data-step="7">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="bet"><span><b>Why this works:</b> Once you know where every pound goes, you and Mark can take a set pay each month and still keep profit at 20% or more.</span><span><b>What you count each week:</b> Your biggest costs with a decision made: keep, cut or renegotiate. Start with bank fees (£783 a month), equipment leases and the £2,700 of general expenses. Today: 0 decided. Target: all decided.</span><span><b>What it should change:</b> A set owners' pay every month, with profit at 20% or more after it. Today: £0 owners' pay.</span><span><b>If it hasn't changed in 2 weeks:</b> If you can't decide on a cost, use the P&amp;L step and template in the platform, then bring your question to the Wednesday 1pm Q&amp;A group call.</span></div></div></details>
-</div></details>
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: keeping the members you have.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: keeping the members you have</h3><div class="io"><b>What you do</b><ul><li>Every Monday: Felix enters the Monday numbers and calls every paying member not in for 7 days. Book the next class on the call, and write a note.</li><li>Once, this month: call the 74 members not in for 30 days or more.</li><li>Each cancellation request: a call first. Find the real reason and offer a fix.</li><li>By 31 December: call each of the 30 annual members before they renew on 1 January.</li><li>Once: choose who calls enquiries once ads are on, Felix or a setter.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: a first 28 days that fits</h3><div class="io"><b>What you do</b><ul><li>Each new member: a 28-day intro that fits their times, aiming for 2 or more visits a week.</li><li>Red light, reformer and the lymphatic roller open. Offer them to members as extras.</li><li>Aim for 42 new members in January.</li><li>Every Monday: the quiet member calls carry on.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: ads on, with every enquiry called</h3><div class="io"><b>What you do</b><ul><li>Ads go on, with every enquiry called within one working day. Work through the 115 older enquiries with no booking.</li><li>Each consultation: aim for lead to booking at 30% and close rate at 50%.</li><li>Once: agree a set monthly pay for the owners from the profit.</li><li>28 February: count paying members against the 489 target.</li></ul></div></article></div>
+  
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>7. The message</p>
+  <h2>Soma sells well without ads, but about 1 in 18 members leaves each month, so most sales only replace people who have gone. Keep the members you have first.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>1pm. The sales call.</h3>
+    <p>You come to this every week.</p>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
   </div>
 </section>
-<section id="calls">
-  <h2>Your coaching calls</h2>
-  <p>We'll book you into these group calls every week. Each step above says which call to bring it to. All times are UK time.</p>
-  <div class="calls"><div class="card"><h3>Tuesday, 1pm · Sales call</h3><p>We practise your calls and consultations together: new enquiries, day-before calls, member calls and conversations before anyone leaves.</p><p class="for">For steps 2, 4, 5 and 6. Next one: Tue&nbsp;1&nbsp;Dec.</p></div><div class="card"><h3>Wednesday, 1pm · Q&amp;A call</h3><p>Bring any question, and the work from your step (prices, P&amp;L, surveys, guides, posts) for a coach to check.</p><p class="for">For steps 1, 2, 3, 5 and 7. Next one: Wed&nbsp;2&nbsp;Dec.</p></div><div class="card"><h3>Thursday, 11am · Growth call</h3><p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p><p class="for">Every week, whatever step you're on. Next one: Thu&nbsp;3&nbsp;Dec.</p></div></div>
-</section>
-<section id="number">
-  <h2>The one number we check every Monday</h2>
-  <p><strong>How many paying members haven't been in for 7 days.</strong> Felix counts it every Monday. The first count is Monday 23 November.</p>
-  <div class="big long">A third fewer <span>by 31 December</span></div>
-  
-  <div class="ends"><span>Today: first count on Monday 23 November</span><span>Aim: a third fewer</span></div>
-  <p>If Felix is calling or messaging everyone on the list and this hasn't fallen in 2 weeks, we read the call notes together and change who calls, what they say or when.</p>
-</section>
-<section id="monday">
-  <h2>Every Monday</h2>
-  <div class="card"><h3>You report to me every Monday</h3><ul><li>Last week's visits by paying members, and your number of paying members.</li><li>Paying members not in during the last 7 days, and not in for 30+ days.</li><li>The Monday list: how many were on it, how many Felix called or messaged, how many booked a visit, and how many came in.</li><li>Until 24 Dec: annual members spoken to, and how many said yes.</li><li>From stage 2: members in their first 28 days, and how many visited 2+ times last week.</li><li>From stage 3: enquiries, how many were called within one working day, and your lead to booking, show rate, close rate and intro to recurring.</li></ul></div><div class="card"><h3>What I&#x27;ll do</h3><ul><li>Every Monday, check your Monday numbers. If a number hasn't moved in 2 weeks, I tell you, and you bring your call notes to the next group call.</li><li>My team runs your ads in stage 3.</li></ul></div><div class="card"><h3>Checked on the group calls</h3><ul><li>Bring your member survey, Felix's call script, your call recordings or notes, your 28-day journey and your posts to the group calls. A GymGrow coach checks them and we practise the calls.</li></ul></div>
-  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>The Monday numbers. <span>Felix, from now on, this is a weekly routine, every Monday..</span></li><li>The Monday check: call every paying member not in for 7+ days, and book their next visit. <span>Felix, from now on, this is a weekly routine, every Monday..</span></li><li>The member survey. <span>Ben and Mark, from now on, this runs every 3 months..</span></li><li>The 28-day journey for every new member. <span>Felix and your coaches, from now on, this runs for every new member, checked every week..</span></li><li>Call every enquiry within one working day. <span>Felix, or a setter, from now on, this is a daily routine, checked every week..</span></li><li>Mark every outcome in Grow Sales. <span>Whoever calls the enquiries, from now on, this happens after every visit, checked every week..</span></li><li>3 posts a week. <span>Ben, from now on, this is a weekly routine..</span></li><li>Update your P&L. <span>Ben and Mark, from now on, this is a monthly routine, on the date you pick..</span></li><li>Ask members for a referral. <span>Felix, from now on, this is a weekly routine: 5% of members a week, and every new member after they join..</span></li></ul></details>
-</section>
-<section id="next">
-  <h2>After these 7 steps</h2>
-  <p>We keep growing through ads and your members. That takes you to 558 by 31 May. I plan the next stage in detail once these steps are working.</p>
-  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
-</section>
+
 <footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary><ol><li>Soma GymFlow dashboard, exported 12 Nov 2026: 429 paying members, 34 memberships sold a month, 5.7% left in October, 74 not in for 30+ days (50 for 60+).</li><li>Visits per member a week, worked out from the same dashboard: 1,134 check-ins by paying members on 1 to 12 Nov ÷ 12 days × 7 = about 660 a week ÷ 429 paying members = 1.5. 12 Nov was a part-day, so it may be slightly low. Felix's first Monday entry on 23 Nov confirms the start.</li><li>Soma Club Profit and Loss, August to October 2026, sent 17 Nov 2026: costs £75,337 (about £25,100 a month); profit £41,555 (about £13,900 a month) before owners' pay; bank fees £2,348 (about £783 a month).</li><li>GymFlow cancelled memberships export, sent 17 Nov 2026: 185 real cancellations; of the 130 with a start date, 61 (47%) left in their first 3 months.</li><li>GymGrow ads and Grow Sales data, 29 Sep to 9 Nov 2026: 147 enquiries, 27 booked, 6 came in, half waited 47 hours or more for a first call. Ben, 17 Nov 2026: 2 joined, 1 still deciding.</li><li>Soma starting-numbers questionnaire, 12 Nov 2026, and call with Lewis, 11 Nov 2026: Ben's hours, about 30 annual members worth about £26k renewing on 1 January, goals.</li><li>Soma Club Google listing, checked 14 Nov 2026: 19 reviews, 4.8 stars.</li><li>Plan figures and weekly targets are GymGrow targets and my estimates, not forecasts. The full evidence is in <a href="#report" style="color:var(--yel)">Your next 6 months</a>.</li><li>Calls with Ben: Lewis, 11 Nov 2026 (when ads ran, about 15 came through the door and 3 started the 28-day intro; the fixed intro times put people off), and Tara, November 2026 (the intro programme didn't fit the members coming in).</li><li>Soma Grow Sales dashboard, 21 Sep to 19 Nov 2026: lead to booking 18% (27 of 150), show rate 86% (6 of 7), close rate 0 of 6 marked (Ben, 17 Nov 2026: 2 joined, 1 still deciding). Benchmarks are GymGrow's: lead to booking 30%, show rate 50%, close rate 50%, intro to recurring 75%.</li></ol></details>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated 24 November 2026.</p>
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>GymFlow, 12 November 2026. Your profit and loss and cancellations export, sent 17 November 2026. Your questionnaire and call with Lewis, 11 and 12 November 2026. Your existing plan, updated 24 November 2026. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-soma-8837ec', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
-  });
-  function render(openNow){
-    var done=0, now=null;
-    steps.forEach(function(s){
-      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
-      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
-      if(d) done++; else if(!now) now=s;
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
     });
-    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
-    document.getElementById('pcount').textContent=done+' of '+steps.length;
-    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
-    return now;
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
   }
-  steps.forEach(function(s){
-    s.querySelector('.mark').addEventListener('click',function(){
-      var k='done'+s.dataset.n; st[k]=!st[k]; save();
-      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
-      else render(false);
-    });
-  });
-  var first=render(false);
-  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  mark();
 })();
 </script>
-</div>
-<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
-<script id="gg-tabs-script">
-(function(){
-  var SRC="/plans/soma-8837ec/report/full.html", PLAN_PATH="/plans/soma-8837ec/";
-  var T_PLAN="Soma Club: Your next 6 weeks", T_REP="Soma Club: Your next 6 months";
-  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
-  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
-  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  function toAnchor(id){
-    if(!id) return;
-    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
-      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
-      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
-    }catch(e){}
-  }
-  function wire(){
-    var d=fr.contentDocument; if(!d) return;
-    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
-      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
-      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
-      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
-      } else if(!a.target) a.target='_top';
-    });
-    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
-    d.addEventListener('toggle',size,true);
-  }
-  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
-  window.addEventListener('resize',size);
-  function route(first){
-    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
-    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
-    document.title=isRep?T_REP:T_PLAN;
-    if(isRep){
-      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
-      var id=h.indexOf('report/')===0?h.slice(7):'';
-      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
-    } else if(h && h!=='plan'){
-      var el=document.getElementById(h); if(el) el.scrollIntoView();
-    } else if(!first) window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){ route(false); });
-  route(true);
-})();
-</script>
+
 </body></html>

@@ -4,9 +4,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
 <style>:root{
-  --void:#0A0B0D; --bg:#121417; --carbon:#1A1D21; --card:#1F2328; --card2:#121417; --line:#2E333A;
+  --void:#0A0B0D; --bg:#121417; --card:#1F2328; --line:#2E333A;
   --fg:#F3F4F6; --body:#B4BAC3; --muted:#8A919C;
-  --lime:#D4FF3A; --violet:#B44DFF; --vdeep:#7A2BE8; --grid:#5B1FE0; --grn:#2BF08A;
+  --lime:#D4FF3A; --violet:#B44DFF; --vdeep:#7A2BE8; --grid:#5B1FE0;
   --font:"Inter Tight","Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --display:"Inter Tight","Inter",system-ui,-apple-system,sans-serif;
   color-scheme:dark;
@@ -14,20 +14,18 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1152px;margin:0 auto;padding:88px max(16px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:128px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.1;text-wrap:balance}
-h1,h2{font-family:var(--display);font-weight:700}
-h1{font-size:clamp(40px,7.4vw,80px);letter-spacing:-.045em;line-height:1}
+.wrap{max-width:1152px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-left,0px)) 64px;display:flex;flex-direction:column;gap:88px}
+h1,h2,h3{color:var(--fg);margin:0;line-height:1.1;text-wrap:balance;font-family:var(--display);font-weight:700}
+h1{font-size:clamp(36px,6vw,68px);letter-spacing:-.045em}
 h1 em{font-style:normal;color:var(--lime)}
-h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em}
-h3{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.025em;color:var(--fg);margin:0}
+h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}
+h3{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em}
 p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
 a{color:var(--lime)}
-section{display:flex;flex-direction:column;gap:24px;scroll-margin-top:88px}
-.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.6;color:var(--body);max-width:42em}
+section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
+.sub{font-size:clamp(17px,1.6vw,19px);line-height:1.55;max-width:40em}
 .kick{display:flex;align-items:center;gap:10px;font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
-.kick .dot{width:8px;height:8px;border-radius:50%;background:var(--grn);flex:none}
+.kick .dot{width:8px;height:8px;border-radius:50%;background:#2BF08A;flex:none}
 .label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;color:var(--muted)}
 .ph{display:inline-block;margin:0 2px;padding:2px 8px;border:1px dashed var(--muted);border-radius:999px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--fg);line-height:1.3;white-space:nowrap;vertical-align:1px}
 
@@ -37,172 +35,62 @@ section{display:flex;flex-direction:column;gap:24px;scroll-margin-top:88px}
 .logo{display:block;width:124px;height:auto}
 .gym{display:flex;flex-direction:column;padding-left:24px;border-left:1px solid var(--line);font-size:12px;line-height:16px;color:var(--muted)}
 .gym b{font-size:14px;line-height:18px;color:var(--fg)}
-.jumps{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center}
-.jumps a{color:var(--body);text-decoration:none;font-size:14px;font-weight:500;line-height:1.2}
+.jumps{display:flex;gap:6px 18px;flex-wrap:wrap}
+.jumps a{color:var(--body);text-decoration:none;font-size:14px;font-weight:500}
 .jumps a:hover{color:var(--fg)}
-.jumps a:focus-visible,.target:focus-visible,summary:focus-visible,.todo input:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
+.jumps a:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 @media (max-width:640px){
-  .topin{padding-top:12px;padding-bottom:12px;align-items:flex-start}
+  .topin{align-items:flex-start}
   .logo{width:104px}
   .gym{padding-left:14px}
   .jumps{width:100%}
+  section{scroll-margin-top:128px}
+  .wrap{padding-top:40px;gap:64px}
+  body{font-size:16px}
 }
 
-.hero{display:flex;flex-direction:column;gap:28px}
-.hero h1{max-width:14em}
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.road li{display:flex;flex-direction:column;gap:6px;position:relative;padding-top:40px}
-.road li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;box-sizing:border-box;background:var(--bg);border:2px solid var(--fg)}
-.road li::after{content:"";position:absolute;top:6px;left:24px;right:0;height:2px;background:var(--line)}
-.road li:last-child::after{display:none}
-.road li.today::before{background:var(--fg)}
-.road li.on::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 6px rgba(212,255,58,.16)}
-.road li.bigg::before{border:2px dashed var(--violet)}
-.road small{font-size:12px;line-height:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
-.road b{font-family:var(--display);font-size:clamp(30px,4.6vw,52px);font-weight:700;letter-spacing:-.04em;color:var(--fg);line-height:1}
-.road li.on b{color:var(--lime)}
-.road li.bigg b{color:var(--violet)}
-.road span{font-size:14px;color:var(--body);line-height:1.4}
-@media (max-width:640px){
-  .road{grid-template-columns:1fr 1fr;gap:12px}
-  .road li{padding:16px;border:1px solid var(--line);border-radius:14px}
-  .road li::before,.road li::after{display:none}
-  .road li.on{border-color:rgba(212,255,58,.45)}
-  .road small{margin-bottom:2px}
-}
-
-.stats{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
-.stats li{display:flex;flex-direction:column;gap:8px;padding:28px}
-.stats li+li{border-left:1px solid var(--line)}
-.stats b{font-family:var(--display);font-size:44px;line-height:1;font-weight:700;letter-spacing:-.035em;color:var(--fg)}
-.stats strong{font-size:15px;line-height:1.35}
-.stats span{font-size:14px;line-height:1.45;color:var(--muted)}
-@media (max-width:900px){
-  .stats{grid-template-columns:1fr 1fr}
-  .stats li:nth-child(odd){border-left:0}
-  .stats li:nth-child(n+3){border-top:1px solid var(--line)}
-}
-@media (max-width:420px){.stats li{padding:20px}.stats b{font-size:34px}}
-
-.targets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.target{border:1px solid var(--line);border-radius:18px;padding:20px 22px;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:8px;background:transparent;min-width:0}
-.target:hover{border-color:rgba(212,255,58,.45)}
-.target b{font-family:var(--display);font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05;color:var(--fg)}
-.target b em{font-style:normal;color:var(--lime)}
-.target span{font-size:14px;line-height:1.4}
-@media (max-width:760px){.targets{grid-template-columns:1fr}}
-
-.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:48px;padding-bottom:32px;border-bottom:1px solid var(--line)}
-.shead>div:first-child{display:flex;flex-direction:column;gap:14px;max-width:720px}
-.progress{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:0 0 280px}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;color:var(--fg);margin-right:4px}
-.bar{height:8px;width:100%;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--lime);border-radius:99px}
-.bar.zero i{min-width:0;width:0}
-@media (max-width:760px){
-  .shead{flex-direction:column;align-items:stretch;gap:20px}
-  .progress{align-items:stretch;flex:none}
-}
-
-.areas{display:flex;flex-direction:column;gap:16px}
-.area{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:28px;scroll-margin-top:88px}
-.ahead{display:grid;grid-template-columns:auto 1fr auto;gap:18px 20px;align-items:start}
-.anum{width:48px;height:48px;border-radius:50%;background:var(--lime);color:var(--bg);display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:18px}
-.ahead h2{font-size:clamp(26px,3vw,36px)}
-.ahead p{margin-top:10px;font-size:16px;line-height:1.6;max-width:46em}
-.status{display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 12px;white-space:nowrap;background:var(--bg)}
-.status i{width:8px;height:8px;border-radius:50%;background:var(--muted);font-style:normal}
-.metric{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:28px;align-items:start}
-.gauge{background:var(--bg);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px}
+.nums{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.num{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
 .gpair{display:flex;justify-content:space-between;gap:12px}
 .gpair div{display:flex;flex-direction:column;gap:4px;min-width:0}
 .gpair div:last-child{text-align:right;align-items:flex-end}
 .gpair b{font-family:var(--display);font-size:clamp(36px,4vw,48px);letter-spacing:-.04em;line-height:.95;color:var(--fg)}
 .gpair .to{color:var(--lime)}
-.gpair span,.gnote{font-size:13px;color:var(--muted);line-height:1.4}
-.track{position:relative;overflow:visible;height:10px}
+.gpair span{font-size:13px;color:var(--muted);line-height:1.35}
+.num p{font-size:14px;line-height:1.45}
+.track{position:relative;height:10px;border-radius:99px;background:var(--line);overflow:visible}
+.track i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .track em{position:absolute;top:-5px;width:2px;height:20px;background:#fff;border-radius:1px;margin-left:-1px}
-.rules{display:flex;flex-direction:column;gap:14px;font-size:15px;line-height:1.55}
-.rules p b{display:block;margin-bottom:4px}
-.work{display:grid;grid-template-columns:1fr 1fr;gap:28px 36px}
-.work>div{display:flex;flex-direction:column;gap:8px;min-width:0}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.todo li{border-top:1px solid var(--line)}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:13px 0;cursor:pointer;color:var(--fg);font-size:15px;line-height:1.5}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:22px;height:22px;margin:1px 0 0;border:1.5px solid #4A5059;border-radius:7px;display:grid;place-items:center;cursor:pointer;background:transparent}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--lime);border-color:var(--lime)}
-.todo input:checked::after{opacity:1}
-.todo.once input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.hint{font-size:13px;color:var(--muted)}
-.did{font-size:14px;color:var(--fg)}
-.bring{font-size:14px;line-height:1.55;background:var(--bg);border-radius:14px;padding:16px 18px}
-.bring b{color:var(--violet);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:500;display:block;margin-bottom:6px}
-@media (max-width:860px){
-  .metric,.work{grid-template-columns:1fr}
-  .area{padding:20px}
-  .ahead{grid-template-columns:auto 1fr}
-  .status{grid-column:1 / -1;justify-self:start}
+@media (max-width:800px){.nums{grid-template-columns:1fr}}
+
+.months{display:flex;flex-direction:column;gap:14px}
+.month{display:grid;grid-template-columns:1.35fr .85fr;gap:28px 36px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 32px}
+.month header{display:flex;flex-direction:column;gap:8px}
+.focus{color:var(--lime);font-weight:600;font-size:16px}
+.month ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.month li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--fg)}
+.targets{display:flex;flex-direction:column;gap:12px;background:var(--bg);border-radius:16px;padding:18px 18px 8px}
+.targets .label{margin-bottom:4px}
+.targets div{display:flex;flex-direction:column;gap:4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.targets div:last-child{border-bottom:0}
+.targets b{color:var(--fg);font-size:14px;font-weight:600}
+.targets span{font-size:14px;line-height:1.45}
+@media (max-width:800px){
+  .month{grid-template-columns:1fr;padding:20px}
 }
 
-.calls{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:transparent;border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px}
-.card h3{font-size:22px}
-.card p,.card li{font-size:15px;line-height:1.55}
-.card ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
-.when{color:var(--violet);font-weight:600;font-size:13px}
-@media (max-width:900px){.calls{grid-template-columns:1fr}}
-
-.panel{background:var(--vdeep);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:28px;color:rgba(255,255,255,.8)}
-.pin{display:flex;gap:48px;align-items:center}
-.ptext{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.panel{background:var(--vdeep);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px;border-radius:28px;padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:16px;color:rgba(255,255,255,.86)}
 .panel .kick{color:rgba(255,255,255,.72)}
-.panel h2{color:#fff;font-size:clamp(26px,3vw,40px)}
-.panel p{font-size:15px;line-height:1.6}
-.meter{flex:0 0 340px;background:rgba(10,11,13,.28);border-radius:20px;padding:22px 24px}
-.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.checks li{display:flex;flex-direction:column;gap:3px;padding:14px 0;border-top:1px solid rgba(255,255,255,.18)}
-.checks li:first-child{border-top:0;padding-top:0}
-.checks span{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
-.checks b{color:#fff;font-size:20px;letter-spacing:-.02em}
-.checks em{font-style:normal;font-size:13px;font-weight:600;color:rgba(255,255,255,.85)}
-.pfoot{padding-top:22px;border-top:1px solid rgba(255,255,255,.2);font-size:14px;color:rgba(255,255,255,.75)}
-@media (max-width:860px){.pin{flex-direction:column;align-items:stretch;gap:22px}.meter{flex:none}}
+.panel h2{color:#fff}
+.panel p{font-size:16px;line-height:1.6;max-width:40em}
+.panel ul{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:16px;color:#fff}
 
-.mcols{display:flex;gap:64px;align-items:flex-start}
-.mleft{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
-.mleft h2{font-size:clamp(26px,3vw,32px)}
-.report ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column}
-.report li{padding:14px 0;border-top:1px solid var(--line);font-size:15px;color:var(--fg)}
-.mright{flex:0 0 380px;display:flex;flex-direction:column;gap:16px}
-.mright .card{background:var(--card)}
-@media (max-width:900px){.mcols{flex-direction:column;gap:28px}.mright{flex:none;width:100%}}
+.re{border:1px solid var(--line);border-radius:24px;padding:28px 32px;display:flex;flex-direction:column;gap:12px;max-width:720px}
+.re time{font-family:var(--display);font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;color:var(--lime);font-weight:700;line-height:1}
+@media (max-width:640px){.re{padding:20px}}
 
-.later{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.job{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;min-width:0}
-.job .when{font-size:13px}
-.job p{font-size:15px;line-height:1.55}
-.job ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px;font-size:15px}
-.fold{border-top:1px solid var(--line);padding-top:12px}
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600;font-size:15px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.fold>summary::-webkit-details-marker{display:none}
-.fold>summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.6px solid var(--muted);border-bottom:1.6px solid var(--muted);transform:rotate(45deg);margin-top:-4px}
-.fold[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
-.fold .in{margin-top:12px;display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:1.55}
-.findings{display:flex;flex-direction:column;gap:10px}
-.findings .fold{border:1px solid var(--line);border-radius:16px;padding:4px 18px 4px}
-.findings .fold>summary{padding:14px 0}
-@media (max-width:800px){.later{grid-template-columns:1fr}}
-
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:20px;border-top:1px solid var(--line);padding-top:32px}
-.foot .fold{border-top:0;padding-top:0}
-.foot ol{margin:12px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+.foot{border-top:1px solid var(--line);padding-top:28px;display:flex;flex-direction:column;gap:16px;font-size:14px;color:var(--muted);scroll-margin-top:88px}
 .fbrand .logo{width:104px;opacity:.9}
-@media (max-width:640px){
-  .wrap{padding-top:48px;gap:80px}body{font-size:16px}.gpair b{font-size:34px}
-  section,.area{scroll-margin-top:128px}
-}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head><body>
@@ -210,493 +98,164 @@ section{display:flex;flex-direction:column;gap:24px;scroll-margin-top:88px}
   <div class="brand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>CrossFit Crawley</b><span>Sean's plan</span></span></div>
   <nav class="jumps" aria-label="On this page">
     <a href="#now">Now</a>
-    <a href="#target">90 days</a>
-    <a href="#areas">Three areas</a>
+    <a href="#numbers">Numbers</a>
+    <a href="#months">Months</a>
     <a href="#checkin">Check-in</a>
   </nav>
 </div></header>
 <main class="wrap" id="plan">
+
 <section id="now">
-  <header class="hero">
-    <p class="kick"><i class="dot"></i>Where you are now</p>
-    <h1>Sean, CrossFit Crawley is at about <em>11,200 pounds</em> a month</h1>
-    <p class="sub">You want real sustainability: three full-time coaches, systems instead of firefighting, and the choice to coach the classes you love. Your ads already work. The leak is what happens around them.</p>
-  </header>
-  <ul class="stats">
-    <li><b>70</b><strong>new leads since 3 Nov</strong><span>38 of them booked a consultation (54%). Your ads work.</span></li>
-    <li><b>34%</b><strong>hear from a person within a day</strong><span>24 of 70, from 3 to 26 Nov. The rest wait hours, or longer.</span></li>
-    <li><b>29%</b><strong>of consultations sign up</strong><span>6 of 21 since 3 Nov. At 50% it would have been about 10.</span></li>
-    <li><b>66%</b><strong>still paying after 28 days</strong><span>21 of 32 sign-ups since September. 9 cancelled. 4 never came to a first session.</span></li>
+  <p class="kick"><i class="dot"></i>Where you are, and where you will be</p>
+  <h1>About 11,200 pounds a month now. <em>13,100 pounds</em> by 28 February.</h1>
+  <p class="sub">15,000 pounds a month by 31 May is the goal after that.</p>
+</section>
+
+<section id="numbers">
+  <p class="kick">The three numbers we are moving</p>
+  <h2>Today, and the 90-day target.</h2>
+  <ul class="nums">
+    <li class="num">
+      <span class="label">Same-day contact</span>
+      <div class="gpair">
+        <div><b>34%</b><span>Today. 24 of 70.</span></div>
+        <div><b class="to">100%</b><span>In 90 days.</span></div>
+      </div>
+      <div class="bar track" role="img" aria-label="Same-day contact is 34 percent today. The 90-day target is 100 percent."><i style="width:34%"></i><em style="left:calc(100% - 2px)"></em></div>
+      <p>New leads who hear from a person within one working day. From 3 to 26 November.</p>
+    </li>
+    <li class="num">
+      <span class="label">Close rate</span>
+      <div class="gpair">
+        <div><b>29%</b><span>Today. 6 of 21.</span></div>
+        <div><b class="to">50%</b><span>In 90 days.</span></div>
+      </div>
+      <div class="bar track" role="img" aria-label="Close rate is 29 percent today. The 90-day target is 50 percent."><i style="width:29%"></i><em style="left:50%"></em></div>
+      <p>Of the people who came to a consultation, the share who signed up. Since 3 November.</p>
+    </li>
+    <li class="num">
+      <span class="label">Still paying after 28 days</span>
+      <div class="gpair">
+        <div><b>66%</b><span>Today. 21 of 32.</span></div>
+        <div><b class="to">75%</b><span>In 90 days.</span></div>
+      </div>
+      <div class="bar track" role="img" aria-label="66 percent are still paying after 28 days. The 90-day target is 75 percent."><i style="width:66%"></i><em style="left:75%"></em></div>
+      <p>Of the people who signed up, the share still paying after the first 28 days. Sign-ups since September.</p>
+    </li>
   </ul>
-  <p>Already above the line: lead to booking at 54% (the line to hold is 30%), show rate at 56% (20 of 36, the line to hold is 50%), and Google at 4.9 from 55 reviews. You have added about 3,000 pounds a month since September. Selling straight onto 12-month memberships works for you. Paying members: <span class="ph">Not in the plan yet</span>. They are still in Wodify.</p>
 </section>
 
-<section id="target">
-  <header class="hero">
-    <p class="kick"><i class="dot"></i>Where you are going</p>
-    <h2>13,100 pounds a month by 28 February</h2>
-    <p class="sub">That is the next stop on your road, inside the next 90 days. The line rises about 630 pounds a month: about 11,800 pounds by the end of December, about 12,500 pounds by 31 January, and about 13,100 pounds by 28 February. At about 115 pounds a member, that is 5 or 6 more paying members a month than leave. 15,000 pounds a month by 31 May stays the 6-month goal. Three full-time coaches stays the big goal.</p>
-  </header>
-  <ol class="road" aria-label="Revenue from today to the big goal">
-    <li class="today"><small>Today</small><b>£11.2k</b><span>a month today</span></li>
-    <li class="on"><small>28 Feb</small><b>£13.1k</b><span>a month by 28 Feb, your 90-day target</span></li>
-    <li><small>31 May</small><b>£15k</b><span>a month by 31 May, your 6-month goal</span></li>
-    <li class="bigg"><small>Big goal</small><b>3</b><span>full-time coaches, your big goal</span></li>
-  </ol>
-  <p>Three numbers get you there. Each one has a start, a target, and a weekly input underneath.</p>
-  <div class="targets">
-    <a class="target" href="#area-1"><span class="label">1. Same-day contact</span><b>34% <em>to all of them</em></b><span>Every new lead hears from a person within one working day.</span></a>
-    <a class="target" href="#area-2"><span class="label">2. Close rate</span><b>29% <em>to 50%</em></b><span>Of the people who come to a consultation, the share who sign up.</span></a>
-    <a class="target" href="#area-3"><span class="label">3. Still paying after 28 days</span><b>66% <em>to 75%</em></b><span>Of the people who sign up from December, the share still paying after 28 days.</span></a>
+<section id="months">
+  <div>
+    <p class="kick">December, January, February</p>
+    <h2>What you do each week, and the target that month.</h2>
+    <p class="sub">Each month has one first focus. The targets below build to the three numbers above. They are targets, not forecasts.</p>
   </div>
-</section>
-
-<section id="areas">
-  <div class="shead"><div>
-    <p class="kick">The path for the next 90 days</p>
-    <h2>Three areas. One number each.</h2>
-    <p>You would not add weight to a lift before the movement is right. First every lead hears from you the day they come in, more of the right people sign up, and every new member gets through the first month. You are on track when the number hits the line and stays there. The ticks below are the input: what you do so the number can move. They are saved on this device only.</p>
-  </div>
-  <div class="progress" aria-live="polite"><p><b>0 of 3</b> on track</p><div class="bar zero"><i></i></div></div></div>
-
-  <div class="areas">
-  <article class="area" id="area-1">
-    <header class="ahead">
-      <span class="anum" aria-hidden="true">1</span>
+  <div class="months">
+    <article class="month">
       <div>
-        <p class="kick">Same-day contact</p>
-        <h2>Every new lead hears from you the same day</h2>
-        <p>This number is the share of new leads who get a call or message from a person within one working day. 24 of 70 did, from 3 to 26 November. 145 people who asked about the gym have no booking. Leads cool off the longer they wait. In September, when you messaged and called every lead yourself, more of them booked.</p>
-      </div>
-      <p class="status"><i aria-hidden="true"></i>Not on track yet</p>
-    </header>
-    <div class="metric">
-      <div class="gauge">
-        <div class="gpair">
-          <div><span class="label">Start</span><b>34%</b><span>24 of 70</span></div>
-          <div><span class="label">Target</span><b class="to">100%</b><span>all of them</span></div>
-        </div>
-        <div class="bar track" role="img" aria-label="Same-day contact is 34 percent. The target is 100 percent."><i style="width:34%"></i><em style="left:calc(100% - 2px)" title="Target: all of them"></em></div>
-        <p class="gnote">Today, 3 to 26 November. Target: every new lead, every week from 14 December. The white mark is the target.</p>
-      </div>
-      <div class="rules">
-        <p><b>On track when</b> every new lead hears from a person within one working day, 2 weeks in a row, and lead to booking stays at 30% or more. Lead to booking is on track today: 54% (38 of 70). Show rate is on track to hold: 56% (20 of 36), against a 50% line.</p>
-        <p><b>It should also move</b> leads with no booking, from 145 to under 100 by 31 January, and new leads a week, from 21 (20 to 26 November) to 20 or more. In October the ads wore out and nothing new went up for 9 days, and only 4 people signed up that month. 3 ads brought 55 of your 70 leads since 27 October.</p>
-        <p><b>If it has not moved in 2 weeks</b> and every new lead is getting a call, read the notes, write down why people do not book, and bring them to the Tuesday sales call. If you are sending 4 videos every 2 weeks and leads drop under 20 a week for 2 weeks, bring the ads to the Monday or Friday ads call.</p>
-      </div>
-    </div>
-    <div class="work">
-      <div>
-        <p class="label">Once, so this number is real</p>
-        <ul class="todo once">
-          <li><label><input type="checkbox" data-k="a1o1" data-kind="once"><span>Share your starting-numbers questionnaire with lewis@gymgrow.ai and tara@gymgrow.ai, so the numbers marked to check can be confirmed.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1o2" data-kind="once"><span>Finish adding our developer to your WhatsApp Business account, using the steps Elle sent on 20 November, so every call and message to a lead goes through Grow Sales and counts.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1o3" data-kind="once"><span>Move your members from Wodify into GrowHQ, using every step at growhq.co.uk/migration. Then you can see who trains, who goes quiet and who leaves. Once everyone has moved, cancel Wodify and save about 350 pounds a month.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1o4" data-kind="once"><span>Log every sign-up the way agreed on 22 November: Intro with what they paid for their first month, then Recurring with the rest of their contract.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1o5" data-kind="once"><span>Mark every consultation in Grow Sales: came or missed, and signed up or not.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1o6" data-kind="once"><span>Finish your notes on your last 10 to 20 joiners: who they are, why they joined, and so what, five times, until you reach the feeling. Tara sent the examples on 25 November.</span></label></li>
+        <header>
+          <p class="label">December 2026</p>
+          <h3>Every new lead hears from you the same day</h3>
+          <p class="focus">First focus: same-day contact.</p>
+        </header>
+        <ul>
+          <li>In the first week, connect WhatsApp to Grow Sales, move members from Wodify into GrowHQ, and mark every consultation and every sign-up, so the number can be counted.</li>
+          <li>Each day, call every new lead the day they come in, or the next working day. If they do not answer, message them from Grow Sales and call the next day. Keep a set time for this, outside your classes.</li>
+          <li>Write a note on each call, and work back through the 145 leads with no booking, newest first, 10 a day.</li>
+          <li>Every 2 weeks, film 4 new videos in the gym, you speaking to camera, and send them in. Start with the scripts from 20 November.</li>
+          <li>From the week of 21 December, book each new member's first 2 weeks, and call them the day before the first session.</li>
         </ul>
       </div>
+      <div class="targets">
+        <span class="label">Targets for December</span>
+        <div><b>Same-day contact</b><span>The 90-day target, every week from 14 December.</span></div>
+        <div><b>Close rate</b><span class="ph">Not in the plan yet</span></div>
+        <div><b>Still paying after 28 days</b><span class="ph">Not in the plan yet</span></div>
+      </div>
+    </article>
+    <article class="month">
       <div>
-        <p class="label">Every week</p>
-        <ul class="todo weekly">
-          <li><label><input type="checkbox" data-k="a1w1" data-kind="week"><span>Block a time every day to call new leads, outside your classes, so a lead never waits until you are out of class.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1w2" data-kind="week"><span>Call every new lead the day they come in, and the next working day at the latest. If they do not answer, send a WhatsApp from Grow Sales and call again the next day.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1w3" data-kind="week"><span>Keep the automatic reply. It reaches every lead within about a minute. Your call comes after it, not instead of it.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1w4" data-kind="week"><span>Write a note on each call: what was said, and whether they booked.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1w5" data-kind="week"><span>Work back through the 145 leads with no booking, newest first, 10 a day.</span></label></li>
-          <li><label><input type="checkbox" data-k="a1w6" data-kind="week"><span>Every 2 weeks, film 4 new videos in the gym, in one take, with you speaking to camera, and send them to my team. Start with the women's scripts 1 to 3 and the men's scripts 1 to 3 from 20 November. My team runs the ads. Today: 0 new videos since those 10 scripts.</span></label></li>
-        </ul>
-        <p class="hint">Tick a weekly action when it is happening. It stays on the list.</p>
-        <p class="did" aria-live="polite"></p>
-      </div>
-    </div>
-    <p class="bring"><b>Bring it to the group calls</b> Tuesday 1pm sales call. The next one named in the plan is Tuesday 8 December. Bring your call script and your call notes. Ads calls are Monday 2pm and Friday 2pm. The next ones named in the plan are Monday 14 December and Friday 18 December. Bring your joiner notes and your new videos.</p>
-  </article>
-
-  <article class="area" id="area-2">
-    <header class="ahead">
-      <span class="anum" aria-hidden="true">2</span>
-      <div>
-        <p class="kick">Close rate</p>
-        <h2>More of the right people sign up at the consultation</h2>
-        <p>Close rate is the share of people who came to a consultation and signed up. 6 of 21 did, since 3 November. Since August it is 19%. At 50%, the 20 people who came from 3 to 26 November would have been about 10 sign-ups, not 6. You still decide who is right for the gym. Kirstie and Michelle, your last two, are the kind of member you want. The aim is more of the right people saying yes.</p>
-      </div>
-      <p class="status"><i aria-hidden="true"></i>Not on track yet</p>
-    </header>
-    <div class="metric">
-      <div class="gauge">
-        <div class="gpair">
-          <div><span class="label">Start</span><b>29%</b><span>6 of 21</span></div>
-          <div><span class="label">Target</span><b class="to">50%</b><span>by 28 February</span></div>
-        </div>
-        <div class="bar track" role="img" aria-label="Close rate is 29 percent. The target is 50 percent."><i style="width:29%"></i><em style="left:50%" title="Target: 50 percent"></em></div>
-        <p class="gnote">Today, since 3 November. Grow Sales was corrected on 25 November. This number gets checked again on Monday 7 December. The white mark is 50%.</p>
-      </div>
-      <div class="rules">
-        <p><b>On track when</b> close rate is 50% or more, 2 weeks in a row, by 28 February, and every consultation that week has a note written straight after. Notes today: <span class="ph">Not in the plan yet</span>.</p>
-        <p><b>Why this moves it</b> when everyone who needs to agree is in the room, and the price comes with the whole picture of what they get, more of the right people say yes on the day. On 19 November we agreed you give the starting price on the first call only while close rate is healthy. At 29% it is not there yet. You told me memberships start at about 100 pounds.</p>
-        <p><b>If it has not moved in 2 weeks</b> and every consultation has a note, read the notes, write down the top 3 reasons people said no, and bring them to the Tuesday sales call.</p>
-      </div>
-    </div>
-    <div class="work">
-      <div>
-        <p class="label">Once</p>
-        <ul class="todo once">
-          <li><label><input type="checkbox" data-k="a2o1" data-kind="once"><span>Learn the sales script from the step in the platform, and role-play it on the Tuesday sales call.</span></label></li>
+        <header>
+          <p class="label">January 2027</p>
+          <h3>More of the right people sign up</h3>
+          <p class="focus">First focus: close rate.</p>
+        </header>
+        <ul>
+          <li>Run each consultation on the sales script. On the confirmation call, ask whether anyone else needs to agree, and invite them along.</li>
+          <li>Straight after each consultation, write a note: what they want, what is stopping them, and whether they signed up. Keep the starting price on the first call until close rate is at its target.</li>
+          <li>Call each new member the day before the first session, at the end of week 1, and at day 28. If they ask to cancel, call them first and offer a fix.</li>
+          <li>The December calls to new leads carry on every week.</li>
         </ul>
       </div>
+      <div class="targets">
+        <span class="label">Targets for January</span>
+        <div><b>Same-day contact</b><span>Hold the 90-day target.</span></div>
+        <div><b>Close rate</b><span class="ph">Not in the plan yet</span></div>
+        <div><b>Still paying after 28 days</b><span>Counted on 31 January, against the 90-day target.</span></div>
+      </div>
+    </article>
+    <article class="month">
       <div>
-        <p class="label">Every week</p>
-        <ul class="todo weekly">
-          <li><label><input type="checkbox" data-k="a2w1" data-kind="week"><span>Run each consultation on that script.</span></label></li>
-          <li><label><input type="checkbox" data-k="a2w2" data-kind="week"><span>On the confirmation call, ask whether anyone else needs to agree, and invite them along, as you planned on 22 November.</span></label></li>
-          <li><label><input type="checkbox" data-k="a2w3" data-kind="week"><span>Keep the starting price for the first call until close rate is at the line. Do not drop it while 29% is the number.</span></label></li>
-          <li><label><input type="checkbox" data-k="a2w4" data-kind="week"><span>Straight after each consultation, write a note: what they want, what is stopping them, and whether they signed up.</span></label></li>
-        </ul>
-        <p class="hint">Tick a weekly action when it is happening. It stays on the list.</p>
-        <p class="did" aria-live="polite"></p>
-      </div>
-    </div>
-    <p class="bring"><b>Bring it to the group call</b> Tuesday 1pm sales call. Bring your consultation notes, or a recording. The dated one in the plan for this work is Tuesday 5 January, and the next sales call named before that is Tuesday 8 December.</p>
-  </article>
-
-  <article class="area" id="area-3">
-    <header class="ahead">
-      <span class="anum" aria-hidden="true">3</span>
-      <div>
-        <p class="kick">Still paying after 28 days</p>
-        <h2>Every new member gets through their first month</h2>
-        <p>This is intro to recurring: of the people who signed up, the share still paying a membership after their first 28 days. 21 of 32 are, from your sheet. 9 cancelled, 2 are on hold until January or February, and 1 moved to a smaller membership. 4 of the 9 never came to a first session. There is no call before someone's first session, and no set check-in in their first 28 days. January is your busiest month for new members.</p>
-      </div>
-      <p class="status"><i aria-hidden="true"></i>Not on track yet</p>
-    </header>
-    <div class="metric">
-      <div class="gauge">
-        <div class="gpair">
-          <div><span class="label">Start</span><b>66%</b><span>21 of 32</span></div>
-          <div><span class="label">Target</span><b class="to">75%</b><span>by 31 January</span></div>
-        </div>
-        <div class="bar track" role="img" aria-label="66 percent are still paying after 28 days. The target is 75 percent."><i style="width:66%"></i><em style="left:75%" title="Target: 75 percent"></em></div>
-        <p class="gnote">Today, sign-ups from 8 September to 17 November. Target: 75% of everyone who signs up from December, counted by 31 January. The white mark is 75%.</p>
-      </div>
-      <div class="rules">
-        <p><b>On track when</b> 3 in 4 of the people who sign up in December are still paying after their first 28 days, and every new member got a call before their first session with their first 2 weeks booked. That call share today: <span class="ph">Not in the plan yet</span>. The first count is Monday 28 December.</p>
-        <p><b>Also watch, from February</b> members leaving each month, as a share of paying members. Today: <span class="ph">Not in the plan yet</span>. Count it for 4 weeks from 8 February, then the target is 4% or less a month. On the Monday calls, on track means at least half of the members you call come in within 7 days, 2 weeks in a row. February is the month people quit most. How many leave is my estimate until it is counted, and the revenue line depends on it.</p>
-        <p><b>If it has not moved in 2 weeks</b> and every new member gets their calls, write down each reason people still cancel in the first month and bring them to the Tuesday sales call. If everyone on the quiet-member list gets a call and fewer than half come in within 7 days for 2 weeks, bring the notes to that same call.</p>
-      </div>
-    </div>
-    <div class="work">
-      <div>
-        <p class="label">Once</p>
-        <ul class="todo once">
-          <li><label><input type="checkbox" data-k="a3o1" data-kind="once"><span>Write your first 28 days plan from the step and template in the platform: what happens on day 1, in week 1, and at day 28.</span></label></li>
-          <li><label><input type="checkbox" data-k="a3o2" data-kind="later"><span>From the week of Monday 8 February, once members are in GrowHQ: list everyone who left since 1 September, with the month and the reason if you know it. That list is the starting number for who leaves.</span></label></li>
+        <header>
+          <p class="label">February 2027</p>
+          <h3>Call members before they drift off</h3>
+          <p class="focus">First focus: members who have gone quiet.</p>
+        </header>
+        <ul>
+          <li>Once, list everyone who left since 1 September, with the month and the reason if you know it. That starting figure is <span class="ph">Not in the plan yet</span>.</li>
+          <li>Every Monday, call every paying member who has not been in for 7 days or more. Book the next class on the call, and write a note.</li>
+          <li>The calls to new leads, the notes after consultations, and the first-month calls carry on.</li>
         </ul>
       </div>
-      <div>
-        <p class="label">Every week</p>
-        <ul class="todo weekly">
-          <li><label><input type="checkbox" data-k="a3w1" data-kind="week"><span>When someone signs up, book their first 2 weeks of classes with them there and then.</span></label></li>
-          <li><label><input type="checkbox" data-k="a3w2" data-kind="week"><span>Call every new member the day before their first session, and check they came. If they did not, call them the same day and rebook.</span></label></li>
-          <li><label><input type="checkbox" data-k="a3w3" data-kind="week"><span>Call every new member at the end of week 1, and again at day 28, to ask how it is going.</span></label></li>
-          <li><label><input type="checkbox" data-k="a3w4" data-kind="week"><span>Anyone who asks to cancel gets a call with you first. Find the real reason and offer a fix first: a class time that fits round childcare or work, adapted sessions, or more check-ins. Write the reason down.</span></label></li>
-          <li><label><input type="checkbox" data-k="a3w5" data-kind="later"><span>From the week of Monday 8 February: every Monday, you or your coach pull every paying member not in for 7 days or more from GrowHQ, and call each one. A call, not a text. Book their next class on the call, and write a note.</span></label></li>
-        </ul>
-        <p class="hint">Tick a weekly action when it is happening. It stays on the list. The February call starts that week, not before.</p>
-        <p class="did" aria-live="polite"></p>
+      <div class="targets">
+        <span class="label">Targets for February</span>
+        <div><b>Same-day contact</b><span>Hold the 90-day target.</span></div>
+        <div><b>Close rate</b><span>The 90-day target, by the end of the month.</span></div>
+        <div><b>Still paying after 28 days</b><span class="ph">Not in the plan yet</span></div>
       </div>
-    </div>
-    <p class="bring"><b>Bring it to the group calls</b> Tuesday 1pm sales call, and Wednesday 1pm Q&amp;A. Bring your first 28 days plan and your call notes. The Tuesday sales call named for the February member calls is Tuesday 9 February.</p>
-  </article>
+    </article>
   </div>
 </section>
 
 <section id="checkin">
   <div class="panel">
-    <div class="pin">
-      <div class="ptext">
-        <p class="kick"><i class="dot"></i>Your group session</p>
-        <h2>Thursday at 11am. Bring the three numbers.</h2>
-        <p>This is the booked check-in. Every Thursday at 11am, on the Growth call, we look at same-day contact, close rate, and who is still paying after 28 days, and we say whether each one is on track. It is the weekly coaching call for every gym, whatever else you are working on. The next date named in the plan was Thursday 3 December, and the call stays booked every Thursday at 11am. All times are UK time. If you are coaching during it, the recording is shared, and you can post your work in your Slack channel instead.</p>
-        <p>You do the work yourself, with your coach. The platform has the template for each piece. You build it and bring it to this call, and a coach checks it with you.</p>
-      </div>
-      <div class="meter" aria-label="Whether the three numbers are on track">
-        <ul class="checks">
-          <li><span>Same-day contact</span><b>34% to 100%</b><em>Not on track yet</em></li>
-          <li><span>Close rate</span><b>29% to 50%</b><em>Not on track yet</em></li>
-          <li><span>Still paying after 28 days</span><b>66% to 75%</b><em>Not on track yet</em></li>
-        </ul>
-      </div>
-    </div>
-    <p class="pfoot">Lead to booking (54%) and show rate (56%) are already above the line. Hold them. If a number has not moved in 2 weeks, you will hear about it in your Slack channel, and we change how you are doing it. My team runs your ads from the videos you film.</p>
-  </div>
-
-  <div class="shead" style="border-bottom:0;padding-bottom:0"><div>
-    <p class="kick">Also booked every week</p>
-    <h2>Where you practise the work.</h2>
-    <p>Thursday is the check-in for the three numbers. These calls are where you bring the work itself. Each time below is already in your plan.</p>
-  </div></div>
-  <div class="calls">
-    <article class="card"><p class="when">Tuesday, 1pm</p><h3>Sales call</h3><p>We practise your calls and consultations: new leads, calls to new members, consultations, and conversations before anyone leaves.</p><p>Next one named in the plan: Tuesday 8 December. Bring your call script and your call notes. Tuesday 5 January is the one for consultation notes. Tuesday 9 February is the one for the member calls.</p></article>
-    <article class="card"><p class="when">Monday 2pm and Friday 2pm</p><h3>Ads calls</h3><p>Your ads, your new videos and your scripts, checked with you.</p><p>Next ones named in the plan: Monday 14 December and Friday 18 December. Bring your joiner notes and your new videos.</p></article>
-    <article class="card"><p class="when">Wednesday, 1pm</p><h3>Q&amp;A call</h3><p>Bring any question, and the work from the three areas: GrowHQ, your numbers, and your first 28 days plan.</p><p>The Wednesday dates named later in the plan are 13 January for the P&amp;L, 27 January for your coach's role, 10 March for your posts, and 5 May for profit and coach two.</p></article>
-  </div>
-
-  <div class="mcols" id="monday">
-    <div class="mleft">
-      <p class="kick">Every Monday</p>
-      <h2>The numbers that show whether you are doing it</h2>
-      <div class="report"><ul>
-        <li>Grow Sales fills these in: new leads, lead to booking, show rate, close rate, intro to recurring, and how fast each lead heard from a person.</li>
-        <li>Your part is making every call and message from Grow Sales, and marking every consultation came or missed, and every sign-up.</li>
-        <li>New videos sent to my team, every 2 weeks.</li>
-        <li>From the first 28 days work: last week's sign-ups, and how many got their call before their first session. First count Monday 28 December.</li>
-        <li>From 8 February: the Monday check. How many were on the list, how many you called, how many came in, and members who left, with their reasons.</li>
-        <li>From March: your posts last week, and friends of members who booked in.</li>
-        <li>From your coach taking jobs: your hours last week, and the jobs he did on his own. Hours today are still to check.</li>
-      </ul></div>
-      <details class="fold"><summary>What keeps running after each job is in place</summary>
-        <div class="in"><ul>
-          <li>Monday numbers: every consultation from last week has an outcome, and every sign-up is logged. You, every Monday.</li>
-          <li>Every new lead hears from a person the day they come in, from Grow Sales. You, then your coach, every day.</li>
-          <li>4 new ad videos sent to my team. You, every 2 weeks.</li>
-          <li>A call before every new member's first session, at the end of week 1, and at day 28. You, then your coach, every time.</li>
-          <li>A note after every consultation. Whoever takes it, every time.</li>
-          <li>Your P&amp;L, with your wage in it. You, by the 10th of every month.</li>
-          <li>A call to every paying member not in for 7 days or more. You or your coach, every Monday from 8 February.</li>
-          <li>A call with every member who asks to cancel, and the reason written down. You, every time.</li>
-          <li>3 posts a week showing your community, and members asked to bring a friend. You or your coach, every week from March.</li>
-        </ul></div>
-      </details>
-      <p class="src" hidden>Every habit above is added to your Routines in the platform, so it is tracked for you each week.</p>
-    </div>
-    <div class="mright">
-      <div class="card"><h3>What I will do</h3><ul>
-        <li>Check your Monday numbers every week. If one has not moved in 2 weeks, you will hear about it in your Slack channel.</li>
-        <li>My team runs your ads, from the videos you film.</li>
-        <li>On Monday 7 December, recheck your close rate and intro to recurring once Grow Sales matches your count.</li>
-      </ul></div>
-      <div class="card"><h3>Who calls your new leads</h3><p>Every part of this plan works with you and your coach calling leads. If you would rather a sales rep from my team called your new leads, that is part of working one to one with me, the second option in the road I sent you on 25 November. Either way, nobody runs ads without someone calling every lead.</p></div>
-    </div>
+    <p class="kick"><i class="dot"></i>Your weekly check-in</p>
+    <h2>Thursday at 11am.</h2>
+    <p>This is the Growth call, booked every week. Bring this from the week just gone:</p>
+    <ul>
+      <li>Same-day contact, close rate, and still paying after 28 days.</li>
+      <li>The actions you did from this month's list.</li>
+    </ul>
+    <p>We say whether each number is on its target. All times are UK time. If you are coaching, the recording is shared, and you can post the work in your Slack channel instead.</p>
   </div>
 </section>
 
-<section id="later">
-  <div class="shead"><div>
-    <p class="kick">Still in your plan</p>
-    <h2>The other jobs, with their dates.</h2>
-    <p>The three areas above are the path for these 90 days. These four jobs stay in the plan so nothing is dropped. The first two sit inside the 90 days. Instagram and paying yourself come after 28 February, on the way to 15,000 pounds a month by 31 May, and then three full-time coaches.</p>
-  </div></div>
-  <div class="later">
-    <article class="job">
-      <p class="when">Week of Monday 11 January</p>
-      <h3>See what is left each month</h3>
-      <p>You took about 5,000 pounds from your tax savings to pay for ads, the refurb and your coach. Part is due in January and part in July. You are waiting on your accountant's report. Without a monthly P&amp;L, you cannot see what is left, or when you can afford coach two.</p>
-      <p><b>Profit after all costs, including your wage.</b> Today: <span class="ph">Not in the plan yet</span>. Target: 20% by 31 May.</p>
-      <details class="fold"><summary>What you do</summary><div class="in">
-        <ul>
-          <li>Fill in the P&amp;L template in the platform for September, October, November and December. Include your coach's wage, the refurb, ads, Wodify, your GymGrow membership, and your own wage.</li>
-          <li>From your accountant's report, write down how much tax is due in January and in July, and how much you set aside each month to cover July.</li>
-          <li>Mark each of your biggest costs: keep, cut or renegotiate.</li>
-          <li>Check profit after all costs against 20%.</li>
-        </ul>
-        <p>On track when 4 months of P&amp;L are in, the July tax has a monthly amount set aside, and every big cost has a decision. Months with the P&amp;L filled in by the 10th of the next month: today 0, target every month. If profit is under 20% for 2 months, bring the P&amp;L to the Wednesday Q&amp;A.</p>
-        <p>Bring it to the Wednesday 1pm Q&amp;A on Wednesday 13 January.</p>
-      </div></details>
-    </article>
-    <article class="job">
-      <p class="when">Week of Monday 25 January</p>
-      <h3>Your coach's role, then the jobs you have proven</h3>
-      <p>You hired your first full-time coach this autumn. He was in marketing and a member for a year. He coaches and does marketing now. There is no written role yet, and you are not sure which jobs to hand him. You want him taking consultations within about 4 weeks of 23 November. Most jobs still run through you.</p>
-      <p><b>Your hours a week.</b> Today: <span class="ph">Not in the plan yet</span>. It is in your questionnaire. The target hours are set with a coach on Wednesday 27 January, from your time audit, not guessed before then.</p>
-      <details class="fold"><summary>What you do</summary><div class="in">
-        <ul>
-          <li>Fill in the time audit from the step in the platform: every job you do in a week, and the hours each takes.</li>
-          <li>Hand over the jobs you have already proven in the three areas: calling new leads, and the calls to new members before their first session.</li>
-          <li>Write his role down: what he owns, the number that shows it is going well, and by when.</li>
-          <li>Hand each job over in three stages: he watches you, you watch him, then he does it on his own.</li>
-          <li>He takes consultations once he has role-played the sales script on the Tuesday sales call.</li>
-        </ul>
-        <p>On track when he owns the jobs in his role, the numbers they move hold for 2 weeks without you, and your hours are down. Target for him doing the jobs on his own: Sunday 7 March. Same-day contact stays at 100% while he takes the calls. If a number drops after he takes a job, go back a stage, and bring it to the Wednesday Q&amp;A.</p>
-        <p>Bring the time audit and his written role to the Wednesday 1pm Q&amp;A on Wednesday 27 January, and the Thursday 11am Growth call on Thursday 28 January.</p>
-      </div></details>
-    </article>
-    <article class="job">
-      <p class="when">Week of Monday 8 March, after the 90 days</p>
-      <h3>Show your community, and members bring friends</h3>
-      <p>People who see your ad look you up first. You posted 7 times from 18 September to 19 November, and 3 of the 7 were selling. Checked 26 November: 2,365 followers. Your best posts show the community. None has a member saying why they joined. Your 5th birthday, CHAD1000X for Help for Heroes, and the workshop with Michaela Breeze are the kind that work.</p>
-      <p><b>Friends of members who book in, each month.</b> Today: <span class="ph">Not in the plan yet</span>. Bring a Buddy Week, 9 to 14 November, was not counted. Target: 4 a month by 31 May.</p>
-      <details class="fold"><summary>What you do</summary><div class="in">
-        <ul>
-          <li>Write down 3 values CrossFit Crawley stands for. Each post shows one of them.</li>
-          <li>Post 3 times a week: members training, your values, and members saying in their own words why they joined.</li>
-          <li>Take trial offers and other selling lines out of your posts. Your ads do the selling. Move the timetable from your grid into your members' app and your website.</li>
-          <li>Every week, ask members in person to bring a friend to a class. Target: 10 asks a week. Count every friend who books in.</li>
-        </ul>
-        <p>Posts that show members, your values, or a member in their own words, with no offer: 4 in 9 weeks today, target 3 a week. On track when you have posted 3 times a week for 3 weeks in a row, and friends of members are booking in every month. If you are posting and asking and no friends book in for 2 weeks, ask your 5 most loyal members who they would bring, and bring what you have tried to the Wednesday Q&amp;A on Wednesday 10 March.</p>
-      </div></details>
-    </article>
-    <article class="job">
-      <p class="when">Week of Monday 3 May</p>
-      <h3>Pay yourself, and plan coach two</h3>
-      <p>Your big goal is three full-time coaches and a gym that does not need you there. About 19,000 pounds a month is the figure on that road. Coach two comes when the revenue pays for them, your wage, and 20% profit. The plan line when this job starts is about 14,400 pounds a month. The target is 15,000 pounds a month by 31 May, with 20% profit after your wage.</p>
-      <details class="fold"><summary>What you do</summary><div class="in">
-        <ul>
-          <li>Fill in your P&amp;L by the 10th of every month, with your own wage in it, and check it against 20% profit.</li>
-          <li>Choose a set wage for yourself that keeps the gym at 20% profit, and pay it every month.</li>
-          <li>Work out the revenue a month you need for coach two: their wage, plus your wage, plus 20% profit. Write down which jobs from your time audit they would take. That revenue number is not in the plan yet. You work it out from the P&amp;L. Do not guess it here.</li>
-          <li>Go through your 6-month review in the platform, and set your goal for the next 6 months, on the way to three full-time coaches.</li>
-        </ul>
-        <p>On track when you pay yourself a set wage, coach two has a revenue number and a role, and your next 6-month goal is set. If profit is under 20% for 2 months, bring the P&amp;L to the Wednesday Q&amp;A on Wednesday 5 May before you plan the hire. Then we plan coaches two and three.</p>
-      </div></details>
-    </article>
+<section id="reassessment">
+  <p class="kick">Reassessment</p>
+  <div class="re">
+    <time datetime="2027-03-01">1 March 2027</time>
+    <h2>We read four numbers.</h2>
+    <p>Revenue a month, same-day contact, close rate, and still paying after 28 days. That is the read on this 90 days.</p>
   </div>
 </section>
 
-<section id="evidence">
-  <div class="shead"><div>
-    <p class="kick">The evidence</p>
-    <h2>What is working, and the 8 things in the way.</h2>
-    <p>I went through our calls on 19 and 23 November, your Grow Sales numbers since the new campaign went live on 3 November, the sign-ups sheet you filled in, your ads, your Instagram and your Google listing. This is the same evidence as the report. It follows the road I sent you on 25 November.</p>
-  </div></div>
-  <p>A lot already works. Since September you have added about 3,000 pounds a month. Your new campaign brought 70 leads since 3 November. 54% book a consultation and 56% of marked consultations turn up, both above the line we hold. Every lead gets the automatic reply within about a minute. Your Google listing has 4.9 stars from 55 reviews, past our 30-review mark. Instagram shows a real community: your 5th birthday, CHAD1000X for Help for Heroes, and a workshop with an Olympian. You have taken big swings, a refurb and your first full-time hire, and you want a team so the gym does not need you there. The problems sit in four places: how fast leads hear from you, how many people at a consultation sign up and stay, the numbers you can see, and how much still runs through you.</p>
-  <div class="findings">
-    <details class="fold" id="f1"><summary>01. Half of your new leads wait hours to hear from a person, and 145 never booked</summary><div class="in">
-      <p><b>What this costs the goal.</b> If 1 in 10 of the 145 booked and came in, at today's show and close rates that is about 4 more members, about 460 pounds a month.</p>
-      <ul>
-        <li>70 new leads came into Grow Sales from 3 to 26 November. All of them got the automatic reply within about a minute.</li>
-        <li>36 of the 70 have a call or message from a person logged in Grow Sales. The middle one waited about 11 hours, and 12 waited more than a day.</li>
-        <li>You call and message leads from your own phone on WhatsApp, so some contact does not show yet.</li>
-        <li>145 leads have no booking, live count on 26 November.</li>
-      </ul>
-      <p>This is area 1. Source: Grow Sales, 3 to 26 November 2026, and our call on 19 November.</p>
-    </div></details>
-    <details class="fold" id="f2"><summary>02. 1 in 4 people who signed up since September cancelled, 4 of them before a first session</summary><div class="in">
-      <p><b>What this costs the goal.</b> 9 cancelled sign-ups at about 115 pounds is about 1,000 pounds a month that came in and went out. Keeping 3 in 4 instead of 2 in 3 is about 1 more member a month for every 10 who join.</p>
-      <ul>
-        <li>Your sheet lists 32 sign-ups from 8 September to 17 November. 9 cancelled, 2 are on hold, and 1 moved to a smaller membership. 21 are paying a membership.</li>
-        <li>4 cancelled before a first session: moving country, a husband who was not on board, a mother's stroke, and one with no reason given.</li>
-        <li>5 cancelled after starting: childcare, a lost job, job and income changes, a sick friend, and motivation and work. One left after a week.</li>
-      </ul>
-      <p>This is area 3. Source: your sign-ups sheet, CrossFit Crawley Data, filled in by 22 November 2026.</p>
-    </div></details>
-    <details class="fold" id="f3"><summary>03. Fewer than 1 in 3 people at a consultation sign up</summary><div class="in">
-      <p><b>What this costs the goal.</b> 20 people came to a consultation from 3 to 26 November. At 50% that is about 10 sign-ups instead of 6, about 4 more members a month, about 460 pounds a month.</p>
-      <ul>
-        <li>Close rate since 3 November: 6 of 21 (29%). Since August: 19%. The line is 50%.</li>
-        <li>You would rather sign the right people than chase a high close rate, and you can tell on the call who will stay.</li>
-        <li>Grow Sales was corrected on 25 November. The recheck is Monday 7 December.</li>
-      </ul>
-      <p>This is area 2. Source: Grow Sales, 3 to 26 November 2026, and our call on 19 November.</p>
-    </div></details>
-    <details class="fold" id="f4"><summary>04. Your numbers sit in three places, so nobody sees the whole gym</summary><div class="in">
-      <p><b>What this costs the goal.</b> If we cannot see who joins, who trains and who leaves, we cannot tell within 2 weeks whether something is working. Moving to GrowHQ also saves about 350 pounds a month. Wodify is about 350 pounds a month. GrowHQ is already included in what you pay.</p>
-      <ul>
-        <li>Members, visits and payments are in Wodify. Leads are in Grow Sales. Calls are on your own WhatsApp.</li>
-        <li>Until 25 November, Grow Sales showed 33 sign-ups against your 21. My team corrected it, and you now log every sign-up the same way.</li>
-        <li>Your starting-numbers questionnaire is not shared yet, so anything marked to check waits on it.</li>
-      </ul>
-      <p>This is the setup in area 1. Source: our calls on 19 and 23 November, Grow Sales on 23 and 26 November, and your Slack channel from 22 to 25 November.</p>
-    </div></details>
-    <details class="fold" id="f5"><summary>05. Your ads work when they are fresh, and go quiet when they wear out</summary><div class="in">
-      <p><b>What this costs the goal.</b> The plan needs about 10 new members a month, every month. In October, no ads ran from 15 to 22 October and only 4 people signed up.</p>
-      <ul>
-        <li>From 27 October to 26 November, ads spent 948 pounds and brought 70 leads into Grow Sales.</li>
-        <li>3 ads brought 55 of the 70. Most of the others brought none. You speaking to camera works. The best ads open with who they are for and the real problem.</li>
-        <li>In September, 159 leads came in at about 8 pounds each. You have 10 new scripts from 20 November, 5 for women and 5 for men.</li>
-      </ul>
-      <p>The videos sit in area 1, every 2 weeks. Source: Meta ads through GymGrow, 27 October to 26 November 2026.</p>
-    </div></details>
-    <details class="fold" id="f6"><summary>06. Instagram posts less than once a week, and 3 of the last 7 posts sell</summary><div class="in">
-      <p><b>What this costs the goal.</b> Your community is your best selling point, and it is on the page about once every 9 days. I cannot put a pounds figure on this one. It is measured through posts and friends who book in.</p>
-      <ul>
-        <li>7 posts from 18 September to 19 November. 3 of the 7 sell, including a trial offer on 19 October and two Bring a Buddy Week posts.</li>
-        <li>No post has a member saying, in their own words, why they joined. The timetable is pinned to the grid. It belongs in the members' app and on the website.</li>
-      </ul>
-      <p>This is the March job, after the 90 days. Source: Instagram @crossfitcrawley, checked 26 November 2026.</p>
-    </div></details>
-    <details class="fold" id="f7"><summary>07. Your new coach has no written role yet, and most jobs still run through you</summary><div class="in">
-      <p><b>What this costs the goal.</b> Three full-time coaches, and a gym that does not need you there, starts with coach one owning jobs you have already proven, so you get hours back.</p>
-      <ul>
-        <li>He coaches and does marketing. You want him taking consultations within about 4 weeks of 23 November.</li>
-        <li>You still call leads, take consultations, coach, and run the business.</li>
-        <li>Your hours a week are not counted yet. <span class="ph">Not in the plan yet</span>.</li>
-      </ul>
-      <p>This is the late January job. Source: our call on 23 November 2026.</p>
-    </div></details>
-    <details class="fold" id="f8"><summary>08. Cash is tight after the refurb and the hire, and there is no monthly P&amp;L yet</summary><div class="in">
-      <p><b>What this costs the goal.</b> About 5,000 pounds of tax is owed, part in January and part in July 2027. Revenue is up about 3,000 pounds a month since September, and it has gone into the hire and the refurb, so you are not seeing it as profit yet.</p>
-      <ul>
-        <li>You are waiting on your accountant's report for the January and July amounts.</li>
-        <li>The profit target for every facility is 20% after all costs, including your own wage. Today: <span class="ph">Not in the plan yet</span>.</li>
-      </ul>
-      <p>This is the January P&amp;L job, then the May review. Source: our calls on 19 and 23 November 2026.</p>
-    </div></details>
-  </div>
-</section>
-
-<footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary>
-    <ol>
-      <li>Our call, 23 November 2026: about 11,200 pounds a month in revenue, about 3,000 pounds more than before September; 14,000 to 15,000 pounds a month in 3 to 6 months as your goal; three full-time coaches as your big goal; your first full-time coach, who coaches and does marketing; about 5,000 pounds of tax owed, part in January and part in July; Wodify about 350 pounds a month.</li>
-      <li>Our call with Tara, 19 November 2026: you sell straight onto 12-month memberships; you call and message leads from your own WhatsApp; you give the starting price on the first call while close rate is healthy; you will ask who else needs to agree, on the confirmation call.</li>
-      <li>Grow Sales, 3 to 26 November 2026: 70 new leads, 38 booked (54%); every lead got the automatic reply within about a minute; 36 heard from a person in Grow Sales, 24 of them within a day, the middle one after about 11 hours; 20 of 36 consultations with an outcome turned up (56%); 6 of 21 signed up (29%); 145 leads with no booking on 26 November; 21 new leads from 20 to 26 November. Close rate since August is 19%. Grow Sales was corrected on 25 November, when it showed 33 sign-ups against your 21.</li>
-      <li>Your sign-ups sheet, CrossFit Crawley Data, filled in by 22 November 2026: 32 sign-ups from 8 September to 17 November; 9 cancelled, 4 of them before their first session; 2 on hold; 21 paying a membership (66%).</li>
-      <li>Meta ads through GymGrow, 27 October to 26 November 2026: 948 pounds spent, 70 leads into Grow Sales, 55 of them from 3 ads. October 2026: no ads live from 15 to 22 October. September: 159 leads at about 8 pounds each. 10 scripts sent 20 November.</li>
-      <li>Instagram @crossfitcrawley, checked 26 November 2026: 2,365 followers, 7 posts from 18 September to 19 November, 3 of them selling. Google listing, 26 November 2026: 4.9 stars from 55 reviews.</li>
-      <li>The revenue line is the one in the road sent on 25 November. About 630 pounds more a month. At about 115 pounds a member, that is 5 or 6 more paying members a month than leave. 11,200 plus 6 times 630 is about 15,000 by 31 May, about 13,100 by 28 February, about 11,800 by the end of December, and about 12,500 by 31 January. About 14,400 when the May job starts. About 19,000 pounds a month is the big goal with three full-time coaches. About 3,800 pounds more a month by 31 May is about 33 more paying members. How many leave is an estimate until it is counted.</li>
-      <li>Your starting-numbers questionnaire is not shared yet. Numbers marked to check will be confirmed from it. Plan figures are targets, not forecasts.</li>
-    </ol>
-  </details>
+<footer class="foot" id="sources">
+  <p><b style="color:var(--fg)">Where these numbers come from.</b> Our calls on 19 and 23 November 2026. Grow Sales, 3 to 26 November 2026. Your sign-ups sheet, filled in by 22 November 2026. The road sent on 25 November 2026. Prepared by Lewis Clare, GymGrow. Figures on this page are targets, not forecasts.</p>
   <div class="fbrand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Numbers updated 26 November 2026. This page is the plan and the report together, set out for the next 90 days.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-crawley-48864a-90', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
-  function count(area){
-    var boxes=[].slice.call(area.querySelectorAll('.todo input'));
-    var weekly=boxes.filter(function(b){ return b.dataset.kind==='week'; });
-    var once=boxes.filter(function(b){ return b.dataset.kind==='once'; });
-    var wc=weekly.filter(function(b){ return b.checked; }).length;
-    var oc=once.filter(function(b){ return b.checked; }).length;
-    var el=area.querySelector('.did');
-    if(!el) return;
-    var parts=[];
-    if(once.length) parts.push(oc+' of '+once.length+' setup jobs done');
-    if(weekly.length) parts.push(wc+' of '+weekly.length+' weekly actions in place');
-    el.textContent=parts.join('. ')+'.';
-  }
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change', function(){
-      st[cb.dataset.k]=cb.checked; save();
-      var area=cb.closest('.area'); if(area) count(area);
-    });
-  });
-  [].slice.call(document.querySelectorAll('.area')).forEach(count);
-
-  var alias={
-    report:'evidence', steps:'areas', calls:'checkin', number:'area-1', next:'later',
-    'step-1':'area-1','step-2':'area-1','step-3':'area-1',
-    'step-4':'area-3','step-5':'area-2','step-6':'later',
-    'step-7':'later','step-8':'area-3','step-9':'later','step-10':'later'
-  };
+  var alias={report:'plan',steps:'months',calls:'checkin',number:'numbers',next:'months',evidence:'sources',later:'months',target:'now'};
   function route(){
     var h=decodeURIComponent(location.hash.replace(/^#/,''));
-    if(!h || h==='plan'){ if(h==='plan') window.scrollTo(0,0); return; }
-    var id=h.indexOf('report/')===0 ? h.slice(7) : h;
+    if(!h) return;
+    var id=h.indexOf('report/')===0?h.slice(7):h;
     if(alias[id]) id=alias[id];
-    if(id==='report') id='evidence';
+    if(id==='plan'){ window.scrollTo(0,0); return; }
     var el=document.getElementById(id);
-    if(el){
-      if(el.tagName==='DETAILS') el.open=true;
-      el.scrollIntoView();
-    }
+    if(el) el.scrollIntoView();
   }
   window.addEventListener('hashchange', route);
   route();

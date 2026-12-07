@@ -425,17 +425,17 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 </section>
 
 <section id="review" style="padding-bottom:40vh">
-  <div class="shead">
-    <div>
-      <p class="kick"><i class="dot"></i>6. Review date</p>
-      <h2>A one-to-one with Lewis, booked for around 1 March 2027.</h2>
-    </div>
-    <p class="aside">We reassess against the 6-month goal, and map the next 90 days. We read the tracker, and the average member value from GrowHQ.</p>
-  </div>
+  <p class="kick"><i class="dot"></i>6. Review date</p>
   <div class="card">
     <p class="when">How we track it until then</p>
     <h3>Thursday, 11am. The Growth call.</h3>
     <p>Bring the week's turn-up, and where you are: the master document in December, then the sit-downs. Tuesday 1pm is the sales call and Wednesday 1pm is the Q&amp;A. Thursday is the weekly check-in. All times are UK time.</p>
+  </div>
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, booked for around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We reassess against the 6-month goal, and map the next 90 days. We read the tracker, and the average member value from GrowHQ.</p>
   </div>
 </section>
 
@@ -466,7 +466,7 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
     var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
     ids.forEach(function(el){
       if(!el) return;
-      var head=el.querySelector('h1,h2')||el;
+      var head=el.querySelector('h1,h2,h3')||el;
       if(head.getBoundingClientRect().top<=line) cur=el;
     });
     links.forEach(function(a){

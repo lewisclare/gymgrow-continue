@@ -16,7 +16,7 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
-.wrap{max-width:1152px;margin:0 auto;padding:88px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:128px}
+.wrap{max-width:1152px;margin:0 auto;padding:72px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:88px}
 h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.1;text-wrap:balance}
 h1,h2,h3{font-family:var(--display);font-weight:700}
 h1{font-size:clamp(40px,6.2vw,72px);letter-spacing:-.045em;line-height:1}
@@ -47,7 +47,7 @@ ul.plain li::marker{color:var(--muted)}
 
 .hero{display:flex;flex-direction:column;gap:28px;scroll-margin-top:96px}
 .hero h1{max-width:16em}
-.road{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.road{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .road li{display:flex;flex-direction:column;gap:6px;position:relative;padding-top:40px}
 .road li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;box-sizing:border-box;background:var(--bg);border:2px solid var(--fg)}
 .road li::after{content:"";position:absolute;top:6px;left:24px;right:0;height:2px;background:var(--line)}
@@ -175,11 +175,25 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   .logo{width:104px}
   section,#overall{scroll-margin-top:200px}
 }
+.stats.three{grid-template-columns:repeat(3,1fr)}
+.vs{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0}
+.stats .vs b{font-size:40px}
+.stats .vs b.lime{color:var(--lime)}
+.stats .vs b.small{font-size:16px;letter-spacing:0;line-height:1.35;max-width:12em;text-align:right}
+.stats.three strong{font-size:16px}
+.tgts{display:flex;flex-direction:column;gap:0;margin-top:4px;border-top:1px solid var(--line)}
+.tgts p{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;margin:0}
+.tgts b{color:var(--lime);font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.03em;text-align:right}
+@media (max-width:800px){
+  .stats.three{grid-template-columns:1fr}
+  .stats.three li+li{border-left:0;border-top:1px solid var(--line)}
+}
 @media (max-width:640px){
-  .wrap{padding-top:40px;gap:80px}
+  .wrap{padding-top:40px;gap:64px}
   body{font-size:16px}
   .road{grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
   .road li{padding:16px;border:1px solid var(--line);border-radius:14px}
+  .road li:last-child:nth-child(odd){grid-column:1 / -1}
   .road li::before,.road li::after{display:none}
   .road li.on{border-color:rgba(212,255,58,.45)}
   .road small{margin-bottom:2px}
@@ -193,251 +207,119 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 <header class="topbar"><div class="topin">
   <div class="brand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>HOTBOX</b><span>Michael's plan</span></span></div>
   <nav class="jump" aria-label="On this page">
-    <a href="#overall">The plan</a>
-    <a href="#quarter">Dec to Feb</a>
-    <a href="#turnup">Turn-up</a>
-    <a href="#next">What we do next</a>
-    <a href="#after">Afterwards</a>
+    <a href="#now">Now</a>
+    <a href="#numbers">The numbers</a>
+    <a href="#months">The months</a>
+    <a href="#thursday">Thursday</a>
+    <a href="#reassess">1 March</a>
   </nav>
 </div></header>
 <main class="wrap">
 
-<header class="hero" id="overall">
-  <p class="kick"><i class="dot"></i>The overall plan</p>
-  <h1>Michael, 33% of people who book turn up. The aim is <em>150&nbsp;pounds</em> a member.</h1>
-  <p class="sub">That 33% is Lewis's figure, not from GrowHQ. 67% of people who book do not turn up. The focus is keeping the ones who do: check in with them, and offer the move to 150 pounds. Your coaching hours are already off the timetable.</p>
+<header class="hero" id="now">
+  <p class="kick"><i class="dot"></i>1. Where you are, and where you will be in 90 days</p>
+  <h1>Michael, where you are now, and where you will be in 90&nbsp;days.</h1>
+  <p class="sub">Coaching hours are done. They are already off your timetable.</p>
   <ol class="road">
-    <li class="today"><small>Today</small><b>33%</b><span>turn up. Lewis's figure, not GrowHQ. 67% do not.</span></li>
-    <li><small>December</small><b>40%</b><span>turn-up target for this month</span></li>
-    <li class="on"><small>1 March</small><b>50%</b><span>turn-up target at the reassessment</span></li>
-    <li class="bigg"><small>1 May</small><b>£150</b><span>target average member value</span></li>
+    <li class="today"><small>Today</small><b>33%</b><span>of people who book turn up</span></li>
+    <li class="on"><small>1 March</small><b>50%</b><span>turn-up target for the 90 days</span></li>
+    <li class="bigg"><small>The aim</small><b>£150</b><span>target average member value</span></li>
   </ol>
-  <div class="settled">
-    <span class="tick" aria-hidden="true"></span>
-    <p><b>Done. Coaching hours.</b> You have already removed all of your coaching hours. It is not on the list of things to fix. The old first two steps are done as well: the plan was agreed, and the classes came off you. They are not repeated below.</p>
-  </div>
-  <div class="panel">
-    <div class="pin">
-      <div class="ptext">
-        <p class="kick"><i class="dot"></i>The number this quarter</p>
-        <h2>How many of the people who book actually turn up.</h2>
-        <p>33% turn up and 67% do not. That split is from Lewis. It is not a GrowHQ figure. The current average member value, the member count, and attendance are still to be confirmed from GrowHQ.</p>
-      </div>
-      <div class="meter">
-        <div class="big">50%</div>
-        <p>turn-up target by 1 March</p>
-        <div class="bar" role="img" aria-label="33 percent turn up today, from Lewis. Target 50 percent by 1 March."><i style="width:66%"></i></div>
-        <div class="ends"><span>Today: 33%, from Lewis</span><span>Aim: 50%</span></div>
-      </div>
-    </div>
-    <p class="pfoot">Keeping them is the work: a check-in, and an offer to move to 150 pounds. Anyone who does not move still gets the plan and the check-in.</p>
-  </div>
 </header>
 
-<section id="quarter">
+<section id="numbers">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>December, January, February</p>
-      <h2>Three months, then we reassess</h2>
+      <p class="kick"><i class="dot"></i>2. The three numbers</p>
+      <h2>The three numbers we're moving</h2>
     </div>
-    <p class="aside">This is the 90-day run, December to February, reviewed on 1 March 2027. Each month has what you do, and one number that month is judged on. Together they move turn-up up from 33%, average member value towards 150 pounds, and every member onto a mapped plan with a check-in.</p>
+    <p class="aside">Each one has today, and the target for 1 March 2027. Targets, not forecasts.</p>
+  </div>
+  <ul class="stats three">
+    <li><strong>Turn-up rate</strong><p class="vs"><span>Today</span><b>33%</b></p><p class="vs"><span>1 March</span><b class="lime">50%</b></p><span>Of people who book, the share who turn up.</span></li>
+    <li><strong>New joiners on 150 pounds or more</strong><p class="vs"><span>Today</span><b class="small">To be confirmed from GrowHQ</b></p><p class="vs"><span>1 March</span><b class="lime">100%</b></p></li>
+    <li><strong>Mapped, with a 90-day check-in</strong><p class="vs"><span>Today</span><b>0%</b></p><p class="vs"><span>1 March</span><b class="lime">100%</b></p><span>A mapped next 6 months, and an in-person check-in.</span></li>
+  </ul>
+  <p class="note">Average member value: To be confirmed from GrowHQ, aiming towards 150 pounds.</p>
+</section>
+
+<section id="months">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. December, January, February</p>
+      <h2>What you do, and the target each month</h2>
+    </div>
+    <p class="aside">The month targets build to the 90-day targets. They are targets, not forecasts.</p>
   </div>
   <div class="phases">
     <article class="card month now">
-      <p class="when">December · this month</p>
-      <h3>Write the membership, and lift turn-up</h3>
+      <p class="when">December, this month</p>
+      <h3>The membership, and the calls</h3>
       <div class="io">
         <b>What you do</b>
         <ul>
-          <li>Send Lewis a master document that sets out exactly what is included in the 150 pounds membership.</li>
-          <li>Every week, call everyone booked for the next day, and call anyone who misses on the same day.</li>
-          <li>Block time each week so the member sit-downs can start.</li>
+          <li>Send Lewis the master document: exactly what is included in the 150 pounds membership.</li>
+          <li>Every week, call everyone booked for the next day, and anyone who misses, on the same day.</li>
         </ul>
       </div>
-      <div class="out">
-        <b>The number for December</b>
-        <p class="fig">40%</p>
-        <span>Turn-up rate. Today it is 33%, from Lewis. 67% do not turn up. This 40% is the target, not a forecast.</span>
+      <div class="tgts">
+        <p><span>Turn-up</span><b>40%</b></p>
+        <p><span>New joiners at 150 pounds or more</span><b>Document sent</b></p>
+        <p><span>Mapped and checked in</span><b>Time blocked</b></p>
       </div>
     </article>
     <article class="card month">
       <p class="when">January</p>
-      <h3>New members at 150 pounds, sit-downs underway</h3>
+      <h3>The floor, and the sit-downs start</h3>
       <div class="io">
         <b>What you do</b>
         <ul>
           <li>Every new member joins at a minimum of 150 pounds.</li>
-          <li>Sit down with members and map their next 6 months. Each person gets an in-person 90-day check-in, and the option to move to 150 pounds.</li>
-          <li>Keep the day-before calls going, so turn-up does not slip.</li>
+          <li>Start the sit-downs. Map their next 6 months, give an in-person 90-day check-in, and offer the move to 150 pounds. Anyone who does not move still gets the plan and the check-in, plus an upsell.</li>
         </ul>
       </div>
-      <div class="out">
-        <b>The number for January</b>
-        <p class="fig">100%</p>
-        <span>Of people who join in January, the share on 150 pounds or more. How many join is to be confirmed from GrowHQ. The target is the share, not a guessed headcount.</span>
+      <div class="tgts">
+        <p><span>Turn-up</span><b>45%</b></p>
+        <p><span>New joiners at 150 pounds or more</span><b>100%</b></p>
+        <p><span>Mapped and checked in</span><b>Underway</b></p>
       </div>
     </article>
     <article class="card month">
       <p class="when">February</p>
-      <h3>Every member mapped and checked in</h3>
+      <h3>Every member mapped</h3>
       <div class="io">
         <b>What you do</b>
         <ul>
-          <li>Finish the sit-down with every paying member. Map their next 6 months.</li>
-          <li>Each one has an in-person 90-day check-in, and an upsell conversation about 150 pounds.</li>
-          <li>If they do not move to 150 pounds, they still get the plan and the check-in, plus an upsell. The price increase is 1 May 2027.</li>
+          <li>Finish the sit-down with every paying member: the next 6 months, the in-person 90-day check-in, and the upsell.</li>
+          <li>Keep the day-before calls going.</li>
         </ul>
       </div>
-      <div class="out">
-        <b>The number for February</b>
-        <p class="fig">100%</p>
-        <span>Of paying members, the share with a mapped next 6 months and an in-person 90-day check-in. The member count is to be confirmed from GrowHQ.</span>
+      <div class="tgts">
+        <p><span>Turn-up</span><b>50%</b></p>
+        <p><span>New joiners at 150 pounds or more</span><b>100%</b></p>
+        <p><span>Mapped and checked in</span><b>100%</b></p>
       </div>
-    </article>
-  </div>
-  <p class="note">Reassess on 1 March. On 1 March 2027 we read three numbers: turn-up (target 50%, up from 33%), average member value from GrowHQ (target moving towards 150 pounds), and the share of members mapped and checked in (target 100%). Today's average member value, member count and attendance are to be confirmed from GrowHQ. We are not filling those in until GrowHQ confirms them.</p>
-</section>
-
-<section id="turnup">
-  <div class="shead">
-    <div>
-      <p class="kick"><i class="dot"></i>The thing to fix</p>
-      <h2>Turn-up is the headline problem</h2>
-    </div>
-    <p class="aside">33% of people who book turn up. 67% do not. Lewis's figure, not from GrowHQ. The focus is keeping the members who do come: checking in with them, and upselling them. The price is too low beside that. The target is an average member value of 150 pounds.</p>
-  </div>
-  <div class="pair">
-    <article class="break lead">
-      <p class="n">Headline</p>
-      <p class="fig">33%</p>
-      <h3>Of people who book, this many turn up</h3>
-      <ul>
-        <li>67% do not turn up.</li>
-        <li>This 33% is from Lewis. It is not a GrowHQ number, and it is not the old consultation count.</li>
-        <li>The work is to keep the people who do come. Check in with them, and offer the move to 150 pounds.</li>
-        <li>December's target is 40%. The 1 March reassessment target is 50%.</li>
-      </ul>
-      <p class="src">Source: Lewis, on his review of this plan. Not GrowHQ.</p>
-    </article>
-    <article class="break">
-      <p class="n">The price</p>
-      <p class="fig">150</p>
-      <h3>Pounds. The target average member value.</h3>
-      <ul>
-        <li>The price is too low. 150 pounds is the target, not a figure we are claiming you are on today.</li>
-        <li>Current average member value: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
-        <li>Member count: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
-        <li>Attendance: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
-      </ul>
-      <p class="src">On the membership list shared on 20 November, 6 members were paying 59.40 pounds a month on top for online coaching with you. That list is not the live GrowHQ average.</p>
     </article>
   </div>
 </section>
 
-<section id="next">
+<section id="thursday">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>What we do next</p>
-      <h2>Two steps, in this order</h2>
+      <p class="kick"><i class="dot"></i>4. The weekly check-in</p>
+      <h2>Thursday, 11am. The Growth call.</h2>
     </div>
-    <p class="aside">The old steps 1 and 2 are already done, so they are not here. First the membership, in writing. Then a sit-down with every member.</p>
-  </div>
-  <div class="moves">
-    <article class="move now">
-      <header>
-        <span class="num" aria-hidden="true">1</span>
-        <div>
-          <span class="now-tag">Start here</span>
-          <h3>Send Lewis the master document</h3>
-          <p class="wk">December · the first step</p>
-        </div>
-      </header>
-      <div class="cols">
-        <div class="main">
-          <p class="why">Write down exactly what is included in the 150 pounds membership, and send that document to Lewis. It is the offer you will use in every sit-down, and the offer every new member joins on. Bring it to the Wednesday 1pm Q&amp;A before you use it with members.</p>
-        </div>
-        <aside class="side">
-          <p class="done"><b>Done when</b> Lewis has the document, and it says exactly what a member gets for 150 pounds.</p>
-        </aside>
-      </div>
-    </article>
-    <article class="move">
-      <header>
-        <span class="num" aria-hidden="true">2</span>
-        <div>
-          <h3>Sit down with every member</h3>
-          <p class="wk">January and February · Tuesday 1pm sales call</p>
-        </div>
-      </header>
-      <div class="cols">
-        <div class="main">
-          <p class="why">Map out their next 6 months with them. Each member gets an in-person 90-day check-in, and an upsell option to raise their price to 150 pounds. Anyone who does not move to 150 pounds still gets the plan and the check-in, plus an upsell. HOTBOX is preparing for a price increase on 1 May 2027, so the check-in happens before that date, not instead of a conversation about price.</p>
-        </div>
-        <aside class="side">
-          <p class="done"><b>Done when</b> Every paying member has a mapped next 6 months and an in-person 90-day check-in. The headcount is to be confirmed from GrowHQ. Track the share until that count is in.</p>
-        </aside>
-      </div>
-    </article>
-  </div>
-  <div class="calls">
-    <article class="card">
-      <p class="when">Tuesday, 1pm</p>
-      <h3>Sales call</h3>
-      <p>The turn-up calls, and the upsell conversation. Bring who you called, and who did not turn up.</p>
-    </article>
-    <article class="card">
-      <p class="when">Wednesday, 1pm</p>
-      <h3>Q&amp;A call</h3>
-      <p>Bring the master document in December, then the 6-month maps and the check-in notes.</p>
-    </article>
-    <article class="card">
-      <p class="when">Thursday, 11am</p>
-      <h3>Growth call</h3>
-      <p>The weekly call for every gym. All times are UK time.</p>
-    </article>
+    <p class="aside">Bring the week's turn-up, and where you are: the master document in December, then the sit-downs. Tuesday 1pm is the sales call and Wednesday 1pm is the Q&amp;A. Thursday is the weekly check-in. All times are UK time.</p>
   </div>
 </section>
 
-<section id="after">
+<section id="reassess" style="padding-bottom:40vh">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>Afterwards</p>
-      <h2>The rule for new members, then 1 March, then 1 May</h2>
+      <p class="kick"><i class="dot"></i>5. The reassessment</p>
+      <h2>Reassess on 1 March 2027</h2>
     </div>
-    <p class="aside">New members do not wait for the May increase. From January, 150 pounds is the minimum. 1 March is the look at the quarter. 1 May is the price increase the check-ins are preparing for.</p>
-  </div>
-  <div class="later">
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">3</span>
-        <div>
-          <h3>All new members join at a minimum of 150 pounds</h3>
-          <p class="wk">From January</p>
-        </div>
-      </header>
-      <p class="why">Once the master document is agreed, nobody new joins below 150 pounds. That is the floor, including anyone who starts in January or February, before the wider price increase. January is judged on this: 100% of that month's joiners at 150 pounds or more.</p>
-      <p class="done"><b>Done when</b> Every new member from January is at 150 pounds or more. How many join is to be confirmed from GrowHQ.</p>
-    </article>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">4</span>
-        <div>
-          <h3>Reassess on 1 March</h3>
-          <p class="wk">1 March 2027 · the 90-day review</p>
-        </div>
-      </header>
-      <p class="why">Read the quarter. Turn-up, target 50%, from 33% today. Average member value from GrowHQ, target moving towards 150 pounds, with today's figure to be confirmed from GrowHQ. Members mapped and checked in, target 100%. Then set what still has to happen before 1 May.</p>
-    </article>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">5</span>
-        <div>
-          <h3>Price increase on 1 May</h3>
-          <p class="wk">1 May 2027</p>
-        </div>
-      </header>
-      <p class="why">The sit-downs are the preparation. Members who move earlier go to 150 pounds at the check-in. Members who do not move still get the plan and the check-in, plus an upsell, and the price increase on 1 May is what the quarter has been getting them ready for.</p>
-    </article>
+    <p class="aside">We read the three numbers against the 90-day targets, and the average member value from GrowHQ. The price rise is on 1 May 2027.</p>
   </div>
 </section>
 
@@ -445,28 +327,30 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   <details class="fold">
     <summary>Where these numbers come from</summary>
     <ol>
-      <li>Turn-up: 33% of people who book turn up, and 67% do not. This is Lewis's figure, from his review of this plan on 7 December 2026. It is not from GrowHQ, and it is not the old consultation count.</li>
-      <li>Targets on this page are aims, not a current count and not a forecast. December turn-up 40%. Turn-up 50% at the 1 March 2027 reassessment. 100% of January joiners at 150 pounds or more. 100% of paying members mapped and checked in by the end of February.</li>
-      <li>Current average member value, paying member count, and attendance: to be confirmed from GrowHQ. They are not filled in on this page.</li>
-      <li>Coaching hours: Lewis. Michael has already removed all of his coaching hours, so that item is marked done.</li>
-      <li>The membership list shared on 20 November 2026 had 6 members paying 59.40 pounds a month on top for online coaching. That is not the live average, which is to be confirmed from GrowHQ.</li>
-      <li>Reassess on 1 March 2027. Price increase on 1 May 2027. The old steps 1 and 2 (agree the plan, and hand the classes over) are done and are not listed as work.</li>
+      <li>Turn-up today is Lewis's figure, not from GrowHQ.</li>
+      <li>The share of new joiners on 150 pounds or more, the average member value, the member count and attendance are to be confirmed from GrowHQ.</li>
+      <li>The mapped share starts there because the sit-downs have not started.</li>
+      <li>The monthly figures and the 1 March figures are targets, not forecasts. Coaching hours are already removed.</li>
     </ol>
   </details>
   <div class="fbrand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Revised 7 December 2026 from his review. Where a live number is missing, the page says so.</p>
+  <p>Prepared by Lewis Clare, GymGrow. Revised 7 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
   if(location.hash==='#report'||location.hash.indexOf('#report/')===0){
-    location.replace('#quarter');
+    location.replace('#now');
   }
   var links=[].slice.call(document.querySelectorAll('.jump a'));
   var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function mark(){
-    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+160, cur=ids[0];
-    ids.forEach(function(el){ if(el && el.getBoundingClientRect().top<=line) cur=el; });
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
     links.forEach(function(a){
       a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
     });

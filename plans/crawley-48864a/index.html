@@ -78,7 +78,8 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 .steps li{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--card)}
 .steps b{color:var(--fg);font-size:15px;line-height:1.3}
 .steps span{font-size:14px;line-height:1.45}
-@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+.steps.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.steps,.steps.three{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.steps{grid-template-columns:1fr}}
 
 .months{display:flex;flex-direction:column;gap:14px}
@@ -107,6 +108,22 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 .re time{font-family:var(--display);font-size:clamp(32px,4vw,48px);letter-spacing:-.04em;color:var(--lime);font-weight:700;line-height:1}
 @media (max-width:640px){.re{padding:20px}}
 
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.45;color:var(--fg);max-width:40em}
+.goal-line{font-family:var(--display);font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em;line-height:1.25;color:var(--fg);max-width:22em}
+.goal-line em{font-style:normal;color:var(--lime)}
+.sols{display:flex;flex-direction:column;gap:14px}
+.sol{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px 32px;display:flex;flex-direction:column;gap:12px}
+.sol ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
+.sol li{padding:12px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--fg)}
+@media (max-width:640px){.sol{padding:20px}}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tbody th{font-size:15px;color:var(--fg);font-weight:600;letter-spacing:0;text-transform:none}
+td{color:var(--fg);font-variant-numeric:tabular-nums}
+td.end, thead th:last-child{color:var(--lime)}
+tr:last-child th,tr:last-child td{border-bottom:0}
 .foot{border-top:1px solid var(--line);padding-top:28px;display:flex;flex-direction:column;gap:16px;font-size:14px;color:var(--muted);scroll-margin-top:88px}
 .fbrand .logo{width:104px;opacity:.9}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
@@ -115,18 +132,23 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 <header class="topbar"><div class="topin">
   <div class="brand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>CrossFit Crawley</b><span>Sean's plan</span></span></div>
   <nav class="jumps" aria-label="On this page">
-    <a href="#goal">Goal</a>
-    <a href="#found">Found</a>
-    <a href="#months">Months</a>
+    <a href="#message">Message</a>
+    <a href="#problems">Problems</a>
+    <a href="#focus">Focus</a>
     <a href="#onetoone">One-to-one</a>
   </nav>
 </div></header>
 <main class="wrap" id="plan">
 
-<section id="goal">
-  <p class="kick"><i class="dot"></i>Your 6-month goal</p>
-  <h1><em>15,000 pounds</em> a month by 31 May 2027.</h1>
-  <p class="sub">Up from about 11,200 pounds a month now. You want three full-time coaches, systems instead of firefighting, and the choice to coach the classes you love. This is the first stop on that road.</p>
+<section id="message">
+  <p class="kick"><i class="dot"></i>For Sean</p>
+  <h1>Your ads work. The leak is what happens around them.</h1>
+  <p class="lead">Fix how fast leads hear from you, how many consultations sign up, and how many new members stay, and Crawley is at 15,000 pounds a month by 31 May.</p>
+  <div>
+    <p class="kick">Your 6-month goal</p>
+    <p class="goal-line"><em>15,000 pounds</em> a month by 31 May 2027, up from about 11,200 pounds now.</p>
+  </div>
+  <p class="sub">You want three full-time coaches, systems instead of firefighting, and the choice to coach the classes you love. This is the first stop on that road.</p>
   <ol class="steps">
     <li><span class="label">1</span><b>Every lead called the same day</b><span>And every new member through their first 28 days. This is the work in the next 90 days.</span></li>
     <li><span class="label">2</span><b>Your first coach fully set up</b><span>A written role by February, then the jobs you have already proven. You count who leaves.</span></li>
@@ -136,108 +158,93 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
   <p>After May, the big goal is three full-time coaches and a gym that does not need you there. About 19,000 pounds a month.</p>
 </section>
 
-<section id="found">
-  <p class="kick">What we found</p>
-  <h2>Your ads work. The leak is around them.</h2>
+<section id="problems">
+  <p class="kick">The three problems right now</p>
+  <h2>What we found.</h2>
   <ul class="stats">
     <li>
       <b>34%</b>
       <strong>hear from a person within a day</strong>
       <span class="mean">24 of 70, from 3 to 26 November. The rest wait hours, or longer.</span>
-      <span class="aim">Moving to 100% by the end of February.</span>
     </li>
     <li>
       <b>29%</b>
       <strong>of consultations sign up</strong>
       <span class="mean">6 of 21 since 3 November. Of the people who came to a consultation, the share who signed up.</span>
-      <span class="aim">Moving to 50% by the end of February.</span>
     </li>
     <li>
       <b>66%</b>
       <strong>still paying after 28 days</strong>
       <span class="mean">21 of 32 since September. 1 in 4 new members cancelled (9 of 32).</span>
-      <span class="aim">Moving to 75% by the end of February.</span>
     </li>
   </ul>
 </section>
 
-<section id="ninety">
-  <p class="kick">The next 90 days</p>
-  <h2>13,100 pounds a month by 28 February.</h2>
-  <p class="sub">Up from about 11,200 pounds a month now. These months are the steps that fix the three challenges. Lewis's monthly targets step up to the 90-day targets. They are targets, not forecasts.</p>
+<section id="focus">
+  <p class="kick">What we're focused on next</p>
+  <h2>One solution for each problem.</h2>
+  <div class="sols">
+    <article class="sol">
+      <p class="label">Fixes same-day contact</p>
+      <h3>Every new lead hears from you the same day</h3>
+      <p class="focus">Tracked outcome: same-day contact to 100%.</p>
+      <ul>
+        <li>In the first week, connect WhatsApp to Grow Sales, move members from Wodify into GrowHQ, and mark every consultation and every sign-up, so the number can be counted.</li>
+        <li>Each day, call every new lead the day they come in, or the next working day. If they do not answer, message them from Grow Sales and call the next day. Keep a set time for this, outside your classes.</li>
+        <li>Write a note on each call, and work back through the 145 leads with no booking, newest first, 10 a day.</li>
+        <li>Every 2 weeks, film 4 new videos in the gym, you speaking to camera, and send them in. Start with the scripts from 20 November.</li>
+      </ul>
+    </article>
+    <article class="sol">
+      <p class="label">Fixes close rate</p>
+      <h3>More of the right people sign up</h3>
+      <p class="focus">Tracked outcome: close rate to 50%.</p>
+      <ul>
+        <li>Run each consultation on the sales script. On the confirmation call, ask whether anyone else needs to agree, and invite them along.</li>
+        <li>Straight after each consultation, write a note: what they want, what is stopping them, and whether they signed up. Keep the starting price on the first call until close rate is at its target.</li>
+        <li>The calls to new leads carry on every week.</li>
+      </ul>
+    </article>
+    <article class="sol">
+      <p class="label">Fixes members staying</p>
+      <h3>New members get through their first month</h3>
+      <p class="focus">Tracked outcome: still paying after 28 days to 75%.</p>
+      <ul>
+        <li>From the week of 21 December, book each new member's first 2 weeks, call them the day before the first session, at the end of week 1, and at day 28. If they ask to cancel, call them first and offer a fix.</li>
+        <li>Once, list everyone who left since 1 September, with the month and the reason if you know it. That starting figure is <span class="ph">Not in the plan yet</span>.</li>
+        <li>Every Monday from February, call every paying member who has not been in for 7 days or more. Book the next class on the call, and write a note.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="tracker">
+  <p class="kick">Lewis's monthly targets</p>
+  <h2>Where each number should be.</h2>
+  <p class="sub">These step up to the three outcomes above. They are targets, not forecasts. Revenue stays on the line already in the plan: about 11,200 pounds a month now, to 13,100 pounds by 28 February.</p>
+  <div class="tbl">
+    <table>
+      <thead>
+        <tr><th>Outcome</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Same-day contact</th><td>34%</td><td>60%</td><td>85%</td><td class="end">100%</td></tr>
+        <tr><th scope="row">Close rate</th><td>29%</td><td>35%</td><td>42%</td><td class="end">50%</td></tr>
+        <tr><th scope="row">Still paying after 28 days</th><td>66%</td><td>69%</td><td>72%</td><td class="end">75%</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Still paying after 28 days is counted on 31 January.</p>
 </section>
 
 <section id="months">
-  <div>
-    <p class="kick">December, January, February</p>
-    <h2>What you do each week, and the target that month.</h2>
-    <p class="sub">Each month has one first focus, the challenge it fixes, and a target for all three numbers.</p>
-  </div>
-  <div class="months">
-    <article class="month">
-      <div>
-        <header>
-          <p class="label">December 2026</p>
-          <h3>Every new lead hears from you the same day</h3>
-          <p class="focus">First focus: same-day contact. This month fixes how fast a new lead hears from a person.</p>
-        </header>
-        <ul>
-          <li>In the first week, connect WhatsApp to Grow Sales, move members from Wodify into GrowHQ, and mark every consultation and every sign-up, so the number can be counted.</li>
-          <li>Each day, call every new lead the day they come in, or the next working day. If they do not answer, message them from Grow Sales and call the next day. Keep a set time for this, outside your classes.</li>
-          <li>Write a note on each call, and work back through the 145 leads with no booking, newest first, 10 a day.</li>
-          <li>Every 2 weeks, film 4 new videos in the gym, you speaking to camera, and send them in. Start with the scripts from 20 November.</li>
-          <li>From the week of 21 December, book each new member's first 2 weeks, and call them the day before the first session.</li>
-        </ul>
-      </div>
-      <div class="targets">
-        <span class="label">Lewis's monthly targets</span>
-        <div><b>Same-day contact</b><span>60% by the end of December.</span></div>
-        <div><b>Close rate</b><span>35% by the end of December.</span></div>
-        <div><b>Still paying after 28 days</b><span>69% by the end of December.</span></div>
-      </div>
-    </article>
-    <article class="month">
-      <div>
-        <header>
-          <p class="label">January 2027</p>
-          <h3>More of the right people sign up</h3>
-          <p class="focus">First focus: close rate. This month fixes how many people at a consultation sign up.</p>
-        </header>
-        <ul>
-          <li>Run each consultation on the sales script. On the confirmation call, ask whether anyone else needs to agree, and invite them along.</li>
-          <li>Straight after each consultation, write a note: what they want, what is stopping them, and whether they signed up. Keep the starting price on the first call until close rate is at its target.</li>
-          <li>Call each new member the day before the first session, at the end of week 1, and at day 28. If they ask to cancel, call them first and offer a fix.</li>
-          <li>The December calls to new leads carry on every week.</li>
-        </ul>
-      </div>
-      <div class="targets">
-        <span class="label">Lewis's monthly targets</span>
-        <div><b>Same-day contact</b><span>85% by the end of January.</span></div>
-        <div><b>Close rate</b><span>42% by the end of January.</span></div>
-        <div><b>Still paying after 28 days</b><span>72% by the end of January. Counted on 31 January.</span></div>
-      </div>
-    </article>
-    <article class="month">
-      <div>
-        <header>
-          <p class="label">February 2027</p>
-          <h3>Call members before they drift off</h3>
-          <p class="focus">First focus: members who have gone quiet. This month fixes how many new members are still paying after 28 days.</p>
-        </header>
-        <ul>
-          <li>Once, list everyone who left since 1 September, with the month and the reason if you know it. That starting figure is <span class="ph">Not in the plan yet</span>.</li>
-          <li>Every Monday, call every paying member who has not been in for 7 days or more. Book the next class on the call, and write a note.</li>
-          <li>The calls to new leads, the notes after consultations, and the first-month calls carry on.</li>
-        </ul>
-      </div>
-      <div class="targets">
-        <span class="label">Lewis's monthly targets</span>
-        <div><b>Same-day contact</b><span>100% by the end of February.</span></div>
-        <div><b>Close rate</b><span>50% by the end of February.</span></div>
-        <div><b>Still paying after 28 days</b><span>75% by the end of February.</span></div>
-      </div>
-    </article>
-  </div>
+  <p class="kick">December, January, February</p>
+  <h2>Which solution each month leads on.</h2>
+  <ol class="steps three">
+    <li><span class="label">December</span><b>Leads on same-day contact</b><span>The calls to every new lead, and the new videos. The other two numbers keep stepping up in the tracker.</span></li>
+    <li><span class="label">January</span><b>Leads on close rate</b><span>The consultations. Still paying is counted on 31 January.</span></li>
+    <li><span class="label">February</span><b>Leads on members who stay</b><span>The Monday calls to members who have gone quiet. Same-day contact and close rate reach their outcomes.</span></li>
+  </ol>
 </section>
 
 <section id="checkin">
@@ -269,7 +276,7 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 </main>
 <script>
 (function(){
-  var alias={report:'goal',now:'goal',steps:'months',calls:'checkin',number:'found',numbers:'found',next:'months',evidence:'sources',later:'goal',target:'ninety',reassessment:'onetoone'};
+  var alias={report:'message',now:'message',goal:'message',found:'problems',steps:'focus',calls:'checkin',number:'problems',numbers:'problems',next:'months',evidence:'sources',later:'message',target:'tracker',ninety:'tracker',reassessment:'onetoone'};
   function route(){
     var h=decodeURIComponent(location.hash.replace(/^#/,''));
     if(!h) return;

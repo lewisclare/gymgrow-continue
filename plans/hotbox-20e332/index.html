@@ -184,6 +184,15 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 .tgts{display:flex;flex-direction:column;gap:0;margin-top:4px;border-top:1px solid var(--line)}
 .tgts p{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px;margin:0}
 .tgts b{color:var(--lime);font-family:var(--display);font-size:18px;font-weight:700;letter-spacing:-.03em;text-align:right}
+.focus{color:var(--lime);font-weight:600;font-size:16px;margin:4px 0 0}
+.phases.stack{display:flex;flex-direction:column;gap:14px}
+.phases.stack .month{display:grid;grid-template-columns:1.4fr .72fr;gap:28px 36px;align-items:start}
+.phases.stack .io ul{padding-left:0;list-style:none;gap:0}
+.phases.stack .io li{padding:12px 0;border-top:1px solid var(--line);color:var(--fg)}
+.phases.stack .tgts{margin-top:0;background:var(--bg);border:0;border-radius:16px;padding:16px 18px 4px}
+@media (max-width:800px){
+  .phases.stack .month{grid-template-columns:1fr}
+}
 @media (max-width:800px){
   .stats.three{grid-template-columns:1fr}
   .stats.three li+li{border-left:0;border-top:1px solid var(--line)}
@@ -251,16 +260,22 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
     </div>
     <p class="aside">The month targets build to the 90-day targets. They are targets, not forecasts.</p>
   </div>
-  <div class="phases">
+  <div class="phases stack">
     <article class="card month now">
-      <p class="when">December, this month</p>
-      <h3>The membership, and the calls</h3>
-      <div class="io">
-        <b>What you do</b>
-        <ul>
-          <li>Send Lewis the master document: exactly what is included in the 150 pounds membership.</li>
-          <li>Every week, call everyone booked for the next day, and anyone who misses, on the same day.</li>
-        </ul>
+      <div>
+        <p class="when">December, this month</p>
+        <h3>The membership, and the calls</h3>
+        <p class="focus">First focus: turn-up.</p>
+        <div class="io">
+          <b>What you do</b>
+          <ul>
+            <li>By Friday 18 December, send Lewis the master document for the 150 pounds membership. Bring it to the Wednesday 1pm Q&amp;A first.</li>
+            <li>Pick a fixed time each day, outside classes, and use it to call everyone booked for tomorrow.</li>
+            <li>The same day, message everyone who booked and did not show, and rebook them on the call.</li>
+            <li>Each week, count turn-up as booked versus attended, and bring that count to Thursday.</li>
+            <li>Block the time in the diary for January's sit-downs.</li>
+          </ul>
+        </div>
       </div>
       <div class="tgts">
         <p><span>Turn-up</span><b>40%</b></p>
@@ -269,14 +284,20 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
       </div>
     </article>
     <article class="card month">
-      <p class="when">January</p>
-      <h3>The floor, and the sit-downs start</h3>
-      <div class="io">
-        <b>What you do</b>
-        <ul>
-          <li>Every new member joins at a minimum of 150 pounds.</li>
-          <li>Start the sit-downs. Map their next 6 months, give an in-person 90-day check-in, and offer the move to 150 pounds. Anyone who does not move still gets the plan and the check-in, plus an upsell.</li>
-        </ul>
+      <div>
+        <p class="when">January</p>
+        <h3>The floor, and the sit-downs start</h3>
+        <p class="focus">First focus: the 150 pounds floor, and the sit-downs.</p>
+        <div class="io">
+          <b>What you do</b>
+          <ul>
+            <li>Every new member joins at a minimum of 150 pounds.</li>
+            <li>Each new joiner gets a welcome call before their first session, and another at the end of week 1.</li>
+            <li>Hold about 5 sit-downs a week. That pace is a target, to be adjusted once the member count is confirmed from GrowHQ.</li>
+            <li>In each sit-down, cover their goal, map the next 6 months, book the in-person 90-day check-in, and offer the move to 150 pounds. Anyone who does not move still gets the plan and the check-in, plus an upsell, ahead of the price rise on 1 May.</li>
+            <li>Write a note after each sit-down. The day-before calls carry on.</li>
+          </ul>
+        </div>
       </div>
       <div class="tgts">
         <p><span>Turn-up</span><b>45%</b></p>
@@ -285,14 +306,19 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
       </div>
     </article>
     <article class="card month">
-      <p class="when">February</p>
-      <h3>Every member mapped</h3>
-      <div class="io">
-        <b>What you do</b>
-        <ul>
-          <li>Finish the sit-down with every paying member: the next 6 months, the in-person 90-day check-in, and the upsell.</li>
-          <li>Keep the day-before calls going.</li>
-        </ul>
+      <div>
+        <p class="when">February</p>
+        <h3>Every member mapped</h3>
+        <p class="focus">First focus: every member mapped, and keeping them.</p>
+        <div class="io">
+          <b>What you do</b>
+          <ul>
+            <li>Finish the remaining sit-downs.</li>
+            <li>Every Monday, call every paying member who has not been in for 7 days or more. Book their next class on the call, and write a note.</li>
+            <li>Follow up anyone who said not yet to 150 pounds, and name the 1 May date.</li>
+            <li>The day-before calls and the new-joiner calls carry on.</li>
+          </ul>
+        </div>
       </div>
       <div class="tgts">
         <p><span>Turn-up</span><b>50%</b></p>

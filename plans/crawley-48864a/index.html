@@ -46,6 +46,7 @@ ul.plain li::marker{color:var(--muted)}
 .jump a:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
 .hero{display:flex;flex-direction:column;gap:28px;scroll-margin-top:96px}
+#six{scroll-margin-top:120px;display:flex;flex-direction:column;gap:28px}
 .hero h1,.hero.close h2{max-width:16em}
 .hero.close h2{font-size:clamp(40px,6.2vw,72px);letter-spacing:-.045em;line-height:1}
 .road{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
@@ -250,21 +251,20 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 <section class="hero" id="message">
   <p class="kick"><i class="dot"></i>1. The message</p>
   <h1>Your ads work. The problem is the follow-up: what happens after someone submits their details.</h1>
-</section>
-
-<section id="six">
-  <div class="shead">
-    <div>
-      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
-      <h2>Right now we're fixing your acquisition, because your churn is good.</h2>
+  <div id="six">
+    <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+    <ol class="road" aria-label="Where we are now, then 13,100 pounds by 28 February 2027, then 15,000 pounds a month by June 2027">
+      <li class="today"><small>Now</small><b>11,200</b><span>pounds a month now. Fixing acquisition and the follow-up after someone submits their details. Churn is already good.</span></li>
+      <li><small>28 February 2027</small><b>13,100</b><span>pounds a month by 28 February</span></li>
+      <li class="on"><small>June 2027</small><b>15,000</b><span>pounds a month</span></li>
+    </ol>
+    <div class="shead">
+      <div>
+        <h2>Right now we're fixing your acquisition, because your churn is good.</h2>
+      </div>
+      <p class="aside">In 6 months, by June 2027, CrossFit Crawley should be at 15,000 pounds a month.</p>
     </div>
-    <p class="aside">In 6 months, by June 2027, CrossFit Crawley should be at 15,000 pounds a month.</p>
   </div>
-  <ol class="road" aria-label="Revenue a month, from today to June 2027">
-    <li class="today"><small>Today</small><b>11,200</b><span>pounds a month now</span></li>
-    <li><small>28 February</small><b>13,100</b><span>pounds a month by 28 February</span></li>
-    <li class="on"><small>June 2027</small><b>15,000</b><span>pounds a month</span></li>
-  </ol>
 </section>
 
 <section id="problems">

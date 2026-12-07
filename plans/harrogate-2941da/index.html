@@ -1,424 +1,153 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en-GB"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>CrossFit Harrogate: Your next 6 weeks</title>
+<title>CrossFit Harrogate: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>:root{
-  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
-  --yel:#F4F262; --grn:#74ED94;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--yel)}
-h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
-h4{font-size:16px;font-weight:700;margin-top:8px}
-p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
-a{color:var(--yel)}
-section{display:flex;flex-direction:column;gap:20px}
-.sub{font-size:20px;color:var(--body);max-width:56ch}
-
-/* hero */
-.hero{display:flex;flex-direction:column;gap:24px}
-.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{color:var(--fg)}
-
-/* choice */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.opt h3{font-size:20px;font-weight:700}
-.opt p{font-size:16px}
-.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
-@media (max-width:620px){.choice{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-.step>summary::-webkit-details-marker{display:none}
-.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
-.num i{font-style:normal}
-.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
-.wk{font-size:14px;color:var(--muted)}
-.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
-.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
-.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
-.step.now{border-color:var(--yel)}
-.step.now .now-tag{display:block}
-.step.now .num{border-color:var(--yel);color:var(--yel)}
-.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
-.step.done .num i{display:none}
-.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.step.done .tt{color:var(--body)}
-.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:520px){.body{padding:0 18px 20px}}
-.why{color:var(--body)}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--yel);border-color:var(--yel)}
-.todo input:checked::after{opacity:1}
-.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
-.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
-.done b{display:block;color:var(--yel);margin-bottom:2px}
-.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
-.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.how{border-top:1px solid var(--line);padding-top:14px}
-.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
-.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.how dt{color:var(--fg);font-weight:600}
-.how dd{margin:2px 0 0}
-
-/* monday number */
-.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.big span{color:var(--muted);font-size:.5em;font-weight:600}
-.big em{font-style:normal;color:var(--yel)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:18px;font-weight:700}
-.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-
-/* road */
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
-.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
-.road li.on::before{background:var(--yel);border-color:var(--yel)}
-.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
-.road li.on b{color:var(--yel)}
-.road li.first::before{border-color:var(--yel)}
-.road{margin:8px 0}
-.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
-
-/* folds */
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
-.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
-.steps>.stage:first-child{margin-top:0}
-.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
-.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
-.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.howin *{font-size:inherit!important}
-.howin div,.howin p,.howin span{display:block;margin:0}
-.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
-.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
-.howin details summary{color:var(--muted);cursor:pointer}
-.why b{color:var(--fg)}
-.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.card p{margin:0}
-.fold li span{color:var(--muted)}
-
-.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
-.big.long span{font-size:.55em}
-.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
-.callfor b{color:var(--fg)}
-.calls{display:flex;flex-direction:column;gap:12px}
-.calls .card p{font-size:16px}
-.calls .for{color:var(--muted);font-size:15px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
 </style>
-<style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
-#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
-@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
-</style>
+
 </head><body>
-<nav class="gg-tabs" role="tablist" aria-label="Your plan">
-<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
-<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
-</nav>
-<div id="gg-plan">
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>CrossFit Harrogate</b><span>Ryan&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
 <main class="wrap">
-<header class="hero">
-  <h1>Ryan, your plan to <em>152 members</em> and a £1,000 a month pay rise</h1>
-  <p class="sub">You told me you want peace of mind: to know CrossFit Harrogate can provide for your family without taking everything you've got. This plan is built around the 3 hours a week you have.</p>
-  <ol class="road"><li class=""><b>137</b><span>paying members today</span></li><li class="first"><b>144</b><span>by 31 Jan</span></li><li class="on"><b>152</b><span>by 31 May, your 6-month goal</span></li><li class=""><b>170</b><span>your big goal</span></li></ol>
-  <p>Your first steps get every new enquiry a call within one working day, and set your January prices. Your members stay, so growth comes from the people who already enquire, and January brings the most new starters of the year. Do one step at a time, roughly one a week, and tick things off as you go.</p>
-  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 15</b> steps done</p></div>
-</header>
-<section id="choice"><h2>First, choose who calls your enquiries from January</h2><p>Ads only work if a person calls every enquiry within one working day. Your last ads cost £984 from July to October and brought 49 enquiries, about £20 each. Either way, ads go back on for January. I need your answer by 4 December.</p><p>If the daily calls aren't happening by step 4, we'll talk about option 2 before the ads go on, so January's money isn't wasted.</p><div class="choice"><div class="opt"><h3>You call</h3><p>Each working day, from your calling list, as you build the habit in December. Ads go on in late December for your January Beginners Programme.</p><p class="cost">No extra cost</p></div><div class="opt"><h3>Our setter calls</h3><p>A GymGrow setter calls every enquiry within a day, works through your 34 older enquiries, and books consultations into your diary. You only run the consultations.</p><p class="cost">£247 a month</p></div></div></section>
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>Your members stay. Growth comes from the people who already enquire, and almost none of them hear from a person.</h1>
+  <p class="focus">Our focus: getting more new members.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 31 May 2027, CrossFit Harrogate should be at 152 members, with every other Sunday handed over by 30 April.</h2>
+    </div>
+    <p class="aside">Right now we&#x27;re getting every enquiry a call within one working day, and setting your January prices. It is built around the 3 hours a week you have.</p>
+  </div>
+  <ol class="road" aria-label="Now: 137. Paying members. Your form, 16 November 2026.; 27 December 2026: 80%. Of enquiries spoken to within a working day.; 31 January 2027: 144. Paying members.; 31 May 2027: 152. 6-month goal. About 15,300 pounds a month.; No date set: 170. Big goal."><li class="today"><small>Now</small><b>137</b><span>Paying members. Your form, 16 November 2026.</span></li><li><small>27 December 2026</small><b>80%</b><span>Of enquiries spoken to within a working day.</span></li><li><small>31 January 2027</small><b>144</b><span>Paying members.</span></li><li class="on"><small>31 May 2027</small><b>152</b><span>6-month goal. About 15,300 pounds a month.</span></li><li class="bigg"><small>No date set</small><b>170</b><span>Big goal.</span></li></ol>
+  <p>Membership income is 13,237 pounds a month today (your form). The plan also aims to give you a 1,000 pounds a month pay rise from June, from 2,600 pounds to 3,600 pounds, once profit covers it.</p>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from your form on 16 November 2026, not live data.</p>
+  </div>
+  <ul class="stats"><li><b>137</b><strong>Active members</strong></li><li><b>2.4%</b><strong>Members leaving a month</strong><span>about 10 left in 3 months</span></li><li><b>13,237</b><strong>Membership revenue a month</strong><span>pounds</span></li></ul>
+</section>
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>New enquiries are not hearing from a person.</h3><b>0 of 16</b><span>0 of 16 new enquiries have heard from a person this month. From 1 to 7 December, 16 people enquired and none has a call or message from a person logged. 49 enquiries are on the board with no booking, and none has been called.</span></li><li><h3>Grow Sales is not kept up to date.</h3><b>6</b><span>6 people started your Beginners Programme since August. None is marked as a member, and no calls are logged, so we can&#x27;t see who joined.</span></li><li><h3>Money goes out that we can&#x27;t account for.</h3><b class="word">About 2,800</b><span>About 2,800 pounds a month goes out that we can&#x27;t name. 13,237 pounds in, less 7,141 pounds of costs and your 2,600 pounds pay, should leave about 3,500 pounds. You estimate about 700 pounds.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Every enquiry called within one working day.</h3><p>Call from the Grow Sales calling list each working day, so calls are logged. Work through the older enquiries with no booking.</p><p class="focus">Aim: 80% of enquiries spoken to within a working day by 27 December.</p></article><article class="card"><h3>Mark what happened to everyone who booked.</h3><p>Mark how each of the 15 people who booked and the 6 Beginners Programme starters ended.</p><p class="focus">Aim: consultations booked, 2 a week in December and 3 a week in January.</p></article><article class="card"><h3>A monthly profit and loss.</h3><p>Do a profit and loss every month, not once a quarter, and find the missing 2,800 pounds. Part of it may be your VAT bill.</p><p class="focus">Aim: the real monthly profit known by end of January.</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">2.4%</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 97 pounds</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr></tbody></table></div>
+</section>
+
 <section id="steps">
-  <h2>Your 15 steps</h2>
-  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
-  <div class="steps">
-<h3 class="stage">Every enquiry called within a working day, and January prices set</h3>
-<details class="step" id="step-1" data-n="1" open>
-<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Agree the plan, and mark what happened to your enquiries</span><span class="wk">Step 1 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s1t0"><span>Go through this plan with me on our 1-1 call.</span></label></li><li><label><input type="checkbox" data-k="s1t1"><span>In Grow Sales, mark what happened to the 15 people who booked since August: came in or not, joined or not. Start with the 6 who started your Beginners Programme.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> You've marked an outcome for every booking since August.</p>
-<button type="button" class="mark" data-step="1">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Before you start calling, Grow Sales needs to show what happened to everyone who has enquired. Then we can see which calls turn into bookings, and how many of your beginners become members. <span style="color:var(--muted)">(Finding 02)</span></p><p><b>What you count each week:</b> Bookings since August with an outcome marked in Grow Sales. Today: 0 of 15. Target: 15 of 15.</p><p><b>What should change:</b> Intro to recurring (the share of people who finish your Beginners Programme and go onto a monthly membership). Today: not counted yet; 6 started, none marked. Target: counted for all 6, then working towards 75%.</p><p><b>If it doesn't work:</b> If you can't tell what happened to someone, call them. That call is a follow-up too, and we look at what they said on our 1-1.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-2" data-n="2">
-<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Set your January prices, and tell your members</span><span class="wk">Step 2 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s2t0"><span>Decide whether your 74 rolling members move to £106 in January, or only new joiners. I'll show you both sums on our call.</span></label></li><li><label><input type="checkbox" data-k="s2t1"><span>New joiners choose between £106 rolling and £98 on a 12-month commitment.</span></label></li><li><label><input type="checkbox" data-k="s2t2"><span>Choose what your 5 off-peak members move to, as off-peak ends. If you want anything other than your normal prices, we agree it together first.</span></label></li><li><label><input type="checkbox" data-k="s2t3"><span>First, write the message to members from the template in the platform. I'll check it on our call, then you send it by 1 December, so everyone gets a month's notice.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> You've set your January prices, and sent the message to every member they affect.</p>
-<button type="button" class="mark" data-step="2">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Members accept the January price with a month's notice and a personal message from you, and no more of them leave than usual. <span style="color:var(--muted)">(Finding 03)</span></p><p><b>What you count each week:</b> Members affected who've had your price message: 0 of 79 today (74 rolling and 5 off-peak). Target: 79 of 79, sent by 1 December so everyone gets a month's notice.</p><p><b>What should change:</b> Members who give notice, out of 137: about 1 a week today (10 in 13 weeks). Target: 1 a week or fewer.</p><p><b>If it doesn't work:</b> If more than 3 give notice, we call each one to find out why, and agree any next step together before you offer anything.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-3" data-n="3">
-<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Call every new enquiry within one working day</span><span class="wk">Step 3 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s3t0"><span>Pick one time each working day for your enquiry calls. Write down what you'll drop to make room.</span></label></li><li><label><input type="checkbox" data-k="s3t1"><span>At that time, open your calling list in Grow Sales and call everyone who enquired since the last working day. Calling from the list logs the call. If someone doesn't answer, try them 2 or 3 times.</span></label></li><li><label><input type="checkbox" data-k="s3t2"><span>After each call, write one line in Grow Sales: what you said, what they said, and whether they booked. If people aren't booking, we read these together and practise that part of the call.</span></label></li><li><label><input type="checkbox" data-k="s3t3"><span>Call or send a voice note to everyone booked in, the day before.</span></label></li><li><label><input type="checkbox" data-k="s3t4"><span>Tell me who calls your enquiries from January: option 1 or option 2 (further down).</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every new enquiry has had a logged call within one working day, 2 weeks in a row.</p>
-<button type="button" class="mark" data-step="3">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> People who enquire are ready to talk now. A call within one working day keeps about 3 in 10 booking, which is already at target, instead of losing them to the wait. <span style="color:var(--muted)">(Finding 01)</span></p><p><b>What you count each week:</b> Enquiries with a logged call within one working day: 4% today (2 of 50). Target: 100% of enquiries.</p><p><b>What should change:</b> Lead to booking (enquiries who book a consultation): 30% today (15 of 50 since August). Target: hold at 30% or better. That's already I use, so I don't expect it to go much higher.</p><p><b>If it doesn't work:</b> If you've made the calls and bookings haven't moved in 2 weeks, we read your call notes together, then change the time, what you say, or who calls.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-4" data-n="4">
-<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Call your 34 older enquiries</span><span class="wk">Step 4 · week of Monday 7 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s4t0"><span>First, write your short call script from the template in the platform. I'll check it before you start.</span></label></li><li><label><input type="checkbox" data-k="s4t1"><span>Call the 34 people who enquired but were never booked in, newest first. Invite them to your January Beginners Programme on Mondays and Wednesdays.</span></label></li><li><label><input type="checkbox" data-k="s4t2"><span>Write one line on each call in Grow Sales: what you said, what they said, and whether they booked. We go through your notes on our 1-1 call that week.</span></label></li><li><label><input type="checkbox" data-k="s4t3"><span>Keep your daily enquiry calls going: each working day, call everyone who enquired since the last working day, from your calling list.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;8&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> All 34 have had a call, and every call has a note and an outcome.</p>
-<button type="button" class="mark" data-step="4">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Many of your 34 older enquiries still want to start. A personal invite to January's Beginners Programme books some of them in. <span style="color:var(--muted)">(Finding 01)</span></p><p><b>What you count each week:</b> Of the 34, how many you've called and written a note on: 0 of 34 today. Target: 34 of 34.</p><p><b>What should change:</b> Of the 34, how many book a consultation: 0 of 34 today. Target: 5 of 34 (about 1 in 7, an estimate).</p><p><b>If it doesn't work:</b> If fewer than 3 book from the first 15 calls, we read your notes together and change your script before the rest.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-5" data-n="5">
-<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Find out what CrossFit Harrogate really makes</span><span class="wk">Step 5 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s5t0"><span>Open the "Know your profit" step in the platform and go through how to build your P&amp;L.</span></label></li><li><label><input type="checkbox" data-k="s5t1"><span>Fill in the profit and loss (P&amp;L) template for September to November, from your business bank account or your last 3 VAT returns. List every cost, including your own pay.</span></label></li><li><label><input type="checkbox" data-k="s5t2"><span>Bring it to our call that week, and I'll check it with you.</span></label></li><li><label><input type="checkbox" data-k="s5t3"><span>Pick one date each month to update your P&amp;L.</span></label></li><li><label><input type="checkbox" data-k="s5t4"><span>Keep your daily enquiry calls going.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;16&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> You know your monthly profit after your own pay, and your monthly date is set.</p>
-<button type="button" class="mark" data-step="5">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> About £2,800 a month goes out that we can't yet name. Once every cost is named, you can decide what to keep, cut or renegotiate, and see where your pay rise comes from. <span style="color:var(--muted)">(Finding 03)</span></p><p><b>What you count each week:</b> Months of your P&amp;L filled in, September to November: 0 of 3 today. Target: 3 of 3.</p><p><b>What should change:</b> Money going out each month that has no name: about £2,800 today. Target: £0, with every cost marked keep, cut or renegotiate and any saving written down. No savings target, because we don't yet know if anything can be cut.</p><p><b>If it doesn't work:</b> If your bank export doesn't explain it all, you go through your card payments and direct debits line by line, and we look at it together.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-6" data-n="6">
-<summary><span class="num" aria-hidden="true"><i>6</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Get January ready, and check how it went with me</span><span class="wk">Step 6 · week of Monday 21 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s6t0"><span>Put your January Beginners Programme dates live (Mondays and Wednesdays), so enquiries can book straight in.</span></label></li><li><label><input type="checkbox" data-k="s6t1"><span>Plan Christmas cover for your daily enquiry calls: each working day, call everyone who enquired since the last working day, from your calling list. If you're off, name who does them.</span></label></li><li><label><input type="checkbox" data-k="s6t2"><span>Book your these first steps review with me.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call. Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your January dates are live, you've named who covers Christmas, and you've booked your review.</p>
-<button type="button" class="mark" data-step="6">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> With January's Beginners dates live before New Year, January enquiries book straight in instead of waiting. <span style="color:var(--muted)">(Finding 01)</span></p><p><b>What you count each week:</b> January Beginners dates live and bookable: not yet today. Target: live, and every January enquiry called within one working day.</p><p><b>What should change:</b> January Beginners places booked: 0 today. Target: 6 places by 4 Jan (6 of the 11 who came in since August started).</p><p><b>If it doesn't work:</b> If fewer than 3 have booked by 30 Dec, you call January's enquiries and the older ones who said 'not now'.</p></div></details></div></details>
-</div></details>
-<h3 class="stage">Later steps</h3>
-<details class="step" id="step-7" data-n="7">
-<summary><span class="num" aria-hidden="true"><i>7</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Put your ads back on for January, with every enquiry called</span><span class="wk">Step 7 · week of Monday 4 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s7t0"><span>Before the ads go back on, move event posters and notices (Friday Night Frights, workshops, awareness days) to your members' group chat. Post what a beginner needs to see: members training at their own pace, scaling, a coach explaining a class. Aim for 7 of your last 9 posts by 4 January.</span></label></li><li><label><input type="checkbox" data-k="s7t1"><span>Agree your January ads with me on our call: how much a month, when they go on, and who calls the enquiries (option 1 or option 2, further down).</span></label></li><li><label><input type="checkbox" data-k="s7t2"><span>Check your Monday and Wednesday Beginners Programme dates are live, so enquiries can book straight in.</span></label></li><li><label><input type="checkbox" data-k="s7t3"><span>Keep your daily enquiry calls going: each working day, call everyone who enquired since the last working day, from your calling list. If someone doesn't answer, try them 2 or 3 times.</span></label></li><li><label><input type="checkbox" data-k="s7t4"><span>Call or send a voice note to everyone booked in, the day before.</span></label></li></ul>
-<p class="callfor"><b>Coaching calls for this step:</b> Monday or Friday 2pm ads call (Mon&nbsp;4&nbsp;Jan) and Tuesday 1pm sales call (Tue&nbsp;5&nbsp;Jan). Bring your ad scripts, filmed ads or ad results to the ads call, and your call script and call recordings or notes to the sales call.</p>
-<p class="done"><b>Done when</b> Your ads are live, and every enquiry has had a logged call within one working day, 2 weeks in a row.</p>
-<button type="button" class="mark" data-step="7">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> January brings the most new starters. With ads bringing more enquiries and every one called within a working day, lead to booking stays about 30%, as today. More enquiries, not a higher rate, is what adds consultations. <span style="color:var(--muted)">(Finding 04)</span></p><p><b>What you count each week:</b> Enquiries with a logged call within one working day. Today: 4% (2 of 50). Target: 100% of enquiries.</p><p><b>What should change:</b> Consultations booked a week. Today: about 1 (15 in 12 weeks). Target: 3 a week by 31 Jan. That needs about 10 enquiries a week at your 30% lead to booking (an estimate).</p><p><b>If it doesn't work:</b> If the calls are made and bookings haven't moved in 2 weeks, we read your call notes together and change the time you call, what you say, or who calls. If the ads bring too few enquiries, my team changes the ads.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-8" data-n="8">
-<summary><span class="num" aria-hidden="true"><i>8</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Write down a new member's first 28 days</span><span class="wk">Step 8 · week of Monday 11 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s8t0"><span>First, write your first 28 days from the template in the platform: the welcome, each check-in, and the first result you help them get. I'll check it on our call.</span></label></li><li><label><input type="checkbox" data-k="s8t1"><span>Share it with Scott, Chrissi and Tom, and name who does each check-in.</span></label></li><li><label><input type="checkbox" data-k="s8t2"><span>Each Monday, write down in your Monday numbers how many new members came back for a second week.</span></label></li><li><label><input type="checkbox" data-k="s8t3"><span>Keep your daily enquiry calls going: each working day, call everyone who enquired since the last working day, from your calling list.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;13&nbsp;Jan). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your first 28 days are written, shared with your coaches, and every new member since 5 January is on it.</p>
-<button type="button" class="mark" data-step="8">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> With a new member's first 28 days written down, any coach can welcome them and check in, so it doesn't depend on you being there. <span style="color:var(--muted)">(Finding 05)</span></p><p><b>What you count each week:</b> New members who've had every check-in on the written plan. Today: no written plan yet. Target: 100% of new members.</p><p><b>What should change:</b> New members who come back for a second week. Today: not tracked yet; you enter it every Monday from TeamUp from 5 Jan. Target: 9 in 10 by 28 Feb.</p><p><b>If it doesn't work:</b> If new members still drop off, we look at which check-in they stopped after and change it: who does it, when, or what's said.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-9" data-n="9">
-<summary><span class="num" aria-hidden="true"><i>9</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Offer membership in week 3 of your Beginners Programme</span><span class="wk">Step 9 · week of Monday 18 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s9t0"><span>First, write what you'll say in week 3 from the template in the platform. I'll check it on our call.</span></label></li><li><label><input type="checkbox" data-k="s9t1"><span>Use your normal prices. If you want to offer anything else, we agree it together first.</span></label></li><li><label><input type="checkbox" data-k="s9t2"><span>In week 3, have a short chat with each beginner and offer membership.</span></label></li><li><label><input type="checkbox" data-k="s9t3"><span>Mark each outcome in Grow Sales: joined, or not yet and why.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;19&nbsp;Jan). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every January beginner has had the week 3 chat, and every outcome is marked in Grow Sales.</p>
-<button type="button" class="mark" data-step="9">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Beginners decide to stay while they're excited about their progress. An offer in week 3, not at the last session, turns more of them into members. <span style="color:var(--muted)">(Finding 02)</span></p><p><b>What you count each week:</b> Beginners offered membership in week 3. Today: offered at the end. Target: 100% of beginners, in week 3.</p><p><b>What should change:</b> Beginners who become members. Today: not known, because outcomes in Grow Sales are only now being marked. Target: 7 of January's beginners by 15 Feb.</p><p><b>If it doesn't work:</b> If fewer than half say yes, we read your notes on the chats together and change what you say, or when.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-10" data-n="10">
-<summary><span class="num" aria-hidden="true"><i>10</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Call every new member who misses a week, and check how it went with me</span><span class="wk">Step 10 · week of Monday 1 Feb</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s10t0"><span>Every Monday, check your new members: anyone in their first 28 days who hasn't been in for 7 days gets a call, and you book their next class on the call.</span></label></li><li><label><input type="checkbox" data-k="s10t1"><span>Name who owns those booked visits: they call the member the morning of the class, check they came, and message them afterwards to say well done.</span></label></li><li><label><input type="checkbox" data-k="s10t2"><span>Write one line on each call in Grow Sales: what they said, and whether they booked.</span></label></li><li><label><input type="checkbox" data-k="s10t3"><span>Book your stage 2 review with me.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;2&nbsp;Feb). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every new member who missed a week had a call, 2 weeks in a row, and your review is booked.</p>
-<button type="button" class="mark" data-step="10">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> New members drift most in their first weeks. A call that books their next class keeps them coming. <span style="color:var(--muted)">(Finding 05)</span></p><p><b>What you count each week:</b> New members who missed a week and got a call that booked their next class. Today: not tracked yet. Target: 100% of them.</p><p><b>What should change:</b> Visits a week per new member in their first 28 days. Today: not tracked yet; you enter it every Monday from TeamUp from 5 Jan. Target: 2 or more by 28 Feb.</p><p><b>If it doesn't work:</b> If visits don't rise in 2 weeks, we read your call notes and change who calls, when, or what they say.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-11" data-n="11">
-<summary><span class="num" aria-hidden="true"><i>11</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Hand every other Sunday to a coach</span><span class="wk">Step 11 · week of Monday 1 Mar</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s11t0"><span>Share the guides you've already written for your main tasks with Scott, Chrissi and Tom.</span></label></li><li><label><input type="checkbox" data-k="s11t1"><span>First, write your Sunday checklist from the template in the platform. I'll check it on our call.</span></label></li><li><label><input type="checkbox" data-k="s11t2"><span>Plan your programming 2 weeks ahead, so a coach always knows what's coming.</span></label></li><li><label><input type="checkbox" data-k="s11t3"><span>Run one Sunday together with Scott or Chrissi using the checklist. Agree their hours with them.</span></label></li><li><label><input type="checkbox" data-k="s11t4"><span>Then hand over every other Sunday, and ask the coach for a short note afterwards.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;3&nbsp;Mar). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> A coach has run 2 Sundays without you, using the checklist.</p>
-<button type="button" class="mark" data-step="11">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Part 2: a written checklist, and programming planned ahead, let a coach run Sunday without you. <span style="color:var(--muted)">(Finding 06)</span></p><p><b>What you count each week:</b> Sunday checklist written, and programming planned 2 weeks ahead. Today: neither. Target: both done, and programming kept 2 weeks ahead every week.</p><p><b>What should change:</b> Sundays a coach runs without you. Today: 0 of 4 a month. Target: 2 of 4 a month by 30 Apr.</p><p><b>If it doesn't work:</b> If a Sunday doesn't run without you, ask the coach what was missing, add it to the checklist, and try again the next Sunday.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-12" data-n="12">
-<summary><span class="num" aria-hidden="true"><i>12</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Let visitors buy a drop-in online</span><span class="wk">Step 12 · week of Monday 15 Mar</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s12t0"><span>Set up a drop-in that visitors can buy online in TeamUp.</span></label></li><li><label><input type="checkbox" data-k="s12t1"><span>Add the link to your website, Instagram and Google profile.</span></label></li><li><label><input type="checkbox" data-k="s12t2"><span>Send the link to everyone who asks to drop in, and note each ask.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;17&nbsp;Mar). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> A visitor can buy a drop-in online, and every ask since has been sent the link.</p>
-<button type="button" class="mark" data-step="12">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> Visitors who ask to drop in will buy one online if they can, and some of them come back. <span style="color:var(--muted)">(Finding 07)</span></p><p><b>What you count each week:</b> Drop-in on sale online, and every visitor who asks sent the link. Today: not on sale. Target: live, and 100% of asks sent the link.</p><p><b>What should change:</b> Drop-ins bought online. Today: 0 a week. Target: 1 a week by 30 Apr.</p><p><b>If it doesn't work:</b> If people ask but don't buy, we look at the booking page together and make it shorter or clearer.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-13" data-n="13">
-<summary><span class="num" aria-hidden="true"><i>13</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Book a week away, and check how it went with me</span><span class="wk">Step 13 · week of Monday 12 Apr</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s13t0"><span>Write your week-away checklist from the template in the platform, and name who does each task.</span></label></li><li><label><input type="checkbox" data-k="s13t1"><span>Book the week.</span></label></li><li><label><input type="checkbox" data-k="s13t2"><span>Book your stage 3 review with me.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;14&nbsp;Apr). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your checklist is written, every task has an owner, and your week away is booked.</p>
-<button type="button" class="mark" data-step="13">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> With Sundays running without you and programming 2 weeks ahead, CrossFit Harrogate can run for a week without you. <span style="color:var(--muted)">(Finding 06)</span></p><p><b>What you count each week:</b> Your week-away checklist written: who opens, and who calls enquiries. Today: not yet. Target: written by 30 Apr.</p><p><b>What should change:</b> A full week away booked. Today: no days off in 12 months. Target: booked by 31 May.</p><p><b>If it doesn't work:</b> If something on the checklist has no owner, we work out who covers it on our call before you book.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-14" data-n="14">
-<summary><span class="num" aria-hidden="true"><i>14</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Bring your weakest number back on target</span><span class="wk">Step 14 · week of Monday 3 May</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s14t0"><span>At your stage 3 review, we pick the weakest of the four numbers together.</span></label></li><li><label><input type="checkbox" data-k="s14t1"><span>We change how you do that step, and you track it every Monday.</span></label></li><li><label><input type="checkbox" data-k="s14t2"><span>Keep your daily enquiry calls going: each working day, call everyone who enquired since the last working day, from your calling list.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;5&nbsp;May). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> All four numbers have been on target 2 weeks in a row.</p>
-<button type="button" class="mark" data-step="14">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> One weekly number will be lagging. Changing how we do that step brings it back. <span style="color:var(--muted)">(Findings 01 to 07)</span></p><p><b>What you count each week:</b> Your Monday numbers entered. Target: every Monday.</p><p><b>What should change:</b> All four on target by 31 May: lead to booking 30% or better, show rate 50% or better, close rate 50% or better, intro to recurring towards 75%, visits a week per member 3 or more, Sundays without you 2 of 4, drop-ins bought online 1 a week.</p><p><b>If it doesn't work:</b> If one number still lags after 2 weeks, we read your notes on our call and change who does it, when, or what's said.</p></div></details></div></details>
-</div></details>
-<details class="step" id="step-15" data-n="15">
-<summary><span class="num" aria-hidden="true"><i>15</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Set your pay rise, and your next 6 months</span><span class="wk">Step 15 · week of Monday 24 May</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"></p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s15t0"><span>Update your P&amp;L for March to May.</span></label></li><li><label><input type="checkbox" data-k="s15t1"><span>Bring it to your 6-month review with me.</span></label></li><li><label><input type="checkbox" data-k="s15t2"><span>If profit holds at £1,600 a month or more, set your pay at £3,600 from June.</span></label></li><li><label><input type="checkbox" data-k="s15t3"><span>Set your next 6-month goal on the way to 170 members.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;26&nbsp;May). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> You've had your 6-month review, and your pay from June is set.</p>
-<button type="button" class="mark" data-step="15">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><details class="more"><summary>Why this step, and how we'll know it's working<span aria-hidden="true" class="chev"></span></summary><div class="wbet"><p><b>Why this step:</b> With your profit known every month and these habits running, profit covers a £1,000 a month pay rise. <span style="color:var(--muted)">(Finding 03)</span></p><p><b>What you count each week:</b> Your P&amp;L updated on your monthly date. Target: every month.</p><p><b>What should change:</b> Profit a month after your pay. Today: about £700. Target: £1,600 a month by 31 May.</p><p><b>If it doesn't work:</b> If profit is short, we look at your P&amp;L together and decide what to change before your pay goes up.</p></div></details></div></details>
-</div></details>
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: getting more new members.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: every enquiry called</h3><div class="io"><b>What you do</b><ul><li>Once, this week: tell Lewis who calls your enquiries from January, you or a GymGrow setter. The answer was due 4 December.</li><li>Once: in Grow Sales, mark how each of the 15 people who booked and the 6 Beginners Programme starters ended.</li><li>Each working day: call every new enquiry from the calling list. Then call 1 or 2 of the 49 older enquiries.</li><li>Each booking: a call or voice note the day before.</li><li>Once: set your January prices. A rise of 8 pounds on your 74 rolling members adds about 592 pounds a month.</li><li>Late December: ads go back on for the January Beginners Programme.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: January&#x27;s starters</h3><div class="io"><b>What you do</b><ul><li>Each day: call every January enquiry within one working day. Aim for 3 consultations booked a week.</li><li>Each Beginners Programme starter: mark how they finished, and aim for 3 in 4 going onto a monthly membership.</li><li>Once: January prices go live.</li><li>By 31 January: your first monthly profit and loss, with the missing 2,800 pounds named.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: handing over Sundays</h3><div class="io"><b>What you do</b><ul><li>Once: write down what someone else needs to run a Sunday, and hand over the first one.</li><li>Every week: the enquiry calls and the day-before calls carry on.</li><li>By 28 February: January&#x27;s profit and loss done.</li></ul></div></article></div>
+  
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>7. The message</p>
+  <h2>Your members stay. Growth comes from the people who already enquire, and almost none of them hear from a person.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>1pm. The sales call.</h3>
+    <p>You come to this every week.</p>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
   </div>
 </section>
-<section id="calls">
-  <h2>Your coaching calls</h2>
-  <p>We'll book you into these group calls every week. Each step above says which call to bring it to. All times are UK time. These are on top of your 1-1 call with me every week during these first steps.</p>
-  <div class="calls"><div class="card"><h3>Monday or Friday, 2pm · Ads call</h3><p>A coach checks your ad scripts, your filmed ads and your ad results, and tells you what to change.</p><p class="for">For step 7. Next one: Fri&nbsp;27&nbsp;Nov.</p></div><div class="card"><h3>Tuesday, 1pm · Sales call</h3><p>We practise your calls and consultations together: new enquiries, day-before calls, member calls and conversations before anyone leaves.</p><p class="for">For steps 1, 3, 4, 7, 9 and 10. Next one: Tue&nbsp;1&nbsp;Dec.</p></div><div class="card"><h3>Wednesday, 1pm · Q&amp;A call</h3><p>Bring any question, and the work from your step (prices, P&amp;L, surveys, guides, posts) for a coach to check.</p><p class="for">For steps 2, 5, 6, 8, 11, 12, 13, 14 and 15. Next one: Wed&nbsp;2&nbsp;Dec.</p></div><div class="card"><h3>Thursday, 11am · Growth call</h3><p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p><p class="for">Every week, whatever step you're on. Next one: Thu&nbsp;3&nbsp;Dec.</p></div></div>
-</section>
-<section id="number">
-  <h2>The one number we check every Monday</h2>
-  <p><strong>How many consultations get booked each week.</strong> Grow Sales fills this in by itself.</p>
-  <div class="big">2 <span>a week by 27 December</span></div>
-  <div class="bar"><i style="width:50%"></i></div>
-  <div class="ends"><span>Today: about 1 a week (15 in 12 weeks)</span><span>Aim: 2 a week</span></div>
-  <p>If you're calling 80 in every 100 enquiries within a working day and this hasn't gone up in 2 weeks, we look at your calls together and change how.</p>
-</section>
-<section id="monday">
-  <h2>Every Monday</h2>
-  <div class="card"><h3>You report to me every Monday</h3><ul><li>Enquiries last week, and the days you made your calls. Grow Sales shows how many you spoke to within a working day, and how many booked a consultation.</li><li>Members who cancelled last week.</li></ul></div><div class="card"><h3>What I&#x27;ll do</h3><ul><li>A 1-1 call with you every week during these first steps.</li><li>Check your price message, call script and P&amp;L before you use them.</li><li>Check your numbers every Monday and read your call notes.</li></ul></div><div class="card"><h3>Your review after these first steps</h3><ul><li>When you've finished step 6 (roughly early January), we look honestly at whether the numbers moved, as we agreed on 16 November, and plan stage 2 in detail.</li></ul></div>
-  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>At your set time each working day, call everyone who enquired since the last working day, from your calling list. <span>You, or our setter if you choose option 2.</span></li><li>Call or send a voice note to everyone booked in for tomorrow. <span>You.</span></li><li>After every consultation, and when each Beginners Programme ends, mark what happened in Grow Sales. <span>You.</span></li><li>Run each check-in on your written first 28 days. Any new member who misses a week gets a call that books their next class. <span>The coach named for each check-in.</span></li><li>In week 3 of each Beginners Programme, have a short chat with each beginner and offer membership. <span>You, or a coach.</span></li><li>Keep programming planned 2 weeks ahead, and hand every other Sunday over with your checklist. <span>You plan; Scott or Chrissi run every other Sunday.</span></li><li>On your monthly date, update your profit and loss, and bring it to our call if anything has changed. <span>You.</span></li></ul></details>
-</section>
-<section id="next">
-  <h2>After these 15 steps</h2>
-  <p>You set your pay rise and your next 6 months, on the way to 170 members.</p>
-  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
-</section>
+
 <footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary><ol><li>Your starting-numbers form, completed 16 Nov 2026: 137 members, £13,237 a month in memberships, £2,600 your pay, £7,141 costs, about 15 joined and 10 left in the last 3 months.</li><li>GymGrow Grow Sales, 26 Aug to 18 Nov 2026: 50 enquiries, 15 booked a consultation (30%), 2 had a call from a person within one working day (4%), 34 never booked, 11 came in and 6 started your Beginners Programme.</li><li>Your call with me, 16 Nov 2026: 131 members, 170 as the big goal, and the 6-week review.</li><li>GymGrow ads data, July to October 2026: £984 spent on lead ads, 49 enquiries, about £20 each.</li><li>My sums from 1 and 2. Leaving a month: 10 ÷ 3 months ÷ 137 = 2.4%. Profit: £13,237 in, less £7,141 costs and £2,600 pay, leaves £3,496; you said about £700, so about £2,800 a month is unexplained. Consultations: 2 a week in December = about 1 a week from your 34 older enquiries (5 of 34 over about 5 weeks) plus about 2 new enquiries a week × 30%. January: about 2 enquiries a week today plus about 8 a week from ads and New Year (an estimate) = about 10 × 30% = 3 a week. Price rise: 74 rolling members × £8 = £592 a month. Income in May: 152 members × about £100 = about £15,300 (estimate). Pay from June: £3,600 a month, a step towards the £40,000 to £50,000 a year you want.</li><li>A target I've set for this plan from your numbers, not a forecast. I'll check it with you at the 6-week review.</li></ol></details>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated 24 November 2026.</p>
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your form, 16 November 2026. Our call, 16 November 2026. Grow Sales, 26 August to 18 November 2026 and 1 to 7 December 2026. Your existing plan, updated 24 November 2026. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-harrogate-2941da', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
-  });
-  function render(openNow){
-    var done=0, now=null;
-    steps.forEach(function(s){
-      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
-      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
-      if(d) done++; else if(!now) now=s;
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
     });
-    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
-    document.getElementById('pcount').textContent=done+' of '+steps.length;
-    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
-    return now;
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
   }
-  steps.forEach(function(s){
-    s.querySelector('.mark').addEventListener('click',function(){
-      var k='done'+s.dataset.n; st[k]=!st[k]; save();
-      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
-      else render(false);
-    });
-  });
-  var first=render(false);
-  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  mark();
 })();
 </script>
-</div>
-<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
-<script id="gg-tabs-script">
-(function(){
-  var SRC="/plans/harrogate-2941da/report/full.html", PLAN_PATH="/plans/harrogate-2941da/";
-  var T_PLAN="CrossFit Harrogate: Your next 6 weeks", T_REP="CrossFit Harrogate: Your next 6 months";
-  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
-  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
-  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  function toAnchor(id){
-    if(!id) return;
-    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
-      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
-      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
-    }catch(e){}
-  }
-  function wire(){
-    var d=fr.contentDocument; if(!d) return;
-    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
-      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
-      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
-      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
-      } else if(!a.target) a.target='_top';
-    });
-    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
-    d.addEventListener('toggle',size,true);
-  }
-  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
-  window.addEventListener('resize',size);
-  function route(first){
-    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
-    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
-    document.title=isRep?T_REP:T_PLAN;
-    if(isRep){
-      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
-      var id=h.indexOf('report/')===0?h.slice(7):'';
-      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
-    } else if(h && h!=='plan'){
-      var el=document.getElementById(h); if(el) el.scrollIntoView();
-    } else if(!first) window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){ route(false); });
-  route(true);
-})();
-</script>
+
 </body></html>

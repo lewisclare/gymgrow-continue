@@ -62,6 +62,18 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 .track i{display:block;height:100%;background:var(--lime);border-radius:99px}
 .track em{position:absolute;top:-5px;width:2px;height:20px;background:#fff;border-radius:1px;margin-left:-1px}
 @media (max-width:800px){.nums{grid-template-columns:1fr}}
+.stats{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}
+.stats li{display:flex;flex-direction:column;gap:8px;padding:28px;min-width:0}
+.stats li+li{border-left:1px solid var(--line)}
+.stats b{font-family:var(--display);font-size:44px;line-height:1;font-weight:700;letter-spacing:-.035em;color:var(--fg)}
+.stats strong{font-size:15px;line-height:1.35;color:var(--fg)}
+.stats .mean{font-size:14px;line-height:1.45;color:var(--muted)}
+.stats .aim{font-size:14px;line-height:1.4;color:var(--lime);font-weight:600}
+@media (max-width:800px){
+  .stats{grid-template-columns:1fr}
+  .stats li+li{border-left:0;border-top:1px solid var(--line)}
+}
+@media (max-width:420px){.stats li{padding:20px}.stats b{font-size:34px}}
 .steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
 .steps li{border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;background:var(--card)}
 .steps b{color:var(--fg);font-size:15px;line-height:1.3}
@@ -104,7 +116,7 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
   <div class="brand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>CrossFit Crawley</b><span>Sean's plan</span></span></div>
   <nav class="jumps" aria-label="On this page">
     <a href="#goal">Goal</a>
-    <a href="#ninety">90 days</a>
+    <a href="#found">Found</a>
     <a href="#months">Months</a>
     <a href="#onetoone">One-to-one</a>
   </nav>
@@ -124,51 +136,42 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
   <p>After May, the big goal is three full-time coaches and a gym that does not need you there. About 19,000 pounds a month.</p>
 </section>
 
+<section id="found">
+  <p class="kick">What we found</p>
+  <h2>Your ads work. The leak is around them.</h2>
+  <ul class="stats">
+    <li>
+      <b>34%</b>
+      <strong>hear from a person within a day</strong>
+      <span class="mean">24 of 70, from 3 to 26 November. The rest wait hours, or longer.</span>
+      <span class="aim">Moving to 100% by the end of February.</span>
+    </li>
+    <li>
+      <b>29%</b>
+      <strong>of consultations sign up</strong>
+      <span class="mean">6 of 21 since 3 November. Of the people who came to a consultation, the share who signed up.</span>
+      <span class="aim">Moving to 50% by the end of February.</span>
+    </li>
+    <li>
+      <b>66%</b>
+      <strong>still paying after 28 days</strong>
+      <span class="mean">21 of 32 since September. 1 in 4 new members cancelled (9 of 32).</span>
+      <span class="aim">Moving to 75% by the end of February.</span>
+    </li>
+  </ul>
+</section>
+
 <section id="ninety">
   <p class="kick">The next 90 days</p>
   <h2>13,100 pounds a month by 28 February.</h2>
-  <p class="sub">The next stop on the way to 31 May. Three numbers, then December, January and February, then the Thursday check-in. These are targets, not forecasts.</p>
-</section>
-
-<section id="numbers">
-  <p class="kick">The three numbers we are moving</p>
-  <h2>Today, and the 90-day target.</h2>
-  <ul class="nums">
-    <li class="num">
-      <span class="label">Same-day contact</span>
-      <div class="gpair">
-        <div><b>34%</b><span>Today. 24 of 70.</span></div>
-        <div><b class="to">100%</b><span>In 90 days.</span></div>
-      </div>
-      <div class="bar track" role="img" aria-label="Same-day contact is 34 percent today. The 90-day target is 100 percent."><i style="width:34%"></i><em style="left:calc(100% - 2px)"></em></div>
-      <p>New leads who hear from a person within one working day. From 3 to 26 November.</p>
-    </li>
-    <li class="num">
-      <span class="label">Close rate</span>
-      <div class="gpair">
-        <div><b>29%</b><span>Today. 6 of 21.</span></div>
-        <div><b class="to">50%</b><span>In 90 days.</span></div>
-      </div>
-      <div class="bar track" role="img" aria-label="Close rate is 29 percent today. The 90-day target is 50 percent."><i style="width:29%"></i><em style="left:50%"></em></div>
-      <p>Of the people who came to a consultation, the share who signed up. Since 3 November.</p>
-    </li>
-    <li class="num">
-      <span class="label">Still paying after 28 days</span>
-      <div class="gpair">
-        <div><b>66%</b><span>Today. 21 of 32.</span></div>
-        <div><b class="to">75%</b><span>In 90 days.</span></div>
-      </div>
-      <div class="bar track" role="img" aria-label="66 percent are still paying after 28 days. The 90-day target is 75 percent."><i style="width:66%"></i><em style="left:75%"></em></div>
-      <p>Of the people who signed up, the share still paying after the first 28 days. Sign-ups since September.</p>
-    </li>
-  </ul>
+  <p class="sub">Up from about 11,200 pounds a month now. These months are the steps that fix the three challenges. Lewis's monthly targets step up to the 90-day targets. They are targets, not forecasts.</p>
 </section>
 
 <section id="months">
   <div>
     <p class="kick">December, January, February</p>
     <h2>What you do each week, and the target that month.</h2>
-    <p class="sub">Each month has one first focus. The targets below build to the three numbers above. They are targets, not forecasts.</p>
+    <p class="sub">Each month has one first focus, the challenge it fixes, and a target for all three numbers.</p>
   </div>
   <div class="months">
     <article class="month">
@@ -176,7 +179,7 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         <header>
           <p class="label">December 2026</p>
           <h3>Every new lead hears from you the same day</h3>
-          <p class="focus">First focus: same-day contact.</p>
+          <p class="focus">First focus: same-day contact. This month fixes how fast a new lead hears from a person.</p>
         </header>
         <ul>
           <li>In the first week, connect WhatsApp to Grow Sales, move members from Wodify into GrowHQ, and mark every consultation and every sign-up, so the number can be counted.</li>
@@ -187,10 +190,10 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         </ul>
       </div>
       <div class="targets">
-        <span class="label">Targets for December</span>
-        <div><b>Same-day contact</b><span>The 90-day target, every week from 14 December.</span></div>
-        <div><b>Close rate</b><span class="ph">Not in the plan yet</span></div>
-        <div><b>Still paying after 28 days</b><span class="ph">Not in the plan yet</span></div>
+        <span class="label">Lewis's monthly targets</span>
+        <div><b>Same-day contact</b><span>60% by the end of December.</span></div>
+        <div><b>Close rate</b><span>35% by the end of December.</span></div>
+        <div><b>Still paying after 28 days</b><span>69% by the end of December.</span></div>
       </div>
     </article>
     <article class="month">
@@ -198,7 +201,7 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         <header>
           <p class="label">January 2027</p>
           <h3>More of the right people sign up</h3>
-          <p class="focus">First focus: close rate.</p>
+          <p class="focus">First focus: close rate. This month fixes how many people at a consultation sign up.</p>
         </header>
         <ul>
           <li>Run each consultation on the sales script. On the confirmation call, ask whether anyone else needs to agree, and invite them along.</li>
@@ -208,10 +211,10 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         </ul>
       </div>
       <div class="targets">
-        <span class="label">Targets for January</span>
-        <div><b>Same-day contact</b><span>Hold the 90-day target.</span></div>
-        <div><b>Close rate</b><span class="ph">Not in the plan yet</span></div>
-        <div><b>Still paying after 28 days</b><span>Counted on 31 January, against the 90-day target.</span></div>
+        <span class="label">Lewis's monthly targets</span>
+        <div><b>Same-day contact</b><span>85% by the end of January.</span></div>
+        <div><b>Close rate</b><span>42% by the end of January.</span></div>
+        <div><b>Still paying after 28 days</b><span>72% by the end of January. Counted on 31 January.</span></div>
       </div>
     </article>
     <article class="month">
@@ -219,7 +222,7 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         <header>
           <p class="label">February 2027</p>
           <h3>Call members before they drift off</h3>
-          <p class="focus">First focus: members who have gone quiet.</p>
+          <p class="focus">First focus: members who have gone quiet. This month fixes how many new members are still paying after 28 days.</p>
         </header>
         <ul>
           <li>Once, list everyone who left since 1 September, with the month and the reason if you know it. That starting figure is <span class="ph">Not in the plan yet</span>.</li>
@@ -228,10 +231,10 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
         </ul>
       </div>
       <div class="targets">
-        <span class="label">Targets for February</span>
-        <div><b>Same-day contact</b><span>Hold the 90-day target.</span></div>
-        <div><b>Close rate</b><span>The 90-day target, by the end of the month.</span></div>
-        <div><b>Still paying after 28 days</b><span class="ph">Not in the plan yet</span></div>
+        <span class="label">Lewis's monthly targets</span>
+        <div><b>Same-day contact</b><span>100% by the end of February.</span></div>
+        <div><b>Close rate</b><span>50% by the end of February.</span></div>
+        <div><b>Still paying after 28 days</b><span>75% by the end of February.</span></div>
       </div>
     </article>
   </div>
@@ -260,13 +263,13 @@ section{display:flex;flex-direction:column;gap:22px;scroll-margin-top:88px}
 </section>
 
 <footer class="foot" id="sources">
-  <p><b style="color:var(--fg)">Where these numbers come from.</b> Our calls on 19 and 23 November 2026. Grow Sales, 3 to 26 November 2026. Your sign-ups sheet, filled in by 22 November 2026. The road sent on 25 November 2026. Prepared by Lewis Clare, GymGrow. Figures on this page are targets, not forecasts.</p>
+  <p><b style="color:var(--fg)">Where these numbers come from.</b> Our calls on 19 and 23 November 2026. Grow Sales, 3 to 26 November 2026. Your sign-ups sheet, filled in by 22 November 2026. The road sent on 25 November 2026. Lewis set the monthly steps for the three challenges. Prepared by Lewis Clare, GymGrow. Figures on this page are targets, not forecasts.</p>
   <div class="fbrand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
 </footer>
 </main>
 <script>
 (function(){
-  var alias={report:'goal',now:'goal',steps:'months',calls:'checkin',number:'numbers',next:'months',evidence:'sources',later:'goal',target:'ninety',reassessment:'onetoone'};
+  var alias={report:'goal',now:'goal',steps:'months',calls:'checkin',number:'found',numbers:'found',next:'months',evidence:'sources',later:'goal',target:'ninety',reassessment:'onetoone'};
   function route(){
     var h=decodeURIComponent(location.hash.replace(/^#/,''));
     if(!h) return;

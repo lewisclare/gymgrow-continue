@@ -93,6 +93,23 @@ ul.plain li::marker{color:var(--muted)}
 .card p{font-size:15px;line-height:1.55}
 .card .for{color:var(--muted);font-size:14px;padding-top:14px;border-top:1px solid var(--line);margin-top:auto}
 .note{font-size:16px;line-height:1.65;max-width:46em;border-left:3px solid var(--lime);padding:4px 0 4px 18px;color:var(--fg)}
+.pair{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+.break.lead{border-color:rgba(212,255,58,.45)}
+.break .src{font-size:13px;color:var(--muted)}
+.tbc{color:var(--lime);font-weight:600}
+.settled{display:flex;gap:16px;align-items:flex-start;border:1px dashed var(--line);border-radius:18px;padding:18px 20px}
+.settled .tick{flex:none;width:36px;height:36px;border-radius:50%;background:var(--grn);display:grid;place-items:center}
+.settled .tick::after{content:"";width:10px;height:6px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
+.settled p{font-size:15px;line-height:1.55}
+.month.now{border-color:rgba(212,255,58,.45);background:var(--card)}
+.io{display:flex;flex-direction:column;gap:8px}
+.io b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--violet);margin-bottom:4px}
+.io ul{padding-left:1.05em;list-style:disc;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.5}
+.io li::marker{color:var(--muted)}
+.out{margin-top:auto;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.out>b{font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--violet)}
+.out .fig{font-family:var(--display);font-size:clamp(36px,4vw,48px);font-weight:700;letter-spacing:-.04em;line-height:.95;color:var(--lime)}
+.out span{font-size:14px;line-height:1.45;color:var(--muted)}
 
 .breaks{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .break{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -140,7 +157,7 @@ ul.plain li::marker{color:var(--muted)}
 summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 
 @media (max-width:1000px){
-  .phases,.breaks,.calls,.opts{grid-template-columns:1fr}
+  .phases,.breaks,.calls,.opts,.pair{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
   .stats li:nth-child(odd){border-left:0}
   .stats li:nth-child(n+3){border-top:1px solid var(--line)}
@@ -177,8 +194,8 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
   <div class="brand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>HOTBOX</b><span>Michael's plan</span></span></div>
   <nav class="jump" aria-label="On this page">
     <a href="#overall">The plan</a>
-    <a href="#months">6 months</a>
-    <a href="#broken">What's broken</a>
+    <a href="#quarter">Dec to Feb</a>
+    <a href="#turnup">Turn-up</a>
     <a href="#next">What we do next</a>
     <a href="#after">Afterwards</a>
   </nav>
@@ -186,142 +203,161 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
 <main class="wrap">
 
 <header class="hero" id="overall">
-  <p class="kick"><i class="dot"></i>1 · The overall plan</p>
-  <h1>Michael, your plan to get every member to about <em>£150 a&nbsp;month</em> by 31&nbsp;May</h1>
-  <p class="sub">You told me you want to enjoy coming into work again, and to run HOTBOX rather than be stuck in it. You said HOTBOX is comfortable at 18,000 to 20,000 pounds MRR and extremely profitable at 25,000. With 176 members at about 101 pounds, you are at about 17,800 pounds a month.</p>
+  <p class="kick"><i class="dot"></i>The overall plan</p>
+  <h1>Michael, 33% of people who book turn up. The aim is <em>150&nbsp;pounds</em> a member.</h1>
+  <p class="sub">That 33% is Lewis's figure, not from GrowHQ. 67% of people who book do not turn up. The focus is keeping the ones who do: check in with them, and offer the move to 150 pounds. Your coaching hours are already off the timetable.</p>
   <ol class="road">
-    <li class="today"><small>Today</small><b>£101</b><span>average a member pays now</span></li>
-    <li><small>4 Jan</small><b>£150</b><span>every new member from 4 Jan</span></li>
-    <li class="on"><small>31 May</small><b>£150</b><span>every member, your 6-month goal</span></li>
-    <li class="bigg"><small>Big goal</small><b>£25k</b><span>MRR, a Friday off, and a third site</span></li>
+    <li class="today"><small>Today</small><b>33%</b><span>turn up. Lewis's figure, not GrowHQ. 67% do not.</span></li>
+    <li><small>December</small><b>40%</b><span>turn-up target for this month</span></li>
+    <li class="on"><small>1 March</small><b>50%</b><span>turn-up target at the reassessment</span></li>
+    <li class="bigg"><small>1 May</small><b>£150</b><span>target average member value</span></li>
   </ol>
-  <p class="sub">We add the value first, then move the price. Your new coach takes your classes, so you can coach your members yourself. From January every new member joins at 150 pounds. Every member you have gets a goal and a test, and you decide how they get online coaching before the price moves. In March, everyone who can move goes across. Six members already pay 59.40 pounds a month on top for online coaching with you, so members will pay for more of you.</p>
+  <div class="settled">
+    <span class="tick" aria-hidden="true"></span>
+    <p><b>Done. Coaching hours.</b> You have already removed all of your coaching hours. It is not on the list of things to fix. The old first two steps are done as well: the plan was agreed, and the classes came off you. They are not repeated below.</p>
+  </div>
   <div class="panel">
     <div class="pin">
       <div class="ptext">
-        <p class="kick"><i class="dot"></i>The one number we check every Monday</p>
-        <h2>The average monthly price your paying members pay.</h2>
-        <p>You enter it from GrowHQ every Monday. New members join at 150 pounds from 4 January, so this starts moving straight away.</p>
+        <p class="kick"><i class="dot"></i>The number this quarter</p>
+        <h2>How many of the people who book actually turn up.</h2>
+        <p>33% turn up and 67% do not. That split is from Lewis. It is not a GrowHQ figure. The current average member value, the member count, and attendance are still to be confirmed from GrowHQ.</p>
       </div>
       <div class="meter">
-        <div class="big">£150</div>
-        <p>by 31 May</p>
-        <div class="bar" role="img" aria-label="About 101 pounds today, on the way to 150 pounds"><i style="width:67%"></i></div>
-        <div class="ends"><span>Today: about £101</span><span>Aim: about £150</span></div>
+        <div class="big">50%</div>
+        <p>turn-up target by 1 March</p>
+        <div class="bar" role="img" aria-label="33 percent turn up today, from Lewis. Target 50 percent by 1 March."><i style="width:66%"></i></div>
+        <div class="ends"><span>Today: 33%, from Lewis</span><span>Aim: 50%</span></div>
       </div>
     </div>
-    <p class="pfoot">If it has not moved in 2 weeks, bring your week-3 review notes to a group call and we will change how.</p>
+    <p class="pfoot">Keeping them is the work: a check-in, and an offer to move to 150 pounds. Anyone who does not move still gets the plan and the check-in.</p>
   </div>
 </header>
 
-<section id="months">
+<section id="quarter">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>2 · The next 6 months</p>
-      <h2>The high-level plan for the next 6 months</h2>
+      <p class="kick"><i class="dot"></i>December, January, February</p>
+      <h2>Three months, then we reassess</h2>
     </div>
-    <p class="aside">You would never add weight to a bar before the lifter can get under it. First we get your hours back and fix your numbers. Then we build your coaching into one membership and give it to every member, and only then move the price. Last, we write your jobs down so both sites run without you.</p>
+    <p class="aside">This is the 90-day run, December to February, reviewed on 1 March 2027. Each month has what you do, and one number that month is judged on. Together they move turn-up up from 33%, average member value towards 150 pounds, and every member onto a mapped plan with a check-in.</p>
   </div>
-  <ul class="stats">
-    <li><b>5</b><strong>hours of classes a week, or fewer</strong><span>Today: 15 to 25. Once your new coach takes your classes.</span></li>
-    <li><b>50%</b><strong>show rate, every week by 31 Jan</strong><span>Today: 33% (38 of 115). Our benchmark is 50%.</span></li>
-    <li><b>100%</b><strong>members with a goal and a test</strong><span>About 19 of 188 today. Every paying member by 28 Feb.</span></li>
-    <li><b>188</b><strong>paying members, held</strong><span>Keep them through the price change. 210 stays your goal from new members.</span></li>
-  </ul>
   <div class="phases">
-    <article class="card">
-      <p class="when">Now to January</p>
-      <h3>Get ready</h3>
-      <p>Fix your starting numbers, hand your classes to your new coach, and get booked people through the door.</p>
-      <p class="for">Show rate from 33% to 50% a week. Class hours from 15 to 25 down to 5. Average price stays about 101 pounds.</p>
+    <article class="card month now">
+      <p class="when">December · this month</p>
+      <h3>Write the membership, and lift turn-up</h3>
+      <div class="io">
+        <b>What you do</b>
+        <ul>
+          <li>Send Lewis a master document that sets out exactly what is included in the 150 pounds membership.</li>
+          <li>Every week, call everyone booked for the next day, and call anyone who misses on the same day.</li>
+          <li>Block time each week so the member sit-downs can start.</li>
+        </ul>
+      </div>
+      <div class="out">
+        <b>The number for December</b>
+        <p class="fig">40%</p>
+        <span>Turn-up rate. Today it is 33%, from Lewis. 67% do not turn up. This 40% is the target, not a forecast.</span>
+      </div>
     </article>
-    <article class="card">
-      <p class="when">December to February</p>
-      <h3>Add the value first</h3>
-      <p>Build the 150 pound membership. Every new member joins on it from 4 January. Every member gets a goal and a test. You decide how they get online coaching before April.</p>
-      <p class="for">Memberships sold go from 119 pounds at most to about 150 pounds. Members with a goal and a test go from 10% to 100%.</p>
+    <article class="card month">
+      <p class="when">January</p>
+      <h3>New members at 150 pounds, sit-downs underway</h3>
+      <div class="io">
+        <b>What you do</b>
+        <ul>
+          <li>Every new member joins at a minimum of 150 pounds.</li>
+          <li>Sit down with members and map their next 6 months. Each person gets an in-person 90-day check-in, and the option to move to 150 pounds.</li>
+          <li>Keep the day-before calls going, so turn-up does not slip.</li>
+        </ul>
+      </div>
+      <div class="out">
+        <b>The number for January</b>
+        <p class="fig">100%</p>
+        <span>Of people who join in January, the share on 150 pounds or more. How many join is to be confirmed from GrowHQ. The target is the share, not a guessed headcount.</span>
+      </div>
     </article>
-    <article class="card">
-      <p class="when">March to May</p>
-      <h3>Move the price, then step back</h3>
-      <p>Run the Monday check, then move every member to about 150 pounds. Letters in March, new price from 1 April. Then write the admin jobs down, give every number an owner, and set the next goal.</p>
-      <p class="for">Members leaving: 7 or fewer a month. Not in for 14 days: 21 down to 12 or fewer. Average price about 150 pounds by 31 May.</p>
+    <article class="card month">
+      <p class="when">February</p>
+      <h3>Every member mapped and checked in</h3>
+      <div class="io">
+        <b>What you do</b>
+        <ul>
+          <li>Finish the sit-down with every paying member. Map their next 6 months.</li>
+          <li>Each one has an in-person 90-day check-in, and an upsell conversation about 150 pounds.</li>
+          <li>If they do not move to 150 pounds, they still get the plan and the check-in, plus an upsell. The price increase is 1 May 2027.</li>
+        </ul>
+      </div>
+      <div class="out">
+        <b>The number for February</b>
+        <p class="fig">100%</p>
+        <span>Of paying members, the share with a mapped next 6 months and an in-person 90-day check-in. The member count is to be confirmed from GrowHQ.</span>
+      </div>
     </article>
   </div>
-  <p class="note">At 150 pounds, 176 members is about 26,400 pounds a month. Even if 1 in 10 left over the change, 158 members at 150 pounds is about 23,700 pounds. That is above the 20,000 pounds a month in your 6-month goal, and close to the 25,000 pounds MRR you said makes HOTBOX extremely profitable.</p>
+  <p class="note">Reassess on 1 March. On 1 March 2027 we read three numbers: turn-up (target 50%, up from 33%), average member value from GrowHQ (target moving towards 150 pounds), and the share of members mapped and checked in (target 100%). Today's average member value, member count and attendance are to be confirmed from GrowHQ. We are not filling those in until GrowHQ confirms them.</p>
 </section>
 
-<section id="broken">
+<section id="turnup">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>3 · What's broken</p>
-      <h2>The three things that are broken</h2>
+      <p class="kick"><i class="dot"></i>The thing to fix</p>
+      <h2>Turn-up is the headline problem</h2>
     </div>
-    <p class="aside">A lot already works. When someone sits down with you, they sign up: close rate is 77% (65 of 84 since 1 September). Beginners get a mentor, check-ins and a week-3 review. Members train about twice a week. Your setter calls back almost everyone who misses (75 of 77). Classes have room: 5 to 10 people in an average class. The plan fixes these three first.</p>
+    <p class="aside">33% of people who book turn up. 67% do not. Lewis's figure, not from GrowHQ. The focus is keeping the members who do come: checking in with them, and upselling them. The price is too low beside that. The target is an average member value of 150 pounds.</p>
   </div>
-  <div class="breaks">
-    <article class="break">
-      <p class="n">01</p>
-      <p class="fig">0 days</p>
-      <h3>You are stuck on the class timetable</h3>
-      <ul>
-        <li>15 to 25 hours coaching a week, 15 to 20 on admin, and 4 to 5 on sales, plus filming, social media, and 1 to 2 hours driving between sites.</li>
-        <li>0 days fully off in 12 months. You wrote that you have never been so close to burnout, and you said this is what is most likely to stop the plan.</li>
-        <li>None of the main jobs is written down. If you were away for two weeks, the coaching hours would not be covered.</li>
-        <li>You are already hiring a coach to take 15 to 20 hours off you. That is the right first move.</li>
-      </ul>
-    </article>
-    <article class="break">
-      <p class="n">02</p>
+  <div class="pair">
+    <article class="break lead">
+      <p class="n">Headline</p>
       <p class="fig">33%</p>
-      <h3>Booked people are not walking in</h3>
+      <h3>Of people who book, this many turn up</h3>
       <ul>
-        <li>38 of 115 booked consultations turned up since 1 September. In October it was 15 of 43 (35%). Only 36 of 136 got a call the day before or that morning (26%).</li>
-        <li>156 of 326 new leads waited more than a day to hear from a person. Lead to booking is 27% (95 of 352), against a 30% benchmark. The middle lead waited about 23 hours.</li>
-        <li>Your setter made 2,761 calls, and 2,506 went to leads with no booking. About 135 new leads a month come from ads at about 1,000 pounds a month, so more leads is not the problem.</li>
-        <li>Once someone is in the room, 77% sign up. About 30 booked people a month do not come in. Getting half of them through the door is about 4 more members a month, about 340 pounds more MRR.</li>
+        <li>67% do not turn up.</li>
+        <li>This 33% is from Lewis. It is not a GrowHQ number, and it is not the old consultation count.</li>
+        <li>The work is to keep the people who do come. Check in with them, and offer the move to 150 pounds.</li>
+        <li>December's target is 40%. The 1 March reassessment target is 50%.</li>
       </ul>
+      <p class="src">Source: Lewis, on his review of this plan. Not GrowHQ.</p>
     </article>
     <article class="break">
-      <p class="n">03</p>
-      <p class="fig">£101</p>
-      <h3>The price does not show the coaching</h3>
+      <p class="n">The price</p>
+      <p class="fig">150</p>
+      <h3>Pounds. The target average member value.</h3>
       <ul>
-        <li>176 members on class memberships pay from 88 to 119 pounds, about 101 pounds each, about 17,800 pounds a month. 45 pay 88, 92 pay 99 to 109, 26 pay 119, and 13 pay 94 or less.</li>
-        <li>The newest membership, 12 Month Fixed 2026, is 119 pounds. It is the most anyone pays for classes. You made 0 pounds from extras last month.</li>
-        <li>Online coaching is 59.40 pounds a month. 6 members are on it, and you offer it once or twice a month. Bought separately, classes and online coaching come to about 160 pounds.</li>
-        <li>About 19 of 188 have a written goal. Nobody had a measured result in the last 3 months. Members stay about 21 months, so every 10 pounds more per member is worth about 210 pounds while they stay. Every 10 pounds more across 176 members is about 1,760 pounds more MRR a month.</li>
+        <li>The price is too low. 150 pounds is the target, not a figure we are claiming you are on today.</li>
+        <li>Current average member value: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
+        <li>Member count: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
+        <li>Attendance: <span class="tbc">To be confirmed from GrowHQ</span>.</li>
       </ul>
+      <p class="src">On the membership list shared on 20 November, 6 members were paying 59.40 pounds a month on top for online coaching with you. That list is not the live GrowHQ average.</p>
     </article>
   </div>
-  <p class="sub">Your check listed seven things holding HOTBOX back. These three are the ones the next moves fix first. Beginners who do not join, members leaving for the gym around the corner, and starting numbers that do not match yet are in the steps below, with the same figures.</p>
 </section>
 
 <section id="next">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>4 · What we do next</p>
-      <h2>What we're going to do next to fix this</h2>
+      <p class="kick"><i class="dot"></i>What we do next</p>
+      <h2>Two steps, in this order</h2>
     </div>
-    <p class="aside">Three moves, in this order. Do one at a time. Each one starts when the one before is running. The weeks are the ones already in your plan. You said you would rather learn it and do it yourself, so each step in the platform tells you what to do and gives you the template. You build it, and bring it to a group call.</p>
+    <p class="aside">The old steps 1 and 2 are already done, so they are not here. First the membership, in writing. Then a sit-down with every member.</p>
   </div>
   <div class="moves">
-    <h3 class="stage"><i aria-hidden="true">01</i><span>Get ready</span></h3>
     <article class="move now">
       <header>
         <span class="num" aria-hidden="true">1</span>
         <div>
           <span class="now-tag">Start here</span>
-          <h3>Agree the plan and check your starting numbers</h3>
-          <p class="wk">Week of Monday 23 Nov · Wednesday 1pm Q&amp;A</p>
+          <h3>Send Lewis the master document</h3>
+          <p class="wk">December · the first step</p>
         </div>
       </header>
       <div class="cols">
         <div class="main">
-          <p class="why">Everything after this depends on your real starting numbers, including what every member pays. GrowHQ shows 30,095 pounds of MRR under contract. You gave me 16,000 pounds. Check which members are staff (12 on the staff membership), online-only, or loaded in twice, so the paying-member count matches your 188. Export every paying member with their membership, what they pay a month, and when their contract ends. You wrote 59 new members in August to October, and also 32 beginners who joined. Tell me which one counts paying members. Mark came or missed on every past consultation in Grow Sales.</p>
+          <p class="why">Write down exactly what is included in the 150 pounds membership, and send that document to Lewis. It is the offer you will use in every sit-down, and the offer every new member joins on. Bring it to the Wednesday 1pm Q&amp;A before you use it with members.</p>
         </div>
         <aside class="side">
-          <p class="done"><b>Done when</b> GrowHQ shows the same paying members and MRR as your own count, you have every member's price and contract end date, and the plan is agreed. From then on, every Monday you enter your coaching and sales hours, and check GrowHQ still matches your count.</p>
+          <p class="done"><b>Done when</b> Lewis has the document, and it says exactly what a member gets for 150 pounds.</p>
         </aside>
       </div>
     </article>
@@ -329,33 +365,16 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
       <header>
         <span class="num" aria-hidden="true">2</span>
         <div>
-          <h3>Hand your classes to your new coach</h3>
-          <p class="wk">Week of Monday 30 Nov · Wednesday 1pm Q&amp;A</p>
+          <h3>Sit down with every member</h3>
+          <p class="wk">January and February · Tuesday 1pm sales call</p>
         </div>
       </header>
       <div class="cols">
         <div class="main">
-          <p class="why">The extra coaching members will pay for comes from you, so the class hours have to come off the timetable first. Write down every class you coach at both sites, and which ones your new coach takes, from which week. Put their name on those classes in GrowHQ. Block the hours you get back: 10 hours a week for sales (calling leads, consultations and follow-ups), and the rest for coaching members one to one.</p>
+          <p class="why">Map out their next 6 months with them. Each member gets an in-person 90-day check-in, and an upsell option to raise their price to 150 pounds. Anyone who does not move to 150 pounds still gets the plan and the check-in, plus an upsell. HOTBOX is preparing for a price increase on 1 May 2027, so the check-in happens before that date, not instead of a conversation about price.</p>
         </div>
         <aside class="side">
-          <p class="done"><b>Done when</b> You coach 5 hours of classes a week or fewer, and spend 10 hours a week on sales, for 2 weeks in a row. Today sales is 4 to 5 hours a week. From then on, those hours stay blocked in your diary.</p>
-        </aside>
-      </div>
-    </article>
-    <article class="move">
-      <header>
-        <span class="num" aria-hidden="true">3</span>
-        <div>
-          <h3>Get booked people through the door</h3>
-          <p class="wk">Week of Monday 7 Dec · Tuesday 1pm sales call</p>
-        </div>
-      </header>
-      <div class="cols">
-        <div class="main">
-          <p class="why">Since 1 September, 77 of the 115 booked people with an outcome did not turn up. Your setter calls everyone booked for the next day before chasing leads with no booking. Calls go through Grow Sales so they are logged. On the morning of each consultation you send a short voice note: who you are, and that you are looking forward to meeting them. Anyone who misses gets a call the same day to rebook. Every new lead hears from you or your setter the same working day where you can, and the next working day at the latest. Book them within 3 days.</p>
-        </div>
-        <aside class="side">
-          <p class="done"><b>Done when</b> Show rate is 50% or more, 2 weeks in a row. Today it is 33% (38 of 115), and 26% got a call the day before or that morning (36 of 136). From then on, the day-before call, the morning voice note, and the same-day rebook are the daily routine.</p>
+          <p class="done"><b>Done when</b> Every paying member has a mapped next 6 months and an in-person 90-day check-in. The headcount is to be confirmed from GrowHQ. Track the share until that count is in.</p>
         </aside>
       </div>
     </article>
@@ -364,140 +383,84 @@ summary:focus-visible{outline:2px solid var(--lime);outline-offset:3px}
     <article class="card">
       <p class="when">Tuesday, 1pm</p>
       <h3>Sales call</h3>
-      <p>We practise calls together: new leads, the day-before call, member calls, and conversations before anyone leaves.</p>
-      <p class="for">For steps 3, 5 and 7.</p>
+      <p>The turn-up calls, and the upsell conversation. Bring who you called, and who did not turn up.</p>
     </article>
     <article class="card">
       <p class="when">Wednesday, 1pm</p>
       <h3>Q&amp;A call</h3>
-      <p>Bring any question, and the work from your step, for a coach to check with you.</p>
-      <p class="for">For steps 1, 2, 4, 6, 8 and 9. Step 5 comes here too.</p>
+      <p>Bring the master document in December, then the 6-month maps and the check-in notes.</p>
     </article>
     <article class="card">
       <p class="when">Thursday, 11am</p>
       <h3>Growth call</h3>
-      <p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p>
-      <p class="for">Every week, whatever step you are on. All times are UK time.</p>
+      <p>The weekly call for every gym. All times are UK time.</p>
     </article>
   </div>
-  <p class="sub">Every Monday I check your numbers. If one has not moved in 2 weeks, I tell you, and you bring your notes to the next group call.</p>
 </section>
 
 <section id="after">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>5 · Afterwards</p>
-      <h2>The steps afterwards</h2>
+      <p class="kick"><i class="dot"></i>Afterwards</p>
+      <h2>The rule for new members, then 1 March, then 1 May</h2>
     </div>
-    <p class="aside">These run after the three moves above, still roughly one a week. Same rule: one at a time, and each one leaves a routine behind so the number holds after the step is done.</p>
+    <p class="aside">New members do not wait for the May increase. From January, 150 pounds is the minimum. 1 March is the look at the quarter. 1 May is the price increase the check-ins are preparing for.</p>
   </div>
   <div class="later">
-    <h3 class="stage"><i aria-hidden="true">02</i><span>Add the value first</span></h3>
+    <article class="step">
+      <header>
+        <span class="num" aria-hidden="true">3</span>
+        <div>
+          <h3>All new members join at a minimum of 150 pounds</h3>
+          <p class="wk">From January</p>
+        </div>
+      </header>
+      <p class="why">Once the master document is agreed, nobody new joins below 150 pounds. That is the floor, including anyone who starts in January or February, before the wider price increase. January is judged on this: 100% of that month's joiners at 150 pounds or more.</p>
+      <p class="done"><b>Done when</b> Every new member from January is at 150 pounds or more. How many join is to be confirmed from GrowHQ.</p>
+    </article>
     <article class="step">
       <header>
         <span class="num" aria-hidden="true">4</span>
         <div>
-          <h3>Build your £150 membership</h3>
-          <p class="wk">Week of Monday 14 Dec · Wednesday 1pm Q&amp;A</p>
+          <h3>Reassess on 1 March</h3>
+          <p class="wk">1 March 2027 · the 90-day review</p>
         </div>
       </header>
-      <p class="why">Write what it includes: unlimited classes at both sites, plus online coaching with you, a written goal and a test in the first week, a monthly check-in, and a retest with you every 3 months. About 188 members retested every 3 months is about 15 retests a week. Check they fit the hours step 2 gives you back. Price it at about 150 pounds a month. Check what the 12-month contracts say about changing the price, and when each one ends. Talk it through with 10 members first, starting with the 6 on online coaching, and write down what they say. Bring it to the Q&amp;A call before it goes live, then set it up in GrowHQ for new members from Monday 4 January.</p>
-      <p class="done"><b>Done when</b> The 150 pound membership is written, checked on a group call, and live in GrowHQ. From then on, every 3 months you check every member is getting their goal, their check-in and their retest.</p>
+      <p class="why">Read the quarter. Turn-up, target 50%, from 33% today. Average member value from GrowHQ, target moving towards 150 pounds, with today's figure to be confirmed from GrowHQ. Members mapped and checked in, target 100%. Then set what still has to happen before 1 May.</p>
     </article>
     <article class="step">
       <header>
         <span class="num" aria-hidden="true">5</span>
         <div>
-          <h3>Every new member joins at £150, after a measured result</h3>
-          <p class="wk">Week of Monday 4 Jan · Tuesday sales call and Wednesday Q&amp;A</p>
+          <h3>Price increase on 1 May</h3>
+          <p class="wk">1 May 2027</p>
         </div>
       </header>
-      <p class="why">About 1 in 3 beginners does not join, and none of them walks into the week-3 review with a measured result. Pick 2 or 3 simple tests, for example a short target workout, a lift and a measurement. Every beginner does them in their first session. Their mentor writes the scores in GrowHQ with the goal from their questionnaire. In week 3 the mentor retests them, and you open the review with their result. Then offer the 150 pound membership. From Monday 4 January it is the membership every new member joins on. Mark joined or not when the 28 days end, and call anyone who said no.</p>
-      <p class="done"><b>Done when</b> Every new member for 2 weeks in a row joined on the 150 pound membership. Intro to recurring today is 66% (29 of 44). Your own count is lower: 32 of 71 who started in August to October joined (45%). If it drops under 66%, bring the notes to the sales call.</p>
-    </article>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">6</span>
-        <div>
-          <h3>Give every member the extra coaching before the price moves</h3>
-          <p class="wk">Week of Monday 11 Jan · Wednesday 1pm Q&amp;A</p>
-        </div>
-      </header>
-      <p class="why">The main reason members left this year was a new gym around the corner, so they need to feel the extra before they pay for it. Coaches sit with each member for 5 to 10 minutes, set a goal and run the same tests, starting with the 45 members on 88 pounds. Both go in GrowHQ. Every member gets a monthly check-in. You run the retests yourself, about 15 a week, and share results in class and on the noticeboard.</p>
-      <div class="decide">
-        <p class="label">Your decision, needed by Monday 11 Jan</p>
-        <p class="why">How do members get online coaching before the price moves? Bring your answer to your plan call.</p>
-        <div class="opts">
-          <article class="opt"><b>Include it until April</b><p>Every member gets online coaching with you in January and February, with nothing added to their current price, so they are already using it when the new price starts.</p></article>
-          <article class="opt"><b>Let members move early</b><p>Anyone who wants online coaching moves to the 150 pound membership straight away. Everyone else moves in April.</p></article>
-          <article class="opt"><b>Keep the paid add-on</b><p>Online coaching stays 59.40 pounds a month on top until April. Every member still gets a goal and a test now.</p></article>
-        </div>
-      </div>
-      <p class="done"><b>Done when</b> Every paying member has a goal and a first test by 28 February, and your decision is in place. Members giving notice stay at about 7 a month, or fewer, while the extra goes in. Today it is about 7 a month, about 3.5% of 188.</p>
-    </article>
-
-    <h3 class="stage"><i aria-hidden="true">03</i><span>Move everyone to £150</span></h3>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">7</span>
-        <div>
-          <h3>Catch members before they drift off</h3>
-          <p class="wk">Week of Monday 15 Feb · Tuesday 1pm sales call</p>
-        </div>
-      </header>
-      <p class="why">21 paying members had not been in for 14 days when you filled in the form. One named person at each site owns the Monday check. Every Monday they call every paying member not in for 14 days or more, and book the next class on the call. They check the member came, and congratulate them. Ask what would keep them training with you. If anyone mentions the gym nearby, note what it offers. Your health index already flags the first 90 days. After that, this check is what catches someone drifting.</p>
-      <p class="done"><b>Done when</b> At least half of the members called come in within 7 days, 2 weeks in a row. Target: 12 or fewer paying members not in for 14 days, by 31 May.</p>
-    </article>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">8</span>
-        <div>
-          <h3>Move every member to about £150</h3>
-          <p class="wk">Week of Monday 1 Mar · Wednesday 1pm Q&amp;A</p>
-        </div>
-      </header>
-      <p class="why">Sort the list from step 1 by what they pay and when their contract ends. Write a short letter: what each member has had since January, the new price, and the date it starts. Bring the letter to the Q&amp;A call before it goes out. Speak to every member yourself, or through their coach, before the letter reaches them. Start with the members who have used the extra coaching most. Give at least 30 days' notice: letters in the week of Monday 1 March, new price from Thursday 1 April. A fixed 12-month price moves when the 12 months end, or sooner if they choose. Anyone who says they will leave gets a call from you. Write down why.</p>
-      <p class="done"><b>Done when</b> Every member who can move is on the new membership, and 7 or fewer gave notice in a month. Average price moves from about 101 pounds to about 150 pounds by 31 May.</p>
-    </article>
-
-    <h3 class="stage"><i aria-hidden="true">04</i><span>Run the business, not the classes</span></h3>
-    <article class="step">
-      <header>
-        <span class="num" aria-hidden="true">9</span>
-        <div>
-          <h3>Write the jobs down and set the next goal</h3>
-          <p class="wk">Week of Monday 3 May · Wednesday 1pm Q&amp;A</p>
-        </div>
-      </header>
-      <p class="why">You spend 15 to 20 hours a week on admin, and none of it is written down. List every admin job and how long it takes: the rota, class set-up in GrowHQ, intro bookings, wages, check-ins, events and online clients. Write a guide for the biggest job first and hand it to one named person. Hold a short weekly team meeting, give each Monday number an owner, and they report it. Keep the monthly P&amp;L and check it against 20% profit after all costs, including your pay. On your plan call, do the 6-month review and set the next goal.</p>
-      <p class="done"><b>Done when</b> Profit after your pay is 5,000 pounds a month or more, for 2 months in a row, and the next goal is set. Today that profit is about 3,400 pounds a month. That is an estimate until your P&amp;L confirms it: about 21,600 pounds revenue a month, after 14,200 pounds of costs and 4,000 pounds of pay.</p>
+      <p class="why">The sit-downs are the preparation. Members who move earlier go to 150 pounds at the check-in. Members who do not move still get the plan and the check-in, plus an upsell, and the price increase on 1 May is what the quarter has been getting them ready for.</p>
     </article>
   </div>
-  <p class="note">After these steps, you set the next goal on the way to 25,000 pounds MRR, a Friday off, and a third site. The routines that stay are the Monday numbers, the hours blocked in your diary, the day-before call, the beginner tests, the monthly check-in and the 3-monthly retest, the Monday check at each site, a price check every January, and the weekly team meeting with your monthly P&amp;L.</p>
 </section>
 
 <footer class="foot">
   <details class="fold">
     <summary>Where these numbers come from</summary>
     <ol>
-      <li>Your starting-numbers questionnaire, shared 20 Nov 2026: 188 active paying members, MRR 16,000 pounds last month, 0 pounds from extras, costs 14,200 pounds a month (rent 4,295 pounds for both sites, wages 3,700 pounds), your pay 4,000 pounds, coaching 15 to 25 hours, admin 15 to 20, sales 4 to 5 hours a week, 0 days off in 12 months, 59 joined and 20 left in August to October, members stay about 21 months, 21 members not in for 14 days, about 10% with a written goal, no measured results in 3 months, no written guides.</li>
-      <li>Your membership list: 176 members on class memberships, from 88 to 119 pounds a month. 45 pay 88, 92 pay 99 to 109, 26 pay 119, and 13 pay 94 or less. Their prices add up to about 17,800 pounds a month, about 101 pounds a member. 6 members pay 59.40 pounds a month for online coaching with you, and 12 are on the staff membership.</li>
-      <li>Worked out from that list: classes at about 101 pounds plus online coaching at 59.40 pounds is about 160 pounds bought separately. Every 10 pounds more across 176 members is about 1,760 pounds more MRR. 176 members at 150 pounds is about 26,400 pounds MRR. If 1 in 10 left, 158 at 150 pounds is about 23,700 pounds. Members stay about 21 months, so every 10 pounds more is about 210 pounds over that time. Your own MRR of 16,000 pounds is about 85 pounds a member, which is why step 1 checks which figure is right.</li>
-      <li>Grow Sales, 1 Sep to 19 Nov 2026, both sites: 352 new leads, 95 booked (27%); 118 consultations, 115 with an outcome, 38 turned up (33%); 65 sign-ups from 84 consultations (77%); 29 of 44 beginners whose 28 days ended went onto a membership (66%); 36 of 136 consultations got a call the day before or that morning (26%); 75 of 77 who missed got a call afterwards; 170 of 326 contacted leads heard from a person within 24 hours, 156 waited longer. October show rate: 15 of 43 (35%). Your count of beginners: 32 of 71 who started in August to October joined (45%). Setter calls: 2,761 since 1 September, 2,506 of them to leads with no booking. About 135 new leads a month from ads at about 1,000 pounds a month. About 30 booked people a month do not come in. Half of them through the door, at a 77% close rate and 66% of beginners joining, is about 4 members and about 340 pounds of MRR, using about 85 pounds a member.</li>
-      <li>Profit estimate from your questionnaire: 216,000 pounds revenue in 2026 so far, over 10 months, is about 21,600 pounds a month. After 14,200 pounds of costs and 4,000 pounds of pay, about 3,400 pounds a month is left. Your P&amp;L confirms the real number. A 20% profit on about 21,600 pounds is about 4,300 pounds a month. The 12-month profit target in this plan is 5,000 pounds a month or more by 31 May.</li>
-      <li>Members leaving: 20 left in August to October, about 7 a month, about 3.5% of 188, about 600 pounds of MRR at about 85 pounds a member. A member who stays 21 months is worth about 1,800 pounds on that same figure. This is under the 5% line where I would call leaving a problem on its own, and above the 3% I would call excellent.</li>
-      <li>GrowHQ, 20 Nov 2026: live MRR under contract 30,095 pounds, against the 16,000 pounds you gave me. Step 1 checks staff memberships, online coaching and members loaded in twice. You also wrote 14,722 pounds profit before your pay, without saying which months. That is why the profit figure stays an estimate.</li>
-      <li>Benchmarks used here: show rate 50%, close rate 50% (you are already at 77%, so we hold it), lead to booking 30%, intro to recurring 75%. Lifting intro to recurring from 66% to 75% is about 1 to 2 more members a month at today's beginner numbers. I checked Instagram @hotboxtrainingclub on 23 November 2026. I have not checked your website or Google listing for this version.</li>
+      <li>Turn-up: 33% of people who book turn up, and 67% do not. This is Lewis's figure, from his review of this plan on 7 December 2026. It is not from GrowHQ, and it is not the old consultation count.</li>
+      <li>Targets on this page are aims, not a current count and not a forecast. December turn-up 40%. Turn-up 50% at the 1 March 2027 reassessment. 100% of January joiners at 150 pounds or more. 100% of paying members mapped and checked in by the end of February.</li>
+      <li>Current average member value, paying member count, and attendance: to be confirmed from GrowHQ. They are not filled in on this page.</li>
+      <li>Coaching hours: Lewis. Michael has already removed all of his coaching hours, so that item is marked done.</li>
+      <li>The membership list shared on 20 November 2026 had 6 members paying 59.40 pounds a month on top for online coaching. That is not the live average, which is to be confirmed from GrowHQ.</li>
+      <li>Reassess on 1 March 2027. Price increase on 1 May 2027. The old steps 1 and 2 (agree the plan, and hand the classes over) are done and are not listed as work.</li>
     </ol>
   </details>
   <div class="fbrand"><img src="../../logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Figures from the plan of 25 November 2026. This page was set out as one page on 6 December 2026.</p>
+  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Revised 7 December 2026 from his review. Where a live number is missing, the page says so.</p>
 </footer>
 </main>
 <script>
 (function(){
   if(location.hash==='#report'||location.hash.indexOf('#report/')===0){
-    location.replace('#months');
+    location.replace('#quarter');
   }
   var links=[].slice.call(document.querySelectorAll('.jump a'));
   var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});

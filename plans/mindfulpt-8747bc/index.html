@@ -1,352 +1,153 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en-GB"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mindful PT: Your next 6 weeks</title>
+<title>Mindful PT: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>:root{
-  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
-  --yel:#F4F262; --grn:#74ED94;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--yel)}
-h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
-h4{font-size:16px;font-weight:700;margin-top:8px}
-p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
-a{color:var(--yel)}
-section{display:flex;flex-direction:column;gap:20px}
-.sub{font-size:20px;color:var(--body);max-width:56ch}
-
-/* hero */
-.hero{display:flex;flex-direction:column;gap:24px}
-.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{color:var(--fg)}
-
-/* choice */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.opt h3{font-size:20px;font-weight:700}
-.opt p{font-size:16px}
-.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
-@media (max-width:620px){.choice{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-.step>summary::-webkit-details-marker{display:none}
-.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
-.num i{font-style:normal}
-.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
-.wk{font-size:14px;color:var(--muted)}
-.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
-.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
-.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
-.step.now{border-color:var(--yel)}
-.step.now .now-tag{display:block}
-.step.now .num{border-color:var(--yel);color:var(--yel)}
-.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
-.step.done .num i{display:none}
-.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.step.done .tt{color:var(--body)}
-.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:520px){.body{padding:0 18px 20px}}
-.why{color:var(--body)}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--yel);border-color:var(--yel)}
-.todo input:checked::after{opacity:1}
-.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
-.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
-.done b{display:block;color:var(--yel);margin-bottom:2px}
-.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
-.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.how{border-top:1px solid var(--line);padding-top:14px}
-.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
-.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.how dt{color:var(--fg);font-weight:600}
-.how dd{margin:2px 0 0}
-
-/* monday number */
-.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.big span{color:var(--muted);font-size:.5em;font-weight:600}
-.big em{font-style:normal;color:var(--yel)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:18px;font-weight:700}
-.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-
-/* road */
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
-.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
-.road li.on::before{background:var(--yel);border-color:var(--yel)}
-.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
-.road li.on b{color:var(--yel)}
-.road li.first::before{border-color:var(--yel)}
-.road{margin:8px 0}
-.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
-
-/* folds */
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
-.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
-.steps>.stage:first-child{margin-top:0}
-.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
-.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
-.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.howin *{font-size:inherit!important}
-.howin div,.howin p,.howin span{display:block;margin:0}
-.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
-.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
-.howin details summary{color:var(--muted);cursor:pointer}
-.why b{color:var(--fg)}
-.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.card p{margin:0}
-.fold li span{color:var(--muted)}
-
-.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
-.big.long span{font-size:.55em}
-.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
-.callfor b{color:var(--fg)}
-.calls{display:flex;flex-direction:column;gap:12px}
-.calls .card p{font-size:16px}
-.calls .for{color:var(--muted);font-size:15px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
 </style>
-<style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
-#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
-@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
-</style>
+
 </head><body>
-<nav class="gg-tabs" role="tablist" aria-label="Your plan">
-<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
-<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
-</nav>
-<div id="gg-plan">
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>Mindful PT</b><span>Helen&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
 <main class="wrap">
-<header class="hero">
-  <h1>Helen, your plan to <em>24 members</em> by 31 May</h1>
-  <p class="sub">You told me this is about supporting your family, taking the pressure off your husband, and proving you can do this.</p>
-  <ol class="road"><li class=""><b>7</b><span>members today</span></li><li class="first"><b>18</b><span>by 28 Feb</span></li><li class="on"><b>24</b><span>by 31 May, your 6-month goal</span></li><li class=""><b>85</b><span>your big goal</span></li></ol>
-  <p>Your first steps turn the women who already enquire into members. Your intro lasts 28 days, so the women who start it now become members in December, and the biggest jump comes in January. Do one step at a time, roughly one a week, and tick things off as you go.</p>
-  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 8</b> steps done</p></div>
-</header>
-<section id="choice"><h2>First, choose who calls your enquiries</h2><p>Your ads bring in enquiries for about £7 each, and 45 came in from 11 to 17 Nov. The ads only pay off if someone calls every new enquiry within one working day. I need your answer by Friday 27 November.</p><div class="choice"><div class="opt"><h3>You call</h3><p>You call every enquiry within one working day at a set time each day, and work through the 24 who haven't had a call yet. You already spend most of your week on marketing and sales, so calling is where that time goes. If you can't keep up for a few days, tell me and my team turns the ads down so the money isn't wasted.</p><p class="cost">No extra cost</p></div><div class="opt"><h3>A GymGrow setter calls for you</h3><p>A setter calls every enquiry within a day and books women in with you. You run the consultations. 3 extra members a month cover the cost.</p><p class="cost">£247 a month (up to 20 calls a day)</p></div></div></section>
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>Lots of women enquire, book and turn up. Too few of them become members yet.</h1>
+  <p class="focus">Our focus: getting more new members.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 31 May 2027, Mindful PT should be at 24 members.</h2>
+    </div>
+    <p class="aside">Right now we&#x27;re turning the women who already enquire into members. Your intro lasts 28 days, so the women who start now become members in December, and the biggest jump comes in January.</p>
+  </div>
+  <ol class="road" aria-label="Now: 7. Members. Your starting numbers, 12 November 2026.; 31 January 2027: 15. Members.; 28 February 2027: 18. Members.; 31 May 2027: 24. 6-month goal. Women training twice a week, at least 2,280 pounds a month.; November 2027: 36. 12-month goal.; No date set: 85. Big goal."><li class="today"><small>Now</small><b>7</b><span>Members. Your starting numbers, 12 November 2026.</span></li><li><small>31 January 2027</small><b>15</b><span>Members.</span></li><li><small>28 February 2027</small><b>18</b><span>Members.</span></li><li class="on"><small>31 May 2027</small><b>24</b><span>6-month goal. Women training twice a week, at least 2,280 pounds a month.</span></li><li><small>November 2027</small><b>36</b><span>12-month goal.</span></li><li class="bigg"><small>No date set</small><b>85</b><span>Big goal.</span></li></ol>
+  <p>Membership income is 631 pounds a month today (6 members at 97 pounds, 1 at 49 pounds).</p>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from your starting numbers on 12 November 2026, not live data.</p>
+  </div>
+  <ul class="stats"><li><b>7</b><strong>Active members</strong></li><li><b>0</b><strong>Members leaving a month</strong><span>to 1 (only 1 has left since you took over)</span></li><li><b>631</b><strong>Membership revenue a month</strong><span>pounds</span></li></ul>
+</section>
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>Too few women sign up after a consultation.</h3><b>23%</b><span>23% of women who came to a consultation signed up in November. About 1 in 4. The aim is 1 in 2. 21 women came in during November.</span></li><li><h3>Enquiries wait too long to hear from a person.</h3><b>32%</b><span>32% of enquiries heard from a person within a day. 30 of 93 November enquiries. Most contact has been by text, and a text alone does not book many women in.</span></li><li><h3>Nobody calls bookings the day before.</h3><b>0 of 46</b><span>0 of 46 consultations got a call the day before in November. 13 women did not turn up, and 3 of them were rebooked.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Every consultation ends with a clear offer.</h3><p>Run each consultation on the sales script and make the offer before she leaves. Make signing up take under 2 minutes.</p><p class="focus">Aim: close rate to 50% by end of February.</p></article><article class="card"><h3>Every enquiry called within one working day.</h3><p>Call at a set time each day. A text alone does not count.</p><p class="focus">Aim: enquiries called within one working day to 95%.</p></article><article class="card"><h3>A call or voice note the day before.</h3><p>Every woman booked for tomorrow gets a call or voice note. Anyone who does not come gets a call to rebook.</p><p class="focus">Aim: show rate held at 50% or more, with every consultation called the day before.</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">0 to 1</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 90 pounds</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr></tbody></table></div>
+</section>
+
 <section id="steps">
-  <h2>Your 8 steps</h2>
-  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
-  <div class="steps">
-<details class="step" id="step-1" data-n="1" open>
-<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Call every enquiry within one working day</span><span class="wk">Step 1 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">24 women haven't had a call yet, and 45 more came in from 11 to 17 Nov.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s1t0"><span>Go through this plan together on your coaching call.</span></label></li><li><label><input type="checkbox" data-k="s1t1"><span>Pick a set time every day to open your calling list in Grow Sales, for example straight after your morning session.</span></label></li><li><label><input type="checkbox" data-k="s1t2"><span>Call the 24 women who haven't had a call yet, newest first. Then call every new enquiry within one working day, and try each one 2 or 3 times. A text alone doesn't count.</span></label></li><li><label><input type="checkbox" data-k="s1t3"><span>On every call, book her consultation there and then, today or tomorrow if you can.</span></label></li><li><label><input type="checkbox" data-k="s1t4"><span>Record your calls, or write a note on each one: what you said and whether she booked. If bookings don't go up, your recordings or notes show us why, and we practise the call together on the group calls.</span></label></li><li><label><input type="checkbox" data-k="s1t5"><span>Tell me how many hours a week calling will take, and what you'll drop to make room.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> 95% of enquiries get a call within one working day.</p>
-<button type="button" class="mark" data-step="1">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>Calling every enquiry within one working day, and trying 2 or 3 times, keeps your lead to booking at 30% or more as enquiries grow, because she hears from you while she still wants to start.</div><div><b>What you count each week:</b>Share of new enquiries you called by phone within one working day. Today: 27% (19 of 71). Target: 95% every week.</div><div><b>What it should change:</b><strong>Lead to booking</strong> (the share of new enquiries who book a consultation). Today: 40% (35 of 87), above the 30% we aim for. Target: hold at 30% or more every week. Grow Sales fills this in for you.</div><div><b>If it hasn't changed in 2 weeks:</b>If you're calling on time and bookings haven't gone up in 2 weeks, listen back to your recordings or reread your notes, then change what you say or when you call, for example in the evening when women finish work. Bring them to a group call and a GymGrow coach will help you spot what to change.</div></div></div></details>
-</div></details>
-<details class="step" id="step-2" data-n="2">
-<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make your Instagram show the women your ads are for</span><span class="wk">Step 2 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">There's no website yet, so women from your ads check your Instagram. None of your last 16 posts shows a small group session at COACH.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s2t0"><span>Change your bio so it says who it's for and where. For example: "Small group strength training for women 40+ in Taunton, at COACH, French Weir."</span></label></li><li><label><input type="checkbox" data-k="s2t1"><span>Ask your small group members if you can take photos and short clips of them training. Get 3 clips in your sessions this week.</span></label></li><li><label><input type="checkbox" data-k="s2t2"><span>Pin 3 posts to the top of your page: a small group session at COACH, you on why you started Mindful PT, and one member saying why she came.</span></label></li><li><label><input type="checkbox" data-k="s2t3"><span>From now on, leave "book a call", "link in bio" and free offers out of your posts. Your posts build trust and show what training with you is like. Your ads and your bio link do the selling.</span></label></li><li><label><input type="checkbox" data-k="s2t4"><span>Move your pregnancy and postnatal posts into a story highlight, so the first thing women from your ads see is your small group.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your bio says who it's for and where, and 6 of your last 9 posts show your small group women at COACH, with no offers or "book a call".</p>
-<button type="button" class="mark" data-step="2">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>Women who click your ad look at your Instagram before they book or join. If they see women like them training in your small group at COACH, more of the women who come in sign up.</div><div><b>What you count each week:</b>Post 3 times a week. Each post shows your small group women training at COACH, or one of them saying in her own words why she came. Aim: 3 posts a week.</div><div><b>What it should change:</b>Of your last 9 posts, how many show your small group women at COACH. Today: 0 of 9 (checked 23 November). Aim: 6 of 9 by 31 December.</div><div><b>If it hasn't changed in 2 weeks:</b>If members don't want to be filmed, ask 2 of them at your next session whether they'd be happy in a photo from behind, or to say a few words without their face. Bring what you have to the Wednesday 1pm Q&amp;A group call.</div></div></div></details>
-</div></details>
-<details class="step" id="step-3" data-n="3">
-<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Learn the sales consultation</span><span class="wk">Step 3 · week of Monday 7 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">4 of 16 consultations (25%) end in a sign-up. The target is 50%.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s3t0"><span>Go through the sales consultation step in the platform.</span></label></li><li><label><input type="checkbox" data-k="s3t1"><span>Read the sales script and practise it out loud 3 times.</span></label></li><li><label><input type="checkbox" data-k="s3t2"><span>Record a role-play with a friend, or role-play live on a group call.</span></label></li><li><label><input type="checkbox" data-k="s3t3"><span>Record your real consultations this week, or write notes straight after each one: what she wanted, what stopped her, and whether she started.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;8&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Your role-play recording is uploaded.</p>
-<button type="button" class="mark" data-step="3">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>Using the sales consultation in every consultation turns more of the women who come into intro starts.</div><div><b>What you count each week:</b>Share of consultations where you followed the sales consultation and wrote down her goal and what's stopped her before. Today: not counted yet. Target: 100% every week.</div><div><b>What it should change:</b><strong>Close rate</strong> (the share of consultations that end in a sign-up). Today: 25% (4 of 16). Target: 50% by 31 Dec. Grow Sales fills this in for you.</div><div><b>If it hasn't changed in 2 weeks:</b>If the share of consultations ending in an intro start hasn't moved in 2 weeks, go through your recordings or notes to find the point where women say no, and practise that part on a group call.</div></div></div></details>
-</div></details>
-<details class="step" id="step-4" data-n="4">
-<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Bring your intro members through to membership</span><span class="wk">Step 4 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Your first intro members reach week 3 of their intro around now, and that is when they decide whether to stay.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s4t0"><span>Book a week-3 check-in with every intro member, and from now on book it the day she starts.</span></label></li><li><label><input type="checkbox" data-k="s4t1"><span>In the check-in, bring it back to why she started, then offer two options: 6 months or 12 months. Keep your rolling monthly membership as the backup option.</span></label></li><li><label><input type="checkbox" data-k="s4t2"><span>If an intro member misses a session, call her the same day and book her next session there and then. You own making sure she comes: a call the morning of that session, then a message afterwards to say well done.</span></label></li><li><label><input type="checkbox" data-k="s4t3"><span>First, make your member survey from the GymGrow template in the platform. Bring it to a group call so we can check it, then send it to your members.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;15&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every intro member has had her week-3 check-in, logged in Grow Sales.</p>
-<button type="button" class="mark" data-step="4">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbets"><div class="wbet"><div class="bn">Part 1</div><div><b>Why this works:</b>A week-3 check-in, and a same-day call when she misses a session, turns intro members into members.</div><div><b>What you count each week:</b>Share of intro members who have had their week-3 check-in by day 21 of their intro. Today: 0 of 3, none due yet. Target: every one.</div><div><b>What it should change:</b><strong>Intro to recurring</strong> (the share of intro members who go on to a monthly membership). Today: no intro member has reached her decision yet. Target: 75%, from Grow Sales.</div><div><b>If it hasn't changed in 2 weeks:</b>If an intro member doesn't join, reread your check-in notes to find what stopped her, and bring them to a group call to rework the check-in with a coach. Any different option you'd offer, agree it with Lewis first.</div></div></div></div></details>
-</div></details>
-<details class="step" id="step-5" data-n="5">
-<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make sure booked women turn up</span><span class="wk">Step 5 · week of Monday 21 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">6 women didn't come, and none got a call the day before.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s5t0"><span>Call or send a voice note to every booked consultation the day before.</span></label></li><li><label><input type="checkbox" data-k="s5t1"><span>Call every woman who doesn't turn up the same day, and book a new time there and then.</span></label></li><li><label><input type="checkbox" data-k="s5t2"><span>Mark the outcome of every consultation in Grow Sales within one working day: came, didn't come, started the intro.</span></label></li><li><label><input type="checkbox" data-k="s5t3"><span>Keep calling every new enquiry within one working day, at your set time.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call. Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> You've marked every outcome and called every booking the day before, for 2 weeks running.</p>
-<button type="button" class="mark" data-step="5">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>A call or voice note the day before means your show rate stays at 50% or more as bookings grow, and a same-day call to anyone who misses gets her rebooked.</div><div><b>What you count each week:</b>Share of booked consultations that got a call or voice note from you the day before. Today: 0%, none yet. Target: 100% every week.</div><div><b>What it should change:</b><strong>Show rate</strong> (the share of booked consultations where she turns up). Today: 63% (15 of 24), above the 50% we aim for. Target: hold at 50% or more every week. Grow Sales fills this in from the outcomes you mark.</div><div><b>If it hasn't changed in 2 weeks:</b>If women still don't turn up after 2 weeks, change the timing: call the morning of the consultation, or book them in for today or tomorrow instead of days away.</div></div></div></details>
-</div></details>
-<details class="step" id="step-6" data-n="6">
-<summary><span class="num" aria-hidden="true"><i>6</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make joining take under 2 minutes</span><span class="wk">Step 6 · week of Monday 28 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Sign-up takes 2 to 5 minutes today, and there's no website yet.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s6t0"><span>Time a sign-up on your phone. If it takes over 2 minutes, cut steps until it takes under 2.</span></label></li><li><label><input type="checkbox" data-k="s6t1"><span>Check your Google listing: reply to every review, and ask your happiest members for one.</span></label></li><li><label><input type="checkbox" data-k="s6t2"><span>Make sure women who search for you find your new Facebook page, not the old one.</span></label></li><li><label><input type="checkbox" data-k="s6t3"><span>Your profit and loss step opens in the platform now, ready for step 7. Start gathering your bank statements for August to October.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call. Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Sign-up takes under 2 minutes, you've asked for reviews, every Google review has a reply, and searching for Mindful Personal Training in Taunton brings up your new Facebook page.</p>
-<button type="button" class="mark" data-step="6">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbets"><div class="wbet"><div class="bn">Part 1</div><div><b>Why this works:</b>A sign-up that takes under 2 minutes means every woman who says yes finishes joining the same day.</div><div><b>What you count each week:</b>Minutes a sign-up takes, timed on your phone each week. Today: 2 to 5 minutes. Target: under 2 minutes.</div><div><b>What it should change:</b>Share of women who say yes in their consultation who finish signing up the same day, from Grow Sales. Today: not counted yet; your first count is Monday 28 Dec. Target: every one by 31 Dec.</div><div><b>If it hasn't changed in 2 weeks:</b>If women say yes but don't finish signing up, watch one sign up on her phone, see where she stops, and cut that step.</div></div><div class="wbet"><div class="bn">Part 2</div><div><b>Why this works:</b>Asking your happiest members in person, and sending the link straight after, gets you Google reviews.</div><div><b>What you count each week:</b>Share of your 7 members you have asked for a Google review, in person. Today: 0 of 7. Target: 7 of 7 by the end of this step, then every new member after her first result.</div><div><b>What it should change:</b>New Google reviews a week, entered on Monday. Today: not known yet. Target: 3 a week by 31 Dec.</div><div><b>If it hasn't changed in 2 weeks:</b>If few reviews come in after 2 weeks, change when you ask: straight after a member hits a result, when she's happiest.</div></div></div></div></details>
-</div></details>
-<details class="step" id="step-7" data-n="7">
-<summary><span class="num" aria-hidden="true"><i>7</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Know your profit</span><span class="wk">Step 7 · week of Monday 4 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Rent goes from £240 to £480 a month in January, and you don't have a set wage yet.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s7t0"><span>First, make a copy of the P&amp;L template in the platform.</span></label></li><li><label><input type="checkbox" data-k="s7t1"><span>Fill it in for August, September and October: money in by type, then every cost, including your ads.</span></label></li><li><label><input type="checkbox" data-k="s7t2"><span>Check your profit against 20%, after every cost and a wage for you. Next to each cost, write keep, cut or renegotiate.</span></label></li><li><label><input type="checkbox" data-k="s7t3"><span>Work out the wage you can pay yourself now, and how many members it takes to reach the wage you want.</span></label></li><li><label><input type="checkbox" data-k="s7t4"><span>Pick a date each month to update it.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;6&nbsp;Jan). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your P&amp;L for the last 3 months is uploaded, with your monthly update date set.</p>
-<button type="button" class="mark" data-step="7">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>Building your profit and loss for August to October shows the wage you can pay yourself, with 20% profit left after it.</div><div><b>What you count each week:</b>Months of your P&amp;L filled in, out of 3 (August to October), with money in, every cost and profit. Today: 0 of 3. Target: 3 of 3 by the end of this step.</div><div><b>What it should change:</b>Your profit as a share of money in, after every cost and a set wage for you. Today: not known, as there is no P&amp;L yet. Target: a set wage paid from January, and 20% profit by 31 May. You update it monthly.</div><div><b>If it hasn't changed in 2 weeks:</b>If the wage you need doesn't leave 20% profit, go through every cost and mark each one keep, cut or renegotiate, with what it saves. Don't guess a saving before you've looked. Then use the template to work out how many more members close the gap. The P&amp;L step in the platform shows you how, and you can bring questions to a group call.</div></div></div></details>
-</div></details>
-<details class="step" id="step-8" data-n="8">
-<summary><span class="num" aria-hidden="true"><i>8</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Move onto GrowHQ, and check how it went</span><span class="wk">Step 8 · week of Monday 11 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">One system for enquiries, members and payments, and £52 a month saved.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s8t0"><span>This step opens while you are on step 6, so you can start it early. Tech support on the platform helps with every part.</span></label></li><li><label><input type="checkbox" data-k="s8t1"><span>Connect Stripe, add your memberships and prices, then import your members from PT Hub.</span></label></li><li><label><input type="checkbox" data-k="s8t2"><span>Send your members the message telling them how to book in GrowHQ. Keep PT Hub taking payments until every member has moved, then cancel it.</span></label></li><li><label><input type="checkbox" data-k="s8t3"><span>Check your these first steps numbers against their targets: 2 intro starts a week, and 95% of enquiries called within one working day.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;13&nbsp;Jan). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Every member is in GrowHQ and paying there, and intro starts are on track to 2 a week.</p>
-<button type="button" class="mark" data-step="8">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>Moving your members, bookings and payments onto GrowHQ keeps them training twice a week, with everything in one place.</div><div><b>What you count each week:</b>Share of your members moved onto GrowHQ and booking there themselves. Today: 0 of 7. Target: 7 of 7 by the end of this step.</div><div><b>What it should change:</b>Members keep training twice a week or more, and now GrowHQ counts it for you: visits per member a week (total visits ÷ paying members). Today: 2, from your answer to question 30. Target: 2 or more every week to 31 Jan.</div><div><b>If it hasn't changed in 2 weeks:</b>If members struggle to book in GrowHQ, tech support goes through it with you and you keep PT Hub running until every member has moved.</div></div></div></details>
-</div></details>
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: getting more new members.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: turning enquiries into members</h3><div class="io"><b>What you do</b><ul><li>Once, this week: confirm who calls your enquiries, you or a GymGrow setter. The answer was due 27 November.</li><li>Each day, at a set time: call every new enquiry within one working day. Work through the women who have not had a call yet.</li><li>Each day: a call or voice note to every woman booked for tomorrow.</li><li>Each consultation: run it on the sales script and make the offer before she leaves. Write a note on why anyone did not sign up.</li><li>Once: get signing up under 2 minutes.</li><li>Once: do a profit and loss, and set your own wage from it.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: making new members stay</h3><div class="io"><b>What you do</b><ul><li>Each new member: twice a week in her first 28 days, using the first 30 days you already planned.</li><li>Once, first week: call back old enquiries in time for January.</li><li>Aim for 2 intro starts a week.</li><li>Every day: the enquiry calls and day-before calls carry on.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: making room to grow</h3><div class="io"><b>What you do</b><ul><li>Once: plan one more session, because your timetable holds 24 members at twice a week.</li><li>Every week: the enquiry calls, day-before calls and new member check-ins carry on.</li><li>28 February: count members against the 18 target.</li></ul></div></article></div>
+  
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>7. The message</p>
+  <h2>Lots of women enquire, book and turn up. Too few of them become members yet.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>1pm. The sales call.</h3>
+    <p>You come to this every week.</p>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
   </div>
 </section>
-<section id="calls">
-  <h2>Your coaching calls</h2>
-  <p>We'll book you into these group calls every week. Each step above says which call to bring it to. All times are UK time.</p>
-  <div class="calls"><div class="card"><h3>Tuesday, 1pm · Sales call</h3><p>We practise your calls and consultations together: new enquiries, day-before calls, member calls and conversations before anyone leaves.</p><p class="for">For steps 1, 3, 4 and 5. Next one: Tue&nbsp;1&nbsp;Dec.</p></div><div class="card"><h3>Wednesday, 1pm · Q&amp;A call</h3><p>Bring any question, and the work from your step (prices, P&amp;L, surveys, guides, posts) for a coach to check.</p><p class="for">For steps 2, 6, 7 and 8. Next one: Wed&nbsp;2&nbsp;Dec.</p></div><div class="card"><h3>Thursday, 11am · Growth call</h3><p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p><p class="for">Every week, whatever step you're on. Next one: Thu&nbsp;3&nbsp;Dec.</p></div></div>
-</section>
-<section id="number">
-  <h2>The one number we check every Monday</h2>
-  <p><strong>How many women start your 28-day intro each week.</strong> Grow Sales counts this for you when you move a lead to Intro.</p>
-  <div class="big">2 <span>a week by 31 December</span></div>
-  <div class="bar"><i style="width:37.5%"></i></div>
-  <div class="ends"><span>Today: 3 in 4 weeks, under 1 a week</span><span>Aim: 2 a week</span></div>
-  <p>If you're calling every enquiry within one working day and this number hasn't gone up in 2 weeks, bring your call recordings or notes to a group call. We'll work out together what to change.</p>
-</section>
-<section id="monday">
-  <h2>Every Monday</h2>
-  <div class="card"><h3>You report to me every Monday</h3><ul><li>Intro starts, calls within a day, bookings, lead to booking, show rate, close rate and intro to recurring fill in by themselves from Grow Sales, as long as every outcome is marked.</li><li>Day-before calls: how many consultations you had, and how many got a call the day before.</li><li>Until you're on GrowHQ: your number of paying members.</li><li>From step 6: new Google reviews that week.</li></ul></div><div class="card"><h3>What I&#x27;ll do</h3><ul><li>Keep your ads running with my team.</li><li>Every Monday, check your Monday numbers. If a number hasn't moved in 2 weeks, I tell you, and you bring your call notes to the next group call.</li></ul></div><div class="card"><h3>Checked on the group calls</h3><ul><li>Bring your call recordings or notes, your sales role-play, your week-3 check-in and your member survey to the group calls. A GymGrow coach checks them and we practise the calls.</li></ul></div>
-  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>Call every new enquiry within one working day. <span>You, in Grow Sales, every working day.</span></li><li>The sales consultation, with notes on her goal and what's stopped her before. <span>You, every consultation.</span></li><li>Week-3 check-in with every intro member, and a same-day call if she misses a session. <span>You, for each intro member.</span></li><li>Call or voice-note every booking the day before. <span>You, in Grow Sales, every afternoon.</span></li><li>Ask happy members for a Google review. <span>You, every week.</span></li><li>Update your P&L. <span>You, every month.</span></li><li>Monday numbers: your inputs and outputs. <span>You, every Monday.</span></li></ul></details>
-</section>
-<section id="next">
-  <h2>After these 8 steps</h2>
-  <p>We help new members stay, add room to grow, and get members bringing friends. That takes you to 24 by 31 May. I plan each of those in detail once the one before it is working.</p>
-  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
-</section>
+
 <footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary><ol><li>Your starting-numbers questionnaire, completed 12 Nov 2026: members and prices (questions 16 and 17), hours, costs, rent, sign-up time, visits a week (question 30) and PT Hub cost.</li><li>GymGrow Grow Sales, 21 Oct to 17 Nov 2026: 71 enquiries (45 from 11 to 17 Nov), 29 booked, 19 consultations due by 17 Nov (13 came in, 6 didn't), 3 of 14 consultations ended in an intro start, 3 intro starts, 19 of 71 called within a day, first personal call about 28 hours, 24 not yet called, 0 day-before calls.</li><li>GymGrow ads data, October and November 2026 campaigns, checked 17 Nov 2026: £478.92 spent, 68 enquiries, £7.04 each.</li><li>GymGrow targets: lead to booking 30%, show rate 50%, close rate 50%, intro to recurring 75%.</li><li>My calculation from the numbers above: £631 = 6 × £97 + 1 × £49. £2,280 = £631 + 17 new members × £97. 0.75 intro starts a week = 3 starts in 4 weeks. 27% = 19 of 71. 1 leaving a month at 24 members is about 4%. 48 places = 6 sessions × 8 places, which is 24 members at twice a week. 3 members × £97 = £291 a month, more than the £247 setter.</li><li>GymGrow Grow Sales dashboard, 21 Sep to 19 Nov 2026, checked 20 Nov: 87 enquiries, 35 booked (lead to booking 40%), 15 of 24 settled consultations attended (show rate 63%), 4 of 16 consultations ended in a sign-up (close rate 25%), 4 intro starts, no intro decisions yet.</li><li>My estimate: about 1 extra member a month if nothing changes.</li></ol></details>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated 24 November 2026.</p>
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your starting numbers, 12 November 2026. Grow Sales, 21 October to 19 November 2026 and November 2026. Your existing plan, updated 24 November 2026. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-mindfulpt-8747bc', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
-  });
-  function render(openNow){
-    var done=0, now=null;
-    steps.forEach(function(s){
-      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
-      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
-      if(d) done++; else if(!now) now=s;
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
     });
-    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
-    document.getElementById('pcount').textContent=done+' of '+steps.length;
-    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
-    return now;
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
   }
-  steps.forEach(function(s){
-    s.querySelector('.mark').addEventListener('click',function(){
-      var k='done'+s.dataset.n; st[k]=!st[k]; save();
-      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
-      else render(false);
-    });
-  });
-  var first=render(false);
-  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  mark();
 })();
 </script>
-</div>
-<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
-<script id="gg-tabs-script">
-(function(){
-  var SRC="/plans/mindfulpt-8747bc/report/full.html", PLAN_PATH="/plans/mindfulpt-8747bc/";
-  var T_PLAN="Mindful PT: Your next 6 weeks", T_REP="Mindful PT: Your next 6 months";
-  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
-  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
-  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  function toAnchor(id){
-    if(!id) return;
-    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
-      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
-      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
-    }catch(e){}
-  }
-  function wire(){
-    var d=fr.contentDocument; if(!d) return;
-    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
-      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
-      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
-      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
-      } else if(!a.target) a.target='_top';
-    });
-    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
-    d.addEventListener('toggle',size,true);
-  }
-  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
-  window.addEventListener('resize',size);
-  function route(first){
-    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
-    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
-    document.title=isRep?T_REP:T_PLAN;
-    if(isRep){
-      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
-      var id=h.indexOf('report/')===0?h.slice(7):'';
-      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
-    } else if(h && h!=='plan'){
-      var el=document.getElementById(h); if(el) el.scrollIntoView();
-    } else if(!first) window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){ route(false); });
-  route(true);
-})();
-</script>
+
 </body></html>

@@ -1,323 +1,153 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en-GB"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mpowered Fitness: Your next 6 weeks</title>
+<title>Mpowered Fitness: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>:root{
-  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
-  --yel:#F4F262; --grn:#74ED94;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--yel)}
-h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
-h4{font-size:16px;font-weight:700;margin-top:8px}
-p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
-a{color:var(--yel)}
-section{display:flex;flex-direction:column;gap:20px}
-.sub{font-size:20px;color:var(--body);max-width:56ch}
-
-/* hero */
-.hero{display:flex;flex-direction:column;gap:24px}
-.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{color:var(--fg)}
-
-/* choice */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.opt h3{font-size:20px;font-weight:700}
-.opt p{font-size:16px}
-.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
-@media (max-width:620px){.choice{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-.step>summary::-webkit-details-marker{display:none}
-.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
-.num i{font-style:normal}
-.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
-.wk{font-size:14px;color:var(--muted)}
-.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
-.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
-.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
-.step.now{border-color:var(--yel)}
-.step.now .now-tag{display:block}
-.step.now .num{border-color:var(--yel);color:var(--yel)}
-.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
-.step.done .num i{display:none}
-.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.step.done .tt{color:var(--body)}
-.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:520px){.body{padding:0 18px 20px}}
-.why{color:var(--body)}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--yel);border-color:var(--yel)}
-.todo input:checked::after{opacity:1}
-.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
-.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
-.done b{display:block;color:var(--yel);margin-bottom:2px}
-.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
-.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.how{border-top:1px solid var(--line);padding-top:14px}
-.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
-.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.how dt{color:var(--fg);font-weight:600}
-.how dd{margin:2px 0 0}
-
-/* monday number */
-.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.big span{color:var(--muted);font-size:.5em;font-weight:600}
-.big em{font-style:normal;color:var(--yel)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:18px;font-weight:700}
-.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-
-/* road */
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
-.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
-.road li.on::before{background:var(--yel);border-color:var(--yel)}
-.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
-.road li.on b{color:var(--yel)}
-.road li.first::before{border-color:var(--yel)}
-.road{margin:8px 0}
-.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
-
-/* folds */
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
-.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
-.steps>.stage:first-child{margin-top:0}
-.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
-.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
-.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.howin *{font-size:inherit!important}
-.howin div,.howin p,.howin span{display:block;margin:0}
-.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
-.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
-.howin details summary{color:var(--muted);cursor:pointer}
-.why b{color:var(--fg)}
-.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.card p{margin:0}
-.fold li span{color:var(--muted)}
-
-.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
-.big.long span{font-size:.55em}
-.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
-.callfor b{color:var(--fg)}
-.calls{display:flex;flex-direction:column;gap:12px}
-.calls .card p{font-size:16px}
-.calls .for{color:var(--muted);font-size:15px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
 </style>
-<style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
-#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
-@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
-</style>
+
 </head><body>
-<nav class="gg-tabs" role="tablist" aria-label="Your plan">
-<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
-<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
-</nav>
-<div id="gg-plan">
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>Mpowered Fitness</b><span>Marianna&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
 <main class="wrap">
-<header class="hero">
-  <h1>Marianna, your plan to <em>100 members</em> by 31 May</h1>
-  <p class="sub">You told me you want to give women and new mums what they really need, without it costing you your own health, and to pay yourself more without feeling greedy.</p>
-  <ol class="road"><li class=""><b>79</b><span>members today</span></li><li class="first"><b>86</b><span>by 28 Feb</span></li><li class="on"><b>100</b><span>by 31 May, your 6-month goal</span></li><li class=""><b>120</b><span>your big goal</span></li></ol>
-  <p>Your first steps move Mpowered out of your head and onto GrowHQ and Gemma, before Kenko ends on 26 December. That frees the hours to open more places in January, which you need to reach 100. Do one step at a time, roughly one a week, and tick things off as you go.</p>
-  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 5</b> steps done</p></div>
-</header>
-<section id="choice"><h2>First, choose who calls your enquiries when ads go on</h2><p>Ads only work if someone calls every new enquiry within one working day. Ads start in February, so I need your answer by the end of January.</p><div class="choice"><div class="opt"><h3>Gemma calls</h3><p>Gemma already follows up people who create an account but don't book. She calls every new enquiry within one working day, at a set time each day, books them onto a trial month, and tries each one 2 or 3 times. You stay out of it.</p><p class="cost">No extra cost, but it adds to Gemma&#x27;s hours</p></div><div class="opt"><h3>A GymGrow setter calls for you</h3><p>A setter calls every enquiry within one working day and books them onto a trial month. It takes calling off both of you. About 3 extra members a month cover the cost.</p><p class="cost">£247 a month (up to 20 calls a day)</p></div></div></section>
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>Your members stay, but you&#x27;re nearly full and doing everything yourself. If we take the admin off you, you&#x27;ll have time to open more places and reach 100 members and about 11,000 pounds a month by the end of May. That&#x27;s our focus.</h1>
+  <p class="focus">Our focus: earning more from each member.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 31 May 2027, Mpowered should be at 100 members.</h2>
+    </div>
+    <p class="aside">Right now we&#x27;re moving Mpowered out of your head and onto GrowHQ and Gemma, before Kenko ends on 26 December. That gives you the hours to open more places in January.</p>
+  </div>
+  <ol class="road" aria-label="Now: 79. Members. Your questionnaire, 17 November 2026.; 11 January 2027: Admin down to 11.5 hours a week. Milestone 1; 28 February 2027: 86. Members.; 31 May 2027: 100. 6-month goal. About 11,000 pounds a month.; No date set: 120. Big goal."><li class="today"><small>Now</small><b>79</b><span>Members. Your questionnaire, 17 November 2026.</span></li><li><small>11 January 2027</small><b class="word">Admin down to 11.5 hours a week</b><span>Milestone 1</span></li><li><small>28 February 2027</small><b>86</b><span>Members.</span></li><li class="on"><small>31 May 2027</small><b>100</b><span>6-month goal. About 11,000 pounds a month.</span></li><li class="bigg"><small>No date set</small><b>120</b><span>Big goal.</span></li></ol>
+  <p>Revenue averaged about 7,937 pounds a month from August to October. The new site needs about 11,047 pounds a month to cover its costs and pay you 2,000 pounds a month.</p>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from your questionnaire on 17 November 2026, not live data. GrowHQ figures start once you have moved.</p>
+  </div>
+  <ul class="stats"><li><b>79</b><strong>Active members</strong><span>on memberships, plus 18 on course passes</span></li><li><b>3.9%</b><strong>Members leaving a month</strong><span>9 left in 3 months</span></li><li><b class="word">About 7,315</b><strong>Membership revenue a month</strong><span>pounds (about 95 pounds a member)</span></li></ul>
+</section>
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>The new site costs more than you take today.</h3><span>The new site needs about 3,100 pounds a month more than you take. It needs about 11,047 pounds a month. August to October averaged 7,937 pounds.</span></li><li><h3>You&#x27;re nearly full.</h3><span>Only 6 places left. You run 23 small group sessions a week. 2 evening and 4 daytime places are open, and the plan needs about 39 new members.</span></li><li><h3>Almost everything runs through you, by hand.</h3><b>16.5</b><span>16.5 hours a week of admin, by hand. You send every welcome and follow-up yourself and book every member&#x27;s sessions by hand. Nobody tracks enquiries.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Fill the new places, then start ads.</h3><p>Ads go live in February, with every enquiry called within one working day, to fill the new places.</p><p class="focus">Aim: lead to booking at 30% by end of February.</p></article><article class="card"><h3>4 lunchtime sessions and a new home for mum and baby courses.</h3><p>Open 4 lunchtime sessions in January. That is 16 more places.</p><p class="focus">Aim: trial months started, 1.5 a week by end of February.</p></article><article class="card"><h3>Everything on GrowHQ, and admin handed to Gemma.</h3><p>Move members, bookings and welcomes onto GrowHQ. Gemma takes the admin you do by hand.</p><p class="focus">Aim: your admin hours down to 11.5 a week by 11 January.</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">3.9%</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 95 pounds</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr></tbody></table></div>
+</section>
+
 <section id="steps">
-  <h2>Your 5 steps</h2>
-  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
-  <div class="steps">
-<details class="step" id="step-1" data-n="1" open>
-<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Agree the plan, and give Kenko notice by Thursday</span><span class="wk">Step 1 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Your Kenko notice date is Thursday 26 November. Miss it and you're locked in for another year.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s1t0"><span>Go through this plan with me on your coaching call, and write down any questions or doubts.</span></label></li><li><label><input type="checkbox" data-k="s1t1"><span>Give Kenko notice by Thursday 26 November, so it ends on 26 December. GrowHQ is included in what you pay me now, so there's nothing extra to pay.</span></label></li><li><label><input type="checkbox" data-k="s1t2"><span>Keep moving your members across in GrowHQ, as you've started.</span></label></li><li><label><input type="checkbox" data-k="s1t3"><span>On Monday 30 November, write down your hours from the week before, split into coaching and everything else. "Everything else" is your first admin hours number.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> You know how many of your admin hours a week someone else could do, and your Kenko decision is made.</p>
-<button type="button" class="mark" data-step="1">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><span class="label"></span><p><strong>Why this works:</strong> most of your admin is jobs Gemma or GrowHQ could do.</p><p><strong>What you count each week:</strong> Monday numbers you enter: your hours last week split into coaching and admin, and each admin job with its hours. Today: 0 of 2. Target: 2 of 2 on Monday 30 November, then every Monday.</p><p><strong>What it should change:</strong> admin hours someone else could do, out of all your admin hours last week. Today: not counted yet. Target: 8 or more of about 16.5 (over half) on Monday 30 November.</p><p><strong>If it hasn't changed in 2 weeks:</strong> if under half of your admin hours are jobs someone else could do, your hours go on things only you can do, like sales and social media. Then we cut and drop jobs instead of handing them over.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-2" data-n="2">
-<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Keep your mum and baby members</span><span class="wk">Step 2 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Your mum and baby venue closes at the end of the year, and 18 mums are booked on those courses.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s2t0"><span>Decide where mum and baby courses run from January. Tell all 18 mums at their next class, and book them onto January's course before Christmas.</span></label></li><li><label><input type="checkbox" data-k="s2t1"><span>Ask your bookkeeper to reconcile your August to October costs in Xero. You need your real profit before you sign for the new site.</span></label></li><li><label><input type="checkbox" data-k="s2t2"><span><span>When November ends, add up your last 12 months of money in. If it's over £90,000, book your accountant to register you for VAT (by 30 December, 30 days after the end of November).</span></span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;2&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> All 18 mums are booked for January, and you know whether you need to register for VAT.</p>
-<button type="button" class="mark" data-step="2">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><span class="label">Your mum and baby members</span><p><strong>Why this works:</strong> telling all 18 mums where January's course runs, and booking them in before Christmas, means none are lost when the venue closes.</p><p><strong>What you count each week:</strong> mums told where January's course runs, out of the 18 on courses now. Today: 0 of 18. Target: 18 of 18 by Friday 4 December.</p><p><strong>What it should change:</strong> mums booked onto January's course, out of 18. Today: 0 of 18. Target: 18 of 18 by Friday 18 December.</p><p><strong>If it hasn't changed in 2 weeks:</strong> for every mum who doesn't book by Friday 4 December, Gemma calls her and writes down why. We go through the reasons with you on your next coaching call and decide together what, if anything, changes.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-3" data-n="3">
-<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Find where your week goes, and hand jobs to Gemma</span><span class="wk">Step 3 · week of Monday 7 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">You can't free up hours until you know which jobs eat them.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s3t0"><span>Fill in the time audit for one normal week: coaching, admin, messages, social media, meetings.</span></label></li><li><label><input type="checkbox" data-k="s3t1"><span>Mark each job high or low value, and write your stop, hand over and drop list.</span></label></li><li><label><input type="checkbox" data-k="s3t2"><span>Agree Gemma's first new jobs. Good ones to start with: booking members' sessions, welcoming new members, and the "happy to continue?" check-in in the 3rd week of each trial month.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;9&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Your admin hours last week dropped by the hours of the jobs Gemma took on (you'll see it on your Monday number).</p>
-<button type="button" class="mark" data-step="3">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><span class="label"></span><p><strong>Why this works:</strong> handing bookings, welcomes and trial check-ins to Gemma takes those hours off you.</p><p><strong>What you count each week:</strong> jobs from your hand-over list that Gemma has taken on, out of the 3 (booking sessions, welcomes, trial check-ins). Today: 0 of 3. Target: 3 of 3 by Monday 14 December.</p><p><strong>What it should change:</strong> your admin hours a week. Today: about 16.5. Target: 16.5 minus the hours those 3 jobs took you, by Monday 14 December. You set the exact number from your time audit by Friday 11 December, and I check it with you.</p><p><strong>If it hasn't changed in 2 weeks:</strong> if Gemma has all 3 jobs and your hours haven't dropped in 2 weeks, we look at your notes on the week to see what's still coming to you. Usually members are still messaging you, so you tell them to message Gemma or book in GrowHQ, or hand over a different job.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-4" data-n="4">
-<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Every member, booking and payment on GrowHQ</span><span class="wk">Step 4 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">Every member needs to be on GrowHQ before you close on 21 December and Kenko ends on 26 December.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s4t0"><span>Check every active member is in GrowHQ, with their payments coming through it.</span></label></li><li><label><input type="checkbox" data-k="s4t1"><span>Give each small group PT member a home group in GrowHQ, so her weekly session books itself. The GrowHQ guide shows you how, and my team answers questions if you get stuck.</span></label></li><li><label><input type="checkbox" data-k="s4t2"><span>Send every member the GrowHQ message that shows how to book and pay.</span></label></li><li><label><input type="checkbox" data-k="s4t3"><span><span>Check GrowHQ shows the same numbers as your form: 79 on memberships and 18 on courses. From 14 December, GrowHQ fills in members, joiners and leavers automatically.</span></span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;16&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> No session was booked by hand last week, and missed sessions are no higher than before the move.</p>
-<button type="button" class="mark" data-step="4">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><span class="label"></span><p><strong>Why this works:</strong> with home groups set, members' weekly sessions book themselves, so booking by hand stops.</p><p><strong>What you count each week:</strong> members with a home group set in GrowHQ, out of 79. Today: 0 of 79. Target: 79 of 79 by Friday 18 December. GrowHQ counts this.</p><p><strong>What it should change:</strong> member sessions booked by hand, out of all member sessions booked last week. Today: all of them. Target: 0 by Monday 21 December.</p><p><strong>If it hasn't changed in 2 weeks:</strong> if sessions still need booking by hand, you find which members it's happening to and fix their setup before you close. Bring any you're stuck on to the group call or message my team.</p></div></div></div></details>
-</div></details>
-<div class="pause"><b>Christmas closure</b><span>Weeks 5–6, from Monday 21 Dec</span><p class="why">Kenko ends on 26 December. Nothing else to do.</p><ul><li>Rest. Don't answer messages: GrowHQ handles bookings and payments.</li><li>On Monday 4 January, tell me how many hours you worked while closed.</li></ul></div>
-<details class="step" id="step-5" data-n="5">
-<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Welcome every new member automatically, and know your profit</span><span class="wk">Step 5 · week of Monday 4 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why">These are the welcome, PARQ and trial check-in messages you send by hand today.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s5t0"><span>Open the new member messages in GrowHQ (welcome, then weeks 1, 2 and 4 of membership, and the survey at 30 days) and read every one.</span></label></li><li><label><input type="checkbox" data-k="s5t1"><span>Change anything that doesn't sound like you, and attach the right PARQ: general, prenatal or postnatal.</span></label></li><li><label><input type="checkbox" data-k="s5t2"><span>Do the same for the trial month messages, so the "happy to continue?" check-in in the 3rd week of each trial month goes out by itself.</span></label></li><li><label><input type="checkbox" data-k="s5t3"><span>Fill in the P&amp;L template with your reconciled August to October numbers, and check your profit against 20%.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;6&nbsp;Jan). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Every new member in January came to her 2nd session, and your admin hours have been on track to 11.5 a week for 2 open weeks in a row.</p>
-<button type="button" class="mark" data-step="5">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><span class="label"></span><p><strong>Why this works:</strong> automatic welcome and trial check-in messages keep new members as well as your hand-sent ones did.</p><p><strong>What you count each week:</strong> automatic message sequences switched on and rewritten in your words, out of 2 (new member, trial month). Today: 0 of 2. Target: 2 of 2 by Monday 11 January.</p><p><strong>What it should change:</strong> new members who came to their 2nd session within 14 days of joining, out of all new members that fortnight. Today: not counted; Gemma's first count is Monday 11 January. Target: all of them every week. And intro to recurring (trial members who move onto a monthly membership, out of all who finish their trial month) stays at 75% or more, what we aim for. Today it's 100%.</p><p><strong>If it hasn't changed in 2 weeks:</strong> if one doesn't come back, Gemma calls her, asks why, and writes it down. We go through it with you on the group call and decide whether to change the messages or add a personal call in her first week.</p></div></div></div></details>
-</div></details>
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: earning more from each member.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: moving onto GrowHQ</h3><div class="io"><b>What you do</b><ul><li>Once: move members, memberships and bookings onto GrowHQ before Kenko ends on 26 December.</li><li>Once: write down the admin jobs Gemma takes over: welcome messages, booking recurring sessions, and moving women from the trial month onto a membership at week 3.</li><li>Every Monday: send Lewis your admin hours for last week.</li><li>Once: find a new home for the mum and baby courses. The venue closes at the end of the year.</li><li>Christmas: the studio closes for 2 weeks.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: opening more places</h3><div class="io"><b>What you do</b><ul><li>First week back: open the 4 lunchtime sessions.</li><li>Each trial month: Gemma books sessions and welcomes through GrowHQ.</li><li>By the end of January: tell Lewis who calls enquiries when ads go on, Gemma or a GymGrow setter.</li><li>Every Monday: admin hours to Lewis, aiming for 11.5 by 11 January.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: first ads live</h3><div class="io"><b>What you do</b><ul><li>Early February: ads go live to fill the new places.</li><li>Each enquiry: called within one working day, 2 or 3 tries, and booked onto a trial month.</li><li>Every week: count enquiries and how many booked a trial month.</li><li>28 February: count members against the 86 target.</li></ul></div></article></div>
+  
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>7. The message</p>
+  <h2>Your members stay, but you&#x27;re nearly full and doing everything yourself. If we take the admin off you, you&#x27;ll have time to open more places and reach 100 members and about 11,000 pounds a month by the end of May. That&#x27;s our focus.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>1pm. The sales call.</h3>
+    <p>You come to this every week.</p>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
   </div>
 </section>
-<section id="calls">
-  <h2>Your coaching calls</h2>
-  <p>We'll book you into these group calls every week. Each step above says which call to bring it to. All times are UK time.</p>
-  <div class="calls"><div class="card"><h3>Wednesday, 1pm · Q&amp;A call</h3><p>Bring any question, and the work from your step (prices, P&amp;L, surveys, guides, posts) for a coach to check.</p><p class="for">For steps 1, 2, 3, 4 and 5. Next one: Wed&nbsp;2&nbsp;Dec.</p></div><div class="card"><h3>Thursday, 11am · Growth call</h3><p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p><p class="for">Every week, whatever step you're on. Next one: Thu&nbsp;3&nbsp;Dec.</p></div></div>
-</section>
-<section id="number">
-  <h2>The one number we check every Monday</h2>
-  <p><strong>Your admin hours a week.</strong> You send me this every Monday. Coaching hours stay as they are.</p>
-  <div class="big">11.5 <span>hours by 11 January</span></div>
-  
-  <div class="ends"><span>Today: about 16.5 hours</span><span>Aim: 11.5 hours</span></div>
-  <p>Your admin hours may go up for a week or two while you move everything over. If they haven't come down 2 weeks after members, bookings and welcome messages are on GrowHQ, we look at where your week goes and change how.</p>
-</section>
-<section id="monday">
-  <h2>Every Monday</h2>
-  <div class="card"><h3>You report to me every Monday</h3><ul><li>Your admin hours last week (hours worked that weren't coaching).</li><li>The job that moved off your plate, and who or what took it.</li><li>What you did, and the number it should change, for the step you're on (they're in the yellow box on each step).</li><li>New members, members who left, and why. Once you're on GrowHQ, the numbers fill in automatically and you just add the why.</li></ul></div><div class="card"><h3>What I&#x27;ll do</h3><ul><li>GrowHQ is included in what you pay me now, at no extra cost.</li><li>Give you the GrowHQ guide for moving members and setting home groups, and answer your questions on it.</li><li>Check your admin hours against the line to 11.5 every Monday, and change how we hand jobs over, with you, if your hours aren't going down.</li></ul></div><div class="card"><h3>Checked on the group calls</h3><ul><li>Bring your hand-over list, your welcome messages and Gemma's call notes to any group coaching call. A GymGrow coach checks them.</li></ul></div>
-  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>Your hours. <span>You, every Monday.</span></li><li>Bookings, welcomes and the week-3 "happy to continue?" check-in. <span>Gemma, every week, and with every trial month.</span></li><li>Update your P&L with last month's figures. <span>You, or your bookkeeper, every month.</span></li><li>Call every enquiry within one working day. <span>Gemma, or a setter, every week.</span></li><li>Look at lead to booking and show rate, and fix whichever dropped. <span>Gemma, every week.</span></li><li>Ask 5% of members for a friend. <span>Your coaches, every week.</span></li><li>Back-to-work check: find a session time that fits for every mum due back at work in the next 4 weeks. <span>Gemma, every week.</span></li><li>Look at your weakest number and change one thing. <span>You, every week.</span></li></ul></details>
-</section>
-<section id="next">
-  <h2>After these 5 steps</h2>
-  <p>We open more places, put your first ads live, and get members bringing their friends. That takes you to 100 by 31 May. I plan each of those in detail once the one before it is working.</p>
-  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
-</section>
+
 <footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary><ol><li>Members: your questionnaire, Q16 and Q17, 17 Nov 2026. Q16 says 79 on memberships and 18 on course passes; the list in Q17 adds up to 77.</li><li>Money in: Q19. August to October 2026 averaged £7,937 a month; the 12 months to October came to £86,632.</li><li>Joining and leaving: Q24, 14 joined and 9 left in the last 3 months. 14 ÷ 3 = about 4.7 joining a month. 9 ÷ 3 months ÷ about 77 members = 3.9% leaving a month.</li><li>Your hours: Q42, 15 hours coaching and "another 15 to 18 maybe" (your guess). 16.5 is the middle of 15 to 18. Your first Monday entry replaces it.</li><li>Costs and pay: Q36 to Q39. New site about £7,500 a month plus £1,500 loan repayments = £9,000, plus your £2,047 goal pay (£1,047 salary today, Q39; goal £1,000 salary + £1,000 dividends, Q9) = £11,047 a month.</li><li>Free places: Q58, 2 evening and 4 daytime places free = 6. 4 lunchtime sessions × 4 places = 16 more (you suggested about 4 on our call, 12 Nov 2026). 6 + 16 = 22.</li><li>Trial months: Q53 and Q54, every trial starter in the last 3 months became a member. 14 joined in 13 weeks = about 1.1 starts a week.</li><li>Kenko: Q72 and Q73, about £400 a month; notice by 26 November or you're locked in for another year; ends 26 December.</li><li>Christmas closure: your message in Slack, 17 Nov 2026 ("we close for 2 weeks over Christmas"). Exact dates to confirm.</li><li>VAT: gov.uk, "Register for VAT": £90,000 over any 12 months in a row, register within 30 days of the end of that month. I'm not giving tax advice: please check with your accountant.</li><li>Benchmarks: the GymGrow dashboard targets are lead to booking 30%, show rate 50%, close rate 50% and intro to recurring 75%. GymGrow gyms with 30+ enquiries a month booked a median 29% of enquiries, August to October 2026. Those are bookings for a consultation, so for trial months the 30% is an estimate. We don't plan for any rate well above its target.</li><li>Your sales numbers today: Grow Sales has no Mpowered enquiries yet (checked 20 Nov 2026), so none of the four is counted there. The 100% intro to recurring is from your questionnaire, Q53 and Q54.</li><li>Average fee: the memberships in Q17 add up to £7,315 a month across 77 members = about £95 each.</li><li>Why members leave and referrals: Q25 (going back to work after maternity leave is the biggest reason) and Q14 (£25 off for referrals, small uptake).</li><li>Mum and baby courses: Q16 and Q57, 18 on course passes across 3 classes of up to 12. The venue closes at the end of 2026 (our call, 12 Nov 2026).</li><li>Gemma and enquiries: Q50 (Gemma follows up anyone who creates an account but doesn't book) and Q48 (no ads so far).</li><li>Booking and welcomes by hand: Q29, you or Gemma book every new member's sessions and you send every welcome email and WhatsApp yourself.</li><li>Unpaid payments: Q32, none unpaid today.</li></ol></details>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated 24 November 2026.</p>
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your questionnaire, 17 November 2026. Our call, 12 November 2026. Your existing plan, updated 24 November 2026. Grow Sales has no Mpowered enquiries yet. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-mpowered-46914d', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
-  });
-  function render(openNow){
-    var done=0, now=null;
-    steps.forEach(function(s){
-      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
-      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
-      if(d) done++; else if(!now) now=s;
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
     });
-    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
-    document.getElementById('pcount').textContent=done+' of '+steps.length;
-    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
-    return now;
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
   }
-  steps.forEach(function(s){
-    s.querySelector('.mark').addEventListener('click',function(){
-      var k='done'+s.dataset.n; st[k]=!st[k]; save();
-      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
-      else render(false);
-    });
-  });
-  var first=render(false);
-  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  mark();
 })();
 </script>
-</div>
-<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
-<script id="gg-tabs-script">
-(function(){
-  var SRC="/plans/mpowered-46914d/report/full.html", PLAN_PATH="/plans/mpowered-46914d/";
-  var T_PLAN="Mpowered Fitness: Your next 6 weeks", T_REP="Mpowered Fitness: Your next 6 months";
-  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
-  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
-  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  function toAnchor(id){
-    if(!id) return;
-    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
-      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
-      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
-    }catch(e){}
-  }
-  function wire(){
-    var d=fr.contentDocument; if(!d) return;
-    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
-      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
-      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
-      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
-      } else if(!a.target) a.target='_top';
-    });
-    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
-    d.addEventListener('toggle',size,true);
-  }
-  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
-  window.addEventListener('resize',size);
-  function route(first){
-    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
-    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
-    document.title=isRep?T_REP:T_PLAN;
-    if(isRep){
-      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
-      var id=h.indexOf('report/')===0?h.slice(7):'';
-      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
-    } else if(h && h!=='plan'){
-      var el=document.getElementById(h); if(el) el.scrollIntoView();
-    } else if(!first) window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){ route(false); });
-  route(true);
-})();
-</script>
+
 </body></html>

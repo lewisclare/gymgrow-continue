@@ -1,332 +1,153 @@
-<!doctype html><html lang="en"><head>
+<!doctype html><html lang="en-GB"><head>
 <meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>BootyBox: Your next 6 weeks</title>
+<title>BootyBox: Your plan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
-<style>:root{
-  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
-  --yel:#F4F262; --grn:#74ED94;
-  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
-h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
-h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
-h1 em{font-style:normal;color:var(--yel)}
-h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
-h4{font-size:16px;font-weight:700;margin-top:8px}
-p{margin:0}
-strong,b{color:var(--fg);font-weight:600}
-a{color:var(--yel)}
-section{display:flex;flex-direction:column;gap:20px}
-.sub{font-size:20px;color:var(--body);max-width:56ch}
-
-/* hero */
-.hero{display:flex;flex-direction:column;gap:24px}
-.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
-.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
-.progress p{font-size:15px;color:var(--muted)}
-.progress p b{color:var(--fg)}
-
-/* choice */
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.opt h3{font-size:20px;font-weight:700}
-.opt p{font-size:16px}
-.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
-@media (max-width:620px){.choice{grid-template-columns:1fr}}
-
-/* steps */
-.steps{display:flex;flex-direction:column;gap:10px}
-.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
-.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
-.step>summary::-webkit-details-marker{display:none}
-.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
-.num i{font-style:normal}
-.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
-.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
-.wk{font-size:14px;color:var(--muted)}
-.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
-.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
-.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
-.step.now{border-color:var(--yel)}
-.step.now .now-tag{display:block}
-.step.now .num{border-color:var(--yel);color:var(--yel)}
-.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
-.step.done .num i{display:none}
-.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
-.step.done .tt{color:var(--body)}
-.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
-@media (max-width:520px){.body{padding:0 18px 20px}}
-.why{color:var(--body)}
-.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
-.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
-.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
-.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
-.todo input:checked{background:var(--yel);border-color:var(--yel)}
-.todo input:checked::after{opacity:1}
-.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
-.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
-.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
-.done b{display:block;color:var(--yel);margin-bottom:2px}
-.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
-.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
-.how{border-top:1px solid var(--line);padding-top:14px}
-.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
-.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.how dt{color:var(--fg);font-weight:600}
-.how dd{margin:2px 0 0}
-
-/* monday number */
-.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
-.big span{color:var(--muted);font-size:.5em;font-weight:600}
-.big em{font-style:normal;color:var(--yel)}
-.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.card h3{font-size:18px;font-weight:700}
-.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-
-/* road */
-.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
-.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
-.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
-.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
-.road li.on::before{background:var(--yel);border-color:var(--yel)}
-.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
-.road li.on b{color:var(--yel)}
-.road li.first::before{border-color:var(--yel)}
-.road{margin:8px 0}
-.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
-
-/* folds */
-.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
-.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
-.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
-
-.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
-.steps>.stage:first-child{margin-top:0}
-.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
-.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
-.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
-.howin *{font-size:inherit!important}
-.howin div,.howin p,.howin span{display:block;margin:0}
-.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
-.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
-.howin details summary{color:var(--muted);cursor:pointer}
-.why b{color:var(--fg)}
-.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
-.card p{margin:0}
-.fold li span{color:var(--muted)}
-
-.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
-.big.long span{font-size:.55em}
-.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
-.callfor b{color:var(--fg)}
-.calls{display:flex;flex-direction:column;gap:12px}
-.calls .card p{font-size:16px}
-.calls .for{color:var(--muted);font-size:15px}
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
 </style>
-<style id="gg-tabs-style">
-.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
-.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
-.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
-.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
-#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
-@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
-</style>
+
 </head><body>
-<nav class="gg-tabs" role="tablist" aria-label="Your plan">
-<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
-<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
-</nav>
-<div id="gg-plan">
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>BootyBox</b><span>Chris&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
 <main class="wrap">
-<header class="hero">
-  <h1>Chris, your plan to <em>100 members</em> by 31 May</h1>
-  <p class="sub">You told me the hours you're doing now aren't sustainable, and you want a business that doesn't rely on you 100% of the time.</p>
-  <ol class="road"><li class=""><b>81</b><span>members today</span></li><li class="first"><b>92</b><span>by 28 Feb</span></li><li class="on"><b>100</b><span>by 31 May, your 6-month goal</span></li><li class=""><b>140</b><span>your big goal</span></li></ol>
-  <p>Your first steps get more of the women who already enquire booked in for a consultation, and get every member who misses a week a call. 3 in 4 women who come in for a consultation join, so more bookings means more members. Do one step at a time, roughly one a week, and tick things off as you go.</p>
-  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 6</b> steps done</p></div>
-</header>
-<section id="choice"><h2>First, choose who calls your enquiries</h2><p>Your ads bring in 2 to 3 enquiries a day. The ads only bring in members if someone calls every new enquiry within one working day. The ads keep running either way. The choice is who makes those calls. I need your answer by Friday 27 November.</p><div class="choice"><div class="opt"><h3>Your coaches call</h3><p>Your coaches call every enquiry within one working day at 6:15pm, every booking the day before, and the 82 who never booked. You or one named coach is responsible for these calls every day.</p><p class="cost">No extra cost, but it adds hours to your team&#x27;s week</p></div><div class="opt"><h3>A GymGrow setter calls for you</h3><p>A setter calls every enquiry within a day, works through the 82 older ones, and books women in with your team. It takes calling off your plate, the first job you said you'd hand over. 2 extra members a month (£232 a month) cover almost all of the £247 a month cost.</p><p class="cost">£247 a month (up to 20 calls a day)</p></div></div></section>
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>If every new enquiry gets a call straight away, you&#x27;ll add 10 new members in December and keep growing towards 100, so this is what we&#x27;re focused on: your setter calling every enquiry and every booking, fast.</h1>
+  <p class="focus">Our focus: getting more new members.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 31 May 2027, BootyBox should be at 100 members or more.</h2>
+    </div>
+    <p class="aside">When people come into the gym, about 9 in 10 join, and everyone who has finished the 28 days so far has stayed on as a monthly member. Members are staying longer too. The one thing holding growth back is how quickly new enquiries get a call.</p>
+  </div>
+  <ol class="road" aria-label="Now: 85. Members. Our call on 1 December 2026.; 31 December 2026: 10 new. December push. Members, taking you past 90.; January 2027: About 100. Your hope for January.; 31 May 2027: 100. 6-month goal.; No date set: 140. Big goal."><li class="today"><small>Now</small><b>85</b><span>Members. Our call on 1 December 2026.</span></li><li><small>31 December 2026</small><b>10 new</b><span>December push. Members, taking you past 90.</span></li><li><small>January 2027</small><b class="word">About 100</b><span>Your hope for January.</span></li><li class="on"><small>31 May 2027</small><b>100</b><span>6-month goal.</span></li><li class="bigg"><small>No date set</small><b>140</b><span>Big goal.</span></li></ol>
+  <p>Once you reach 100 members, the plan is to test a higher price for new members, about 175 pounds a month.</p>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from our calls on 1 and 3 December 2026, not live GrowHQ data.</p>
+  </div>
+  <div class="deliver track"><table><thead><tr><th>Figure</th><th>Today</th></tr></thead><tbody><tr><td data-label="Figure">Active members</td><td data-label="Today">85 (1 December)</td></tr><tr><td data-label="Figure">Members leaving a month</td><td data-label="Today">About 5% (4 leaving this month, as of 3 December)</td></tr><tr><td data-label="Figure">Leaving in December</td><td data-label="Today">4, including 2 who cancelled their direct debit on the 1st without messaging</td></tr><tr><td data-label="Figure">Leaving in January so far</td><td data-label="Today">1</td></tr><tr><td data-label="Figure">Joined in November</td><td data-label="Today">16 (said on our call, 3 December)</td></tr><tr><td data-label="Figure">Membership revenue a month</td><td data-label="Today">Roughly the same as 3 months ago, you said</td></tr></tbody></table></div>
+</section>
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>Enquiries wait too long for a call.</h3><span>You said it yourself on 3 December: the ads bring in plenty of leads, but they were not called right away. In November, only 16 of 77 enquiries heard from a person within a day, and 17% booked a consultation (13 of 77).</span></li><li><h3>Not enough people turn up to their consultations.</h3><span>About half of booked consultations turn up (your show rate is around 50%). Nobody was calling bookings the day before.</span></li><li><h3>Cash is tight until more members join.</h3><span>You need to be above 90 members to keep things comfortable into January. Revenue is about the same as 3 months ago, because new joiners have mostly replaced people who left.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Your setter calls every enquiry straight away.</h3><p>Your GymGrow setter started in December. They work through the list in this order every day: people booked for tomorrow, then new enquiries, then older enquiries and anyone who did not turn up. Anyone who misses gets a call every day for 7 days until they rebook.</p><p class="focus">Aim: lead to booking to 30%, and 10 new members in December.</p></article><article class="card"><h3>A call before every consultation.</h3><p>The setter&#x27;s first job each day is calling everyone booked for tomorrow.</p><p class="focus">Aim: show rate from about 50% to 65 to 70%.</p></article><article class="card"><h3>An end of year offer to your members.</h3><p>Offer 2 or 3 places to your existing members to pay for 12 months up front for the price of 10. This brings money in now to fund the growth, whatever happens with the December push.</p><p class="focus">Aim: places taken up by 31 December.</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">16 in November (7 so far in December)</td><td data-label="End of December">10</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">About 5% (4 in December)</td><td data-label="End of December">5% or less</td><td data-label="End of January">2% or less</td><td data-label="End of February">-</td></tr></tbody></table></div>
+</section>
+
 <section id="steps">
-  <h2>Your 6 steps</h2>
-  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
-  <div class="steps">
-<details class="step" id="step-1" data-n="1" open>
-<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Agree the plan, call every enquiry within a working day, and start the Monday check</span><span class="wk">Step 1 · week of Monday 23 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Part 1:</b> women who get a call within one working day book a consultation more often than women who wait days.</p><p class="why"><b class="yel">Part 2:</b> a member who misses a week, gets a call and has her next session booked during that call, trains again and stays a member.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s1t0"><span>Go through this plan together on your coaching call, and decide who calls your enquiries (the choice is further down).</span></label></li><li><label><input type="checkbox" data-k="s1t1"><span>Call every new enquiry within one working day, at a set time each day. Your coaches already call at 6:15pm, when women have finished work. Try each one at least 2 or 3 times. An automatic text doesn't count.</span></label></li><li><label><input type="checkbox" data-k="s1t2"><span>Start the Monday check: every Monday, list every member who missed a week of small groups (your coaches already tell you who missed). Call each one and book her next session there and then: a day and a time.</span></label></li><li><label><input type="checkbox" data-k="s1t3"><span>Name one person who makes sure each member on the Monday list comes to her booked session. They call or voice note her the morning of the session, check she came, and message her afterwards to say well done.</span></label></li><li><label><input type="checkbox" data-k="s1t4"><span>Record every enquiry call if you can, or write a few notes on each one straight after: what she was looking for, what you said, whether she booked, and if not, why not. Do the same for the Monday check calls.</span></label></li><li><label><input type="checkbox" data-k="s1t5"><span>Bring the recordings or notes to the group call every week. If the share who book doesn't go up, this is how we find out what's happening on the calls, and we practise them together.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every enquiry has had a call within one working day for a full week, and the first Monday check is done.</p>
-<button type="button" class="mark" data-step="1">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Part 1, enquiries</span><p class="bs">Women who get a call within one working day book a consultation more often than women who wait days.</p><div class="bl"><span class="bk">What you count each week</span><p>Of all new enquiries that week, the share a person speaks to within 1 working day. Today: <b>27% (20 of 74)</b>. Target: <b>95% every week</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Lead to booking: of all new enquiries that week, the share who book a consultation. Today: <b>18% (13 of 74)</b>. Target: <b>30% by 31 December</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>Of the women a person reaches on the phone, the share who book a consultation during that same call: not counted yet (first count the Monday after you start), 1 in 3 by 31 December.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If 95% of enquiries are being called and the share who book hasn't gone up in 2 weeks, you listen to the recordings or read the notes, bring them to the group call, and with a GymGrow coach decide what to change: who calls, what they say, the time of day, or how the consultation is offered.</p></div></div><div class="betcard"><span class="bn">Part 2, the Monday check</span><p class="bs">A member who misses a week, gets a call and has her next session booked during that call, trains again and stays a member.</p><div class="bl"><span class="bk">What you count each week</span><p>Of the members on the Monday list (members who missed a week of small groups), the share who got a call that week. Today: <b>0 (the Monday check hasn't started)</b>. Target: <b>100% every week</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of the members called after missing a week, the share who train again within 7 days of the call. Today: <b>not counted yet (first count Mon 23 Nov)</b>. Target: <b>on Mon 7 Dec you set one from your first 2 weeks and bring it to the group call to be checked</b>.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If every member on the list is called and the share who train again hasn't gone up in 2 weeks, you read the notes, bring them to the group call, and with a GymGrow coach decide what to change: what's said on the call, who calls, or how soon.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-2" data-n="2">
-<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make sure booked women turn up</span><span class="wk">Step 2 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Why this works:</b> a call the day before, and a same-day call to anyone who misses, means more booked women turn up.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s2t0"><span>Call or send a voice note to every booked consultation the day before. If she can't make it, rebook her on the call.</span></label></li><li><label><input type="checkbox" data-k="s2t1"><span>Call anyone who doesn't turn up the same day, and rebook her. Record these calls or take notes too: why she didn't come, and whether she rebooked.</span></label></li><li><label><input type="checkbox" data-k="s2t2"><span>Mark the outcome of every consultation in Grow Sales within one working day: came, didn't come, joined.</span></label></li><li><label><input type="checkbox" data-k="s2t3"><span>Add women who enquire through your form or Instagram to Grow Sales, so every enquiry and every sale is counted.</span></label></li><li><label><input type="checkbox" data-k="s2t4"><span>Keep running the Monday check: every Monday, list every member who missed a week of small groups (your coaches already tell you who missed). Call each one and book her next session there and then.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;1&nbsp;Dec). Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> Every booking got a call the day before, and every outcome is marked, for 2 weeks running.</p>
-<button type="button" class="mark" data-step="2">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Why this works:</span><p class="bs">A call the day before, and a same-day call to anyone who misses, means more booked women turn up.</p><div class="bl"><span class="bk">What you count each week</span><p>Of all booked consultations that week, the share who get a call or voice note the day before. Today: <b>0% (0 of 11)</b>. Target: <b>100% every week</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Show rate: of the women booked for a consultation that week, the share who turn up. Today: <b>50% (4 of 8)</b>. Target: <b>at least 50% every week</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>Of the women who miss their consultation, the share who rebook and then come in: not counted yet (first count the Monday after you start this step); after 2 weeks of counts, you set a target and bring it to the group call, where a GymGrow coach checks it.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If every booking gets a call and the show rate drops below 50% for 2 weeks, you check the notes for why women miss, bring them to the group call, and change how: book her sooner (within 3 days), add a morning-of voice note, or tell her exactly what happens at the consultation.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-3" data-n="3">
-<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Save members who ask to cancel, and send the member survey</span><span class="wk">Step 3 · week of Monday 7 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Part 1:</b> a short call that finds the real reason, and fixes it, keeps more members than a reply on WhatsApp.</p><p class="why"><b class="yel">Part 2:</b> asking every member what would make her leave shows us what to fix before more members go.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s3t0"><span>When a member asks to cancel, book a short call instead of replying on WhatsApp. Find the real reason and offer a fix for it: more accountability, workouts adapted to her, or an easier time to come in.</span></label></li><li><label><input type="checkbox" data-k="s3t1"><span>Before you offer anything with a price (a pause, a cheaper option), agree it with Lewis.</span></label></li><li><label><input type="checkbox" data-k="s3t2"><span>Write down every reason she gives, and what you offered.</span></label></li><li><label><input type="checkbox" data-k="s3t3"><span>First, make your member survey from the GymGrow template (in the platform). Bring it to the group call so a GymGrow coach can check it, then send it to every member.</span></label></li></ul>
-<p class="callfor"><b>Coaching calls for this step:</b> Tuesday 1pm sales call (Tue&nbsp;8&nbsp;Dec) and Wednesday 1pm Q&amp;A call (Wed&nbsp;9&nbsp;Dec). Bring your call script and call recordings or notes to the sales call, and your work from this step and your questions to the Q&amp;A call.</p>
-<p class="done"><b>Done when</b> Every cancellation request gets a call, and your survey has gone to every member.</p>
-<button type="button" class="mark" data-step="3">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Part 1, members who ask to cancel</span><p class="bs">A short call that finds the real reason, and fixes it, keeps more members than a reply on WhatsApp.</p><div class="bl"><span class="bk">What you count each week</span><p>Of all cancellation requests that week, the share who get a call. Today: <b>0% (cancellations come in on WhatsApp with no call)</b>. Target: <b>100% every week</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of the members who ask to cancel and get a call, the share who decide to stay. Today: <b>not counted yet (first count the Monday after you start this step)</b>. Target: <b>after 2 weeks of counts, you set a target and bring it to the group call, where a GymGrow coach checks it</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>Of the members who decided to stay, the share still members 30 days later. First answer 30 days after the first calls.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If every request gets a call and the share who stay hasn't gone up in 2 weeks, you read the reasons you wrote down, bring them to the group call, and change the fix you offer, or catch her earlier through the Monday check. Before you offer anything with a price, you agree it with Lewis.</p></div></div><div class="betcard"><span class="bn">Part 2, the member survey</span><p class="bs">Asking every member what would make her leave shows us what to fix before more members go.</p><div class="bl"><span class="bk">What you count each week</span><p>Of all members, the share who have been sent the survey. Today: <b>0 of 81</b>. Target: <b>81 of 81, within a week of a GymGrow coach checking it</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of all members, the share who answer the survey. Today: <b>0</b>. Target: <b>at least half (about 40 of 81) within 2 weeks of sending it</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>The 3 most common reasons members give for leaving, from the survey and the cancellation calls, written down.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If fewer than half answer after 2 weeks, or the answers don't show clear reasons, you change the survey questions (a GymGrow coach checks them on the group call), or ask on the Monday check calls instead.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-4" data-n="4">
-<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Move fully onto GrowHQ, and call the members who left in September and October</span><span class="wk">Step 4 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Part 1:</b> when attendance is marked in GrowHQ, members who stop coming are spotted in days, not weeks, so fewer slip away.</p><p class="why"><b class="yel">Part 2:</b> calling past members tells us why women leave, and some of them come back.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s4t0"><span>Move BootyBox fully onto GrowHQ: connect Stripe, add every membership and price, import every member and set up every small group, move every member's payments off GoCardless, and send members the message on how to book.</span></label></li><li><label><input type="checkbox" data-k="s4t1"><span>Ask every coach to mark attendance at every session. Turn on the at-risk alert, so the Monday check list comes from GrowHQ.</span></label></li><li><label><input type="checkbox" data-k="s4t2"><span>Turn on failed payment reminders, and name who chases each one within 48 hours.</span></label></li><li><label><input type="checkbox" data-k="s4t3"><span>Call the 17 members who left in September and October. Ask "What could we have done better?" and write down every answer. Record the calls or take notes.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Wednesday 1pm Q&amp;A call (Wed&nbsp;16&nbsp;Dec). Bring your work from this step and your questions.</p>
-<p class="done"><b>Done when</b> Every member, small group and payment is in GrowHQ, coaches mark attendance at every session, and every past member from September and October has had a call.</p>
-<button type="button" class="mark" data-step="4">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Part 1, attendance in GrowHQ</span><p class="bs">When attendance is marked in GrowHQ, members who stop coming are spotted in days, not weeks, so fewer slip away.</p><div class="bl"><span class="bk">What you count each week</span><p>Of all small group sessions that week, the share with attendance marked in GrowHQ. Today: <b>0% (small groups aren't in GrowHQ yet)</b>. Target: <b>100% every week</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Members who haven't trained in 7 days or more, counted from GrowHQ. Today: <b>not counted yet (first count the first Monday every session is marked)</b>. Target: <b>lower every week after that first count</b>.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If attendance is marked every session and the list of members not in for 7+ days doesn't get shorter in 2 weeks, you look at who is on it and why, bring it to the group call, and change who calls, how soon, or what she's offered to come back to.</p></div></div><div class="betcard"><span class="bn">Part 2, past members</span><p class="bs">Calling past members tells us why women leave, and some of them come back.</p><div class="bl"><span class="bk">What you count each week</span><p>Of the 17 members who left in September and October, the share you've called. Today: <b>0 of 17</b>. Target: <b>17 of 17 within 2 weeks of starting this step</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of the 17, how many rejoin. Today: <b>0</b>. Target: <b>no target: nobody can know this yet, so you count every one who rejoins</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>Of the 17, how many tell you why they left: all 17 reasons written down.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If no past members return, you use their answers to fix what made them leave, and bring those fixes to the group call.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-5" data-n="5">
-<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make the offer match everywhere, and call your old enquiries</span><span class="wk">Step 5 · week of Monday 21 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Part 1:</b> women who enquired before already know BootyBox, and a call offering a January start books some of them.</p><p class="why"><b class="yel">Part 2:</b> a sign-up that takes under 2 minutes on a phone means more women who start it finish it.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s5t0"><span>Change the website's "Book a free trial" button so it books a consultation for the same 28-day intro your ads offer.</span></label></li><li><label><input type="checkbox" data-k="s5t1"><span>Time a sign-up on your phone, and cut steps until it takes under 2 minutes.</span></label></li><li><label><input type="checkbox" data-k="s5t2"><span>Call the 82 enquiries who never booked, newest first, and offer each one a January start. Record the calls or take notes, and mark every outcome in Grow Sales.</span></label></li><li><label><input type="checkbox" data-k="s5t3"><span>Write down how pauses work today (who, why, how long), ready to agree a pause rule with Lewis. 4 members pause in December.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call. Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> The offer is the same on your website, ads and form, and every old enquiry has had at least 2 calls.</p>
-<button type="button" class="mark" data-step="5">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Part 1, old enquiries</span><p class="bs">Women who enquired before already know BootyBox, and a call offering a January start books some of them.</p><div class="bl"><span class="bk">What you count each week</span><p>Of the 82 old enquiries with no booking, the share called at least twice. Today: <b>0 of 82</b>. Target: <b>82 of 82 within 2 weeks of starting this step</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of the 82, how many book a consultation for a January start. Today: <b>0</b>. Target: <b>no target: nobody can know this yet, so you count every booking and bring the count to the group call</b>.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If, 2 weeks after the calls start, almost none of the old enquiries book, you listen to the calls, bring them to the group call, and change the offer wording, the time you call, or try a voice note first.</p></div></div><div class="betcard"><span class="bn">Part 2, sign-up</span><p class="bs">A sign-up that takes under 2 minutes on a phone means more women who start it finish it.</p><div class="bl"><span class="bk">What you count each week</span><p>Time it takes to sign up on a phone, from start to paid, timed once a week. Today: <b>not timed yet</b>. Target: <b>under 2 minutes</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Of the women who start a sign-up online that week, the share who finish it. Today: <b>not counted yet (first count the Monday after sign-up takes under 2 minutes)</b>. Target: <b>after 2 weeks of counts, you set a target and bring it to the group call, where a GymGrow coach checks it</b>.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If women still drop out of sign-up, you time it again on a phone and cut more steps.</p></div></div></div></details>
-</div></details>
-<details class="step" id="step-6" data-n="6">
-<summary><span class="num" aria-hidden="true"><i>6</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Keep calling over Christmas, fill January, and check how it went</span><span class="wk">Step 6 · week of Monday 28 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
-<div class="body">
-<p class="why"><b class="yel">Why this works:</b> keeping every call going over Christmas fills January, when the most women want to start.</p>
-<ul class="todo"><li><label><input type="checkbox" data-k="s6t0"><span>Keep calling every enquiry within one working day, and every booking the day before.</span></label></li><li><label><input type="checkbox" data-k="s6t1"><span>Keep running the Monday check: every Monday, list every member who missed a week of small groups (your coaches already tell you who missed). Call each one and book her next session there and then. Name one person who makes sure each member on the Monday list comes to her booked session. They call or voice note her the morning of the session, check she came, and message her afterwards to say well done.</span></label></li><li><label><input type="checkbox" data-k="s6t2"><span>Book as many January starts as you can before the New Year.</span></label></li><li><label><input type="checkbox" data-k="s6t3"><span>Check your lead to booking against the 30% we aim for.</span></label></li></ul>
-<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call. Bring your call script and call recordings or notes.</p>
-<p class="done"><b>Done when</b> For 2 weeks in a row, at least 30% of new enquiries booked a consultation and 95% got a call within one working day. Then the next stage opens.</p>
-<button type="button" class="mark" data-step="6">I've done this step</button>
-<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="betcard"><span class="bn">Why this works:</span><p class="bs">Keeping every call going over Christmas fills January, when the most women want to start.</p><div class="bl"><span class="bk">What you count each week</span><p>Of the working days over Christmas, the share where every enquiry call, day-before call and Monday check call was made. Today: <b>not counted yet</b>. Target: <b>100%, no break</b>.</p></div><div class="bl"><span class="bk">What it should change</span><p>Consultations booked that week for a January start. Today: <b>0</b>. Target: <b>at least 3 a week</b>.</p></div><div class="bl"><span class="bk">Also tracked</span><p>New members who start in January: 0 today, 11 by 31 January.</p></div><div class="bl"><span class="bk">If it hasn't changed in 2 weeks</span><p>If you're behind on January bookings by 28 December, you call the old enquiries and past members a second time, and check the recordings for why women aren't booking.</p></div></div></div></details>
-</div></details>
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: getting more new members.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: 10 new members</h3><div class="io"><b>What you do</b><ul><li>Every day: your setter calls everyone booked for tomorrow, then every new enquiry, then older enquiries and anyone who did not turn up.</li><li>Every day: keep pushing for the 10 new members. You hit 16 in November, so it can be done.</li><li>This month: put the end of year offer out to your existing members. 2 or 3 places to pay for 12 months up front for the price of 10.</li><li>This month: put your new ads live: two for over 50s, and one offer to train for the rest of the year and pay from January. Share them in your Slack channel for feedback, and keep sending new ones so the ads stay fresh.</li><li>Every Tuesday, 1pm: a member of your team who runs consultations comes to the sales call.</li><li>Every Thursday, 11am: you come to the Growth call.</li><li>Any time: if anything comes up, tell us straight away in Slack.</li><li>End of December: you and Lewis review the month together and agree what happens next (see &quot;What we agreed about payment&quot; below).</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: getting to 100</h3><div class="io"><b>What you do</b><ul><li>Every day: the setter&#x27;s calls carry on.</li><li>Each new member: get them through the 28 days, as you do now. Everyone who has finished it so far has stayed on.</li><li>Once: look at moving members&#x27; payments from GoCardless into GymGrow, using the GymGrow steps. Members don&#x27;t have to enter their card details again, and you can keep two accounts for your two businesses.</li><li>Your two coaches: confirm the full-time roles you offered them.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: a team that runs without you</h3><div class="io"><b>What you do</b><ul><li>Once: write down the jobs you hand over first, starting with what the full-time coaches take on.</li><li>Once you are at 100 members: test the higher price for new members, about 175 pounds a month.</li><li>Every week: the setter&#x27;s calls, the Tuesday sales call and the Thursday Growth call carry on.</li></ul></div></article></div>
+  <div class="deliver"><h3>What we agreed about payment</h3><p>Call on 3 December 2026.</p><ul class="plain"><li>You told us this is about cash flow, not about the service. You are happy with what we do.</li><li>You have a 30-day push in December to add 10 new members. 10 new members takes churn into account and gets you above 90.</li><li>If you hit 10 new members, you stay on your current plan, and we keep building from here, including the one-to-one coaching.</li><li>If you don&#x27;t, you can drop down to software only, or we talk again about a discount, so we keep working together on the coaching.</li><li>We have the conversation at the end of December, and we come to an agreement either way.</li><li>Whatever happens, you put the end of year up front offer out to your members.</li></ul></div>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>7. The message</p>
+  <h2>If every new enquiry gets a call straight away, you&#x27;ll add 10 new members in December and keep growing towards 100, so this is what we&#x27;re focused on: your setter calling every enquiry and every booking, fast.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>1pm. The sales call.</h3>
+    <p>A member of your team who runs consultations comes to this every week.</p>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  <div class="card"><p class="when">End of December</p><h3>End of December: your review with Lewis.</h3><p>We look at December&#x27;s new members and agree what happens next with your plan.</p></div>
+  <div class="shead">
+    <div>
+      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
+    </div>
+    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
   </div>
 </section>
-<section id="calls">
-  <h2>Your coaching calls</h2>
-  <p>We'll book you into these group calls every week. Each step above says which call to bring it to. All times are UK time.</p>
-  <div class="calls"><div class="card"><h3>Tuesday, 1pm · Sales call</h3><p>We practise your calls and consultations together: new enquiries, day-before calls, member calls and conversations before anyone leaves.</p><p class="for">For steps 1, 2, 3, 5 and 6. Next one: Tue&nbsp;1&nbsp;Dec.</p></div><div class="card"><h3>Wednesday, 1pm · Q&amp;A call</h3><p>Bring any question, and the work from your step (prices, P&amp;L, surveys, guides, posts) for a coach to check.</p><p class="for">For steps 3 and 4. Next one: Wed&nbsp;2&nbsp;Dec.</p></div><div class="card"><h3>Thursday, 11am · Growth call</h3><p>Our weekly coaching call for every gym: one topic to help you grow, and time for your questions.</p><p class="for">Every week, whatever step you're on. Next one: Thu&nbsp;3&nbsp;Dec.</p></div></div>
-</section>
-<section id="number">
-  <h2>The one number we check every Monday</h2>
-  <p><strong>How many new enquiries book a consultation.</strong> Grow Sales fills this in for you.</p>
-  <div class="big">30% <span>by 31 December</span></div>
-  <div class="bar"><i style="width:60%"></i></div>
-  <div class="ends"><span>Today: 18% (13 of 74)</span><span>Aim: 30%</span></div>
-  <p>If 95 in every 100 enquiries get a call within one working day and this hasn't gone up in 2 weeks, bring your call recordings or notes to a group call. We'll work out together what to change.</p>
-</section>
-<section id="monday">
-  <h2>Every Monday</h2>
-  <div class="card"><h3>You report to me every Monday</h3><ul><li>Enquiries, bookings, calls within a working day and day-before calls: Grow Sales fills these in for you, as long as every call and outcome is logged.</li><li>Monday check: how many members were on the list, how many were called, how many booked a session, and how many came in.</li><li>Your call recordings or notes from last week's enquiry calls.</li><li>Members who asked to cancel, the reason, and whether they stayed.</li></ul></div><div class="card"><h3>What I&#x27;ll do</h3><ul><li>Keep your ads running with my team.</li><li>Give you the steps in the platform, templates and group calls for every step of this plan. A GymGrow coach checks the work you bring to the group calls. You do the work in each step yourself.</li></ul></div><div class="card"><h3>Checked on the group calls</h3><ul><li>Bring your enquiry call recordings or notes, your member survey and your notes from cancellation calls to the group calls. A GymGrow coach checks them, and we practise the calls together.</li></ul></div>
-  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>Call every new enquiry within one working day, trying each one 2 or 3 times. <span>Your team, or the GymGrow setter if you choose option 2, every working day.</span></li><li>The Monday check: list every member who missed a week of small groups, call each one and book her next session during the call. <span>You or one named coach, every Monday.</span></li><li>Call or voice note each member booked on the Monday check the morning of her session, check she came, and message her afterwards. <span>The named person from step 1, every booked session.</span></li><li>Bring your call recordings or notes to the group call. <span>You, every week.</span></li><li>Call or voice note every booked consultation the day before, and call anyone who misses on the same day to rebook her. <span>Your team, every working day.</span></li><li>Mark the outcome of every consultation in Grow Sales: came, didn't come, joined. <span>Your team, within one working day of each consultation.</span></li><li>Book a short call with every member who asks to cancel, and write down her reason and what you offered. <span>You, every cancellation request.</span></li><li>Mark attendance at every small group in GrowHQ. <span>Every coach, every session.</span></li><li>Chase every failed payment. <span>The person you name in step 4, within 48 hours of each failed payment.</span></li></ul></details>
-</section>
-<section id="next">
-  <h2>After these 6 steps</h2>
-  <p>We make sure new members stay, your full-time coach starts before your baby arrives, and your team runs the daily sessions. That takes you to 100 by 31 May. I plan each of those in detail once the one before it is working.</p>
-  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
-</section>
+
 <footer class="foot">
-  <details class="fold"><summary>Where these numbers come from</summary><ol><li>GymGrow Grow Sales dashboard, 16 Oct to 15 Nov 2026, the same dates as Your next 6 months: 74 enquiries; lead to booking 18% (13 of 74); 20 reached by a person within 24 hours (27%); of the 59 a person reached, half waited 3.7 days or more; show rate 50% (4 of 8 consultations came); close rate 86% (6 of 7 who came in bought); intro to recurring 100% (1 of 1 who finished the 28-day intro went onto a monthly membership); 0 of 11 bookings called the day before. On 20 Nov, 82 enquiries were on the board with no booking.</li><li>Your answers on Slack, 18 Nov 2026: 81 members including 5 on the 28-day intro, leavers 10 in September, 7 in October, 0 so far in November, 4 pauses in December, full-time coach cost.</li><li>Your starting-numbers questionnaire, 12 Nov 2026, and our call that day: 3 in 4 women who come in join, 45 to 50 hours a week, £2,000 a month pay, about £450 a month on ads, 19 joined and 17 left in the last 3 months.</li><li>My calculations from 1 to 3: members leaving a month = 17 left in 3 months ÷ 3 ÷ 78 average members = 7.3%. Average fee about £116 across the 73 members on a monthly membership (questionnaire, questions 24 to 28). 2 members × £116 = £232 a month, against the £247 a month setter.</li><li>Targets I've set with you, using GymGrow's targets: lead to booking 30%, show rate 50%, close rate 50%, intro to recurring 75%. Where you're already at or above a target, the target is to hold it. Plan figures are targets, not forecasts.</li></ol></details>
-  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated 24 November 2026.</p>
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Our calls on 1 and 3 December 2026. Grow Sales, November 2026 and 1 to 7 December 2026. Your existing plan, updated 24 November 2026. Member figures here are from our calls, not GrowHQ. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026, updated after our calls on 1 and 3 December 2026.</p>
 </footer>
 </main>
 <script>
 (function(){
-  var KEY='gg-plan-bootybox-57b531', st={};
-  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
-  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
-  var steps=[].slice.call(document.querySelectorAll('.step'));
-  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
-    cb.checked=!!st[cb.dataset.k];
-    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
-  });
-  function render(openNow){
-    var done=0, now=null;
-    steps.forEach(function(s){
-      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
-      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
-      if(d) done++; else if(!now) now=s;
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
     });
-    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
-    document.getElementById('pcount').textContent=done+' of '+steps.length;
-    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
-    return now;
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
   }
-  steps.forEach(function(s){
-    s.querySelector('.mark').addEventListener('click',function(){
-      var k='done'+s.dataset.n; st[k]=!st[k]; save();
-      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
-      else render(false);
-    });
-  });
-  var first=render(false);
-  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  mark();
 })();
 </script>
-</div>
-<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
-<script id="gg-tabs-script">
-(function(){
-  var SRC="/plans/bootybox-57b531/report/full.html", PLAN_PATH="/plans/bootybox-57b531/";
-  var T_PLAN="BootyBox: Your next 6 weeks", T_REP="BootyBox: Your next 6 months";
-  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
-  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
-  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
-  function toAnchor(id){
-    if(!id) return;
-    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
-      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
-      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
-    }catch(e){}
-  }
-  function wire(){
-    var d=fr.contentDocument; if(!d) return;
-    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
-      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
-      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
-      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
-        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
-      } else if(!a.target) a.target='_top';
-    });
-    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
-    d.addEventListener('toggle',size,true);
-  }
-  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
-  window.addEventListener('resize',size);
-  function route(first){
-    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
-    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
-    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
-    document.title=isRep?T_REP:T_PLAN;
-    if(isRep){
-      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
-      var id=h.indexOf('report/')===0?h.slice(7):'';
-      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
-    } else if(h && h!=='plan'){
-      var el=document.getElementById(h); if(el) el.scrollIntoView();
-    } else if(!first) window.scrollTo(0,0);
-  }
-  window.addEventListener('hashchange',function(){ route(false); });
-  route(true);
-})();
-</script>
+
 </body></html>

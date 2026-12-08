@@ -1,0 +1,340 @@
+<!doctype html><html lang="en"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Coast Functional Fitness: Your next 6 weeks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>:root{
+  --bg:#121417; --card:#1B1D21; --card2:#22252A; --line:#2E3238; --fg:#F4F5F6; --body:#C3C8CF; --muted:#8B919B;
+  --yel:#F4F262; --grn:#74ED94;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:18px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:680px;margin:0 auto;padding:56px 0 96px;display:flex;flex-direction:column;gap:88px}
+h1,h2,h3,h4{color:var(--fg);margin:0;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,7vw,52px);font-weight:800;letter-spacing:-.025em}
+h1 em{font-style:normal;color:var(--yel)}
+h2{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:-.02em}
+h4{font-size:16px;font-weight:700;margin-top:8px}
+p{margin:0}
+strong,b{color:var(--fg);font-weight:600}
+a{color:var(--yel)}
+section{display:flex;flex-direction:column;gap:20px}
+.sub{font-size:20px;color:var(--body);max-width:56ch}
+
+/* hero */
+.hero{display:flex;flex-direction:column;gap:24px}
+.progress{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--yel);border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.progress p{font-size:15px;color:var(--muted)}
+.progress p b{color:var(--fg)}
+
+/* choice */
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.opt h3{font-size:20px;font-weight:700}
+.opt p{font-size:16px}
+.opt .cost{color:var(--yel);font-weight:600;margin-top:auto}
+@media (max-width:620px){.choice{grid-template-columns:1fr}}
+
+/* steps */
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:18px;transition:border-color .2s}
+.step>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:16px;padding:18px 20px}
+.step>summary::-webkit-details-marker{display:none}
+.num{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;color:var(--fg);font-weight:700;font-size:17px}
+.num i{font-style:normal}
+.st{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tt{color:var(--fg);font-weight:600;font-size:18px;line-height:1.3}
+.wk{font-size:14px;color:var(--muted)}
+.now-tag{display:none;font-size:14px;font-weight:700;color:var(--yel)}
+.chev{flex:none;width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.step[open]>summary .chev{transform:rotate(-135deg);margin:4px 4px 0 0}
+.step.now{border-color:var(--yel)}
+.step.now .now-tag{display:block}
+.step.now .num{border-color:var(--yel);color:var(--yel)}
+.step.done .num{background:var(--grn);border-color:var(--grn);color:var(--bg)}
+.step.done .num i{display:none}
+.step.done .num::after{content:"";width:12px;height:7px;border-left:3px solid var(--bg);border-bottom:3px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px)}
+.step.done .tt{color:var(--body)}
+.body{padding:0 20px 22px 76px;display:flex;flex-direction:column;gap:18px}
+@media (max-width:520px){.body{padding:0 18px 20px}}
+.why{color:var(--body)}
+.todo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.todo label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;cursor:pointer;color:var(--fg)}
+.todo input{appearance:none;-webkit-appearance:none;flex:none;width:24px;height:24px;margin:1px 0 0;border:2px solid var(--muted);border-radius:7px;display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+.todo input::after{content:"";width:10px;height:5px;border-left:2.5px solid var(--bg);border-bottom:2.5px solid var(--bg);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.todo input:checked{background:var(--yel);border-color:var(--yel)}
+.todo input:checked::after{opacity:1}
+.todo input:checked+span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.todo input:focus-visible,.mark:focus-visible,summary:focus-visible{outline:2px solid var(--yel);outline-offset:3px}
+.done{background:var(--card2);border-radius:12px;padding:14px 16px;font-size:16px}
+.done b{display:block;color:var(--yel);margin-bottom:2px}
+.mark{align-self:flex-start;font:inherit;font-weight:700;font-size:16px;background:var(--yel);color:var(--bg);border:0;border-radius:14px;padding:13px 20px;cursor:pointer}
+.step.done .mark{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.how{border-top:1px solid var(--line);padding-top:14px}
+.how>summary{cursor:pointer;color:var(--muted);font-size:16px;font-weight:600}
+.how dl{margin:12px 0 0;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.how dt{color:var(--fg);font-weight:600}
+.how dd{margin:2px 0 0}
+
+/* monday number */
+.big{display:flex;align-items:baseline;gap:16px;color:var(--fg);font-weight:800;font-size:clamp(56px,14vw,88px);letter-spacing:-.04em;line-height:1}
+.big span{color:var(--muted);font-size:.5em;font-weight:600}
+.big em{font-style:normal;color:var(--yel)}
+.ends{display:flex;justify-content:space-between;font-size:15px;color:var(--muted);margin-top:-8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:18px;font-weight:700}
+.card ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+
+/* road */
+.road{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);position:relative}
+.road::before{content:"";position:absolute;left:12.5%;right:12.5%;top:13px;height:2px;background:var(--line)}
+.road li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;position:relative}
+.road li::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--muted);margin:6px 0}
+.road li.on::before{background:var(--yel);border-color:var(--yel)}
+.road b{font-size:clamp(26px,6vw,34px);font-weight:800;color:var(--fg);line-height:1}
+.road li.on b{color:var(--yel)}
+.road li.first::before{border-color:var(--yel)}
+.road{margin:8px 0}
+.road span{font-size:14px;color:var(--muted);line-height:1.3;max-width:13ch}
+
+/* folds */
+.fold>summary{cursor:pointer;color:var(--fg);font-weight:600}
+.fold ol,.fold ul{margin:12px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--muted)}
+.foot{font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:14px;border-top:1px solid var(--line);padding-top:28px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.stage{font-size:15px;font-weight:700;color:var(--muted);margin:18px 0 2px 4px;letter-spacing:.01em}
+.steps>.stage:first-child{margin-top:0}
+.pause{background:transparent;border:1px dashed var(--line);border-radius:18px;padding:16px 20px;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.pause b{color:var(--fg)} .pause span{color:var(--muted);font-size:14px} .pause ul{margin:4px 0 0;padding-left:20px}
+.howin{margin-top:12px;display:flex;flex-direction:column;gap:12px;font-size:16px}
+.howin *{font-size:inherit!important}
+.howin div,.howin p,.howin span{display:block;margin:0}
+.howin .bn,.howin .bk,.howin b,.howin strong,.howin .label{color:var(--fg);font-weight:600;font-family:var(--font);text-transform:none;letter-spacing:0}
+.howin .betcard,.howin .wbet,.howin .bet{display:flex;flex-direction:column;gap:10px}
+.howin details summary{color:var(--muted);cursor:pointer}
+.why b{color:var(--fg)}
+.card ul,.card ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.card p{margin:0}
+.fold li span{color:var(--muted)}
+
+.big.long{font-size:clamp(40px,10vw,60px);flex-wrap:wrap;gap:4px 14px}
+.big.long span{font-size:.55em}
+.callfor{font-size:16px;border-left:3px solid var(--yel);padding:2px 0 2px 14px}
+.callfor b{color:var(--fg)}
+.calls{display:flex;flex-direction:column;gap:12px}
+.calls .card p{font-size:16px}
+.calls .for{color:var(--muted);font-size:15px}
+</style>
+<style id="gg-tabs-style">
+.gg-tabs{display:flex;gap:8px;max-width:1100px;margin:0 auto;padding:16px 16px 0;font-family:Inter,system-ui,-apple-system,sans-serif;flex-wrap:wrap}
+.gg-tab{flex:0 1 auto;padding:12px 20px;border-radius:999px;border:1px solid #2E3238;background:#1B1D21;color:#E8E8E8;font-weight:600;font-size:16px;text-decoration:none;line-height:1.2}
+.gg-tab[aria-selected="true"]{background:#F4F262;border-color:#F4F262;color:#121417}
+.gg-tab:focus-visible{outline:2px solid #F4F262;outline-offset:2px}
+#gg-report-frame{display:block;width:100%;border:0;min-height:100vh;background:#121417}
+@media (max-width:480px){.gg-tab{flex:1 1 0;text-align:center;padding:12px 6px;font-size:14px;white-space:nowrap}}
+</style>
+<style>
+.calls .card h3{font-size:18px}
+</style>
+</head><body>
+<nav class="gg-tabs" role="tablist" aria-label="Your plan">
+<a class="gg-tab" role="tab" data-tab="plan" href="#plan">Your next 6 weeks</a>
+<a class="gg-tab" role="tab" data-tab="report" href="#report">Your next 6 months</a>
+</nav>
+<div id="gg-plan">
+<main class="wrap">
+<header class="hero">
+  <h1>Kevin, your plan to <em>140 members</em> by 31 May</h1>
+  <p class="sub">On our kick-off call on 30 November we agreed to aim higher: about 10 more members a month, 140 by the end of May, with classes still capped at 12. Your first 20 new members, by the end of January, take a lot of the money stress away. It's also the road to running Coast remotely, so you can live somewhere warm and travel.</p>
+  <ol class="road"><li class=""><b>82</b><span>members today</span></li><li class="first"><b>98</b><span>by 31 Jan, your first 20 new members</span></li><li class="on"><b>140</b><span>by 31 May, your 6-month goal</span></li></ol>
+  <p>Your members stay about 2.5 years, and nearly everyone you meet in person joins. Your ads have brought 33 leads since 30 October at £9.43 each, which is an excellent price, but none has booked a consultation yet. The first reason is the ads themselves: they don't follow the Ads Checklist yet, so they aren't performing. They open with an introduction instead of a problem, with no headline on screen and no captions. Grow Sales also shows no calls, 13 leads with no call or message from a person, and 26 marked "not interested", 9 of them with no contact from a person logged first. If you call from your own phone, those calls don't show, so from now on make them from Grow Sales. So this week is all about your ads. Then a person speaks to every lead within one working day, a call that books them in, a call before every booking, and two options at every consultation: your £69 membership or a £247 monthly PT package. Then your Instagram. Do one step at a time, roughly one a week, and tick things off as you go. Each step starts when the one before is running, so you can't fall behind.</p>
+  <div class="progress" aria-live="polite"><div class="bar"><i id="pbar"></i></div><p><b id="pcount">0 of 5</b> steps done</p></div>
+</header>
+<section id="working">
+  <h2>What's already working</h2>
+  <div class="card"><ul><li>Members stay about 2.5 years. Only 5 left in the last 3 months, and every member who wants to cancel speaks to a coach first.</li><li>The people you meet nearly all join: last month 2 of 2, and everyone on your £99 intro programme in the last 3 months went onto a membership.</li><li>Your 6am class is usually full, and 5:30pm has 8 to 12.</li><li>You post every day, mostly showing your members, and you message quiet members yourself.</li><li>Your ads find people at an excellent price: 33 leads at £9.43 each. Last week a man who saw your ad came in and signed up for PT twice a week.</li></ul></div>
+  <p>So the gap isn't your coaching or your members. It's your ads, and the step between a lead and your intro chat. That's where your first 5 steps go.</p>
+</section>
+<section id="steps">
+  <h2>Your 5 steps</h2>
+  <p>Tap a step to see what to do. When you've done it, tap "I've done this step" and the next one opens.</p>
+  <div class="steps">
+<h3 class="stage">Bring in the right people</h3>
+<details class="step" id="step-1" data-n="1" open>
+<summary><span class="num" aria-hidden="true"><i>1</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Make your ads follow the Ads Checklist</span><span class="wk">Step 1 · week of Monday 30 Nov</span></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="body">
+<p class="why">Your ads find people cheaply, at £9.43 a lead, but 0 of 33 have booked. The videos don't follow the Ads Checklist yet: they open with you introducing yourself ("it's Kevin here at Coast") instead of a problem, there's no headline on screen and there are no captions. The text under each video says who and where ("Train with Coast in South Ayrshire"), with no problem and no offer. Each audience also needs at least 5 ads live: your men's ads have 4, and your women's ads have none live.</p>
+<ul class="todo"><li><label><input type="checkbox" data-k="x1t8"><span>Watch the ads training and the example ads in the GymGrow course in the software, so you can see the difference between your ads and the ones we want.</span></label></li><li><label><input type="checkbox" data-k="x1t0"><span>Open the Ads Checklist in the platform and check your 4 live ads against it. Note which points each one misses.</span></label></li><li><label><input type="checkbox" data-k="x1t1"><span>Fill in the "why our members joined" step in the platform for your last 10 joiners: who they are, why they joined, and "so what?" five times until you reach the feeling.</span></label></li><li><label><input type="checkbox" data-k="x1t2"><span>Write at least 5 scripts from those notes with the script template. Each one starts on a real member's problem in the first second, with no introduction.</span></label></li><li><label><input type="checkbox" data-k="x1t3"><span>Put a headline on screen from the first frame of every video: who it's for, plus the problem or the offer. Turn captions on.</span></label></li><li><label><input type="checkbox" data-k="x1t4"><span>Write at least 2 of the scripts for women, so your women's ads can come back on.</span></label></li><li><label><input type="checkbox" data-k="x1t5"><span>Use the end-of-year offer I gave you on 24 November in every script: sign up for January, get the rest of the year free. No price in the ad.</span></label></li><li><label><input type="checkbox" data-k="x1t6"><span>Bring your scripts to the ads call. Film each one once it's signed off, and post it in your Slack channel. Switch off any old ad once a new one replaces it.</span></label></li><li><label><input type="checkbox" data-k="x1t7"><span>Pick a monthly filming day, so new ads are always ready.</span></label></li></ul>
+<p class="callfor"><b>Coaching call for this step:</b> Monday 2pm ads call: today (Mon&nbsp;30&nbsp;Nov), then Mon&nbsp;7&nbsp;Dec. Bring your joiner notes and your scripts.</p>
+<p class="done"><b>Done when</b> At least 5 ads are live for men and 5 for women, every one meets the Ads Checklist, and your monthly filming day is set.</p>
+<button type="button" class="mark" data-step="1">I've done this step</button>
+<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>An ad that opens on a problem someone feels, with a headline and captions, stops the right person even with the sound off. They arrive ready to talk about it on the call, so more of them book.</div><div><b>What you count each week:</b>Ads live that meet the Ads Checklist, in each audience. Today: 0 (4 live for men, 0 for women). Target: 5 for men and 5 for women.</div><div><b>What it should change:</b><strong>Lead to booking</strong> (the share of new leads who book a consultation) on leads from the new ads. Today: 0% (0 of 33). Target: 30% or more.</div><div><b>If it hasn't changed in 2 weeks:</b>Bring the results to the Monday ads call and we change the angle.</div></div></div></details>
+</div></details>
+<h3 class="stage">Turn your leads into bookings</h3>
+<details class="step" id="step-2" data-n="2">
+<summary><span class="num" aria-hidden="true"><i>2</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Speak to every lead within one working day</span><span class="wk">Step 2 · week of Monday 7 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="body">
+<p class="why">8 of your 33 leads heard from a person within a day. 13 have no call or message from a person logged at all, and no calls are logged in Grow Sales. 6 leads are still open with no booking. You wrote that you spend about 2 hours a week on sales, so this step gives those hours set times.</p>
+<ul class="todo"><li><label><input type="checkbox" data-k="x2t0"><span>Call your 6 open leads today, newest first. If they don't answer, call again straight away, then send a message from Grow Sales.</span></label></li><li><label><input type="checkbox" data-k="x2t1"><span>From now on, call every new lead the day they come in, and the next working day at the latest. Keep the automatic text: the call comes after it, not instead of it.</span></label></li><li><label><input type="checkbox" data-k="x2t2"><span>Try each lead 2 or 3 times before you stop, on different days.</span></label></li><li><label><input type="checkbox" data-k="x2t5"><span>Make every call and message from Grow Sales, not your own phone, so it counts.</span></label></li><li><label><input type="checkbox" data-k="x2t3"><span>Pick the times you'll call each day around your coaching, and put them in your diary.</span></label></li></ul>
+<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;8&nbsp;Dec). Bring what your leads said when you called.</p>
+<p class="done"><b>Done when</b> 95% of new leads get a logged call within one working day, 2 weeks in a row.</p>
+<button type="button" class="mark" data-step="2">I've done this step</button>
+<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>People ask about a gym when they're motivated, and go cold fast. A call the same day books far more of them than a text alone.</div><div><b>What you count each week:</b>Share of the week's new leads who got a call or message from a person within one working day, from Grow Sales. Today: 24% (8 of 33). Target: all of them, every week.</div><div><b>What it should change:</b><strong>Lead to booking</strong> (the share of new leads who book a consultation). Today: 0% (0 of 33). Target: 30% by Sun 10 Jan.</div><div><b>If it hasn't changed in 2 weeks:</b>Write down why people say no on the phone and bring it to the Tuesday sales call. We'll change what you say.</div></div></div></details>
+</div></details>
+<details class="step" id="step-3" data-n="3">
+<summary><span class="num" aria-hidden="true"><i>3</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Give your closed leads another chance</span><span class="wk">Step 3 · week of Monday 14 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="body">
+<p class="why">26 of your 33 leads are marked "not interested", most of them in two batches on 18 and 25 November, and none has a reason noted. Many just had bad timing, and you've already paid for them.</p>
+<ul class="todo"><li><label><input type="checkbox" data-k="x3t0"><span>Open your reactivation sequence in Grow Sales, read every message, and change anything that doesn't sound like Coast.</span></label></li><li><label><input type="checkbox" data-k="x3t1"><span>Add all 26 closed leads to it.</span></label></li><li><label><input type="checkbox" data-k="x3t2"><span>Call the 9 who have no contact from a person logged.</span></label></li><li><label><input type="checkbox" data-k="x3t3"><span>From now on, only mark a lead "not interested" when they've told you so, or after 3 tries on different days, and add a note with the reason in their words.</span></label></li></ul>
+<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;15&nbsp;Dec). Bring the reasons people gave you.</p>
+<p class="done"><b>Done when</b> The sequence is on with all 26 in it, and every lead closed that week has a reason noted, 2 weeks in a row.</p>
+<button type="button" class="mark" data-step="3">I've done this step</button>
+<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>People who've already asked about Coast know your name. A short, personal message often catches them at a better time. The reasons people give tell us what to fix in your ads and your calls.</div><div><b>What you count each week:</b>Share of leads closed that week with a reason noted. Today: 0 of 26. Target: all of them.</div><div><b>What it should change:</b>Intro chats booked from closed leads. Today: 0. Target: at least 2 of the 26 by Sun 27 Dec.</div><div><b>If it hasn't changed in 2 weeks:</b>Bring the reasons to the Tuesday sales call, and we decide together what to change.</div></div></div></details>
+</div></details>
+<details class="step" id="step-4" data-n="4">
+<summary><span class="num" aria-hidden="true"><i>4</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Book consultations, call before each one, and offer two options</span><span class="wk">Step 4 · week of Monday 21 Dec</span></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="body">
+<p class="why">Your 15-minute intro chat already works: last month 2 of 2 people joined, and everyone on your £99 intro programme in the last 3 months went onto a membership. No lead has reached that chat yet (0 of 33). This step gets them there, within 3 days of the call. Last week you matched a man from your ads to PT instead of classes. A £247 monthly package makes that an easy choice every time, and your £69 price stays as it is.</p>
+<ul class="todo"><li><label><input type="checkbox" data-k="x4t0"><span>Write your booking call from the sales step and script template in the platform, in your own words, and bring it to the Tuesday sales call.</span></label></li><li><label><input type="checkbox" data-k="x4t4"><span>Read your two message sequences in Grow Sales (one gets leads to book, one gets booked people to turn up) and change anything that doesn't sound like you.</span></label></li><li><label><input type="checkbox" data-k="x4t1"><span>On every call, offer two times for your intro chat in the next 3 days, and book it in Grow Sales while you're on the phone.</span></label></li><li><label><input type="checkbox" data-k="x4t2"><span>Call everyone the day before their consultation, and the same day if they miss it.</span></label></li><li><label><input type="checkbox" data-k="x4t5"><span>Set up your £247 monthly PT package: 2 PT sessions a week, with you holding them to turning up. Sell it as a monthly membership, not a 10-pack.</span></label></li><li><label><input type="checkbox" data-k="x4t6"><span>Print both options, or put them on one page: the £247 PT package and the £69 group membership. At the end of every consultation, ask which one they'd like.</span></label></li><li><label><input type="checkbox" data-k="x4t3"><span>After every consultation, mark the outcome in Grow Sales: came, didn't come, signed up or not, and which option.</span></label></li></ul>
+<p class="callfor"><b>Coaching call for this step:</b> Tuesday 1pm sales call (Tue&nbsp;22&nbsp;Dec). Bring your booking call written out, and your two options.</p>
+<p class="done"><b>Done when</b> Lead to booking reaches 30%, every booking had a call the day before, and every consultation ends with the two options.</p>
+<button type="button" class="mark" data-step="4">I've done this step</button>
+<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>A short, practised call with two set times books more people than an open "when suits you?". A call the day before gets more of them through the door.</div><div><b>What you count each week:</b>Share of the week's bookings that got a call the day before, from Grow Sales. Today: no bookings yet. Target: all of them.</div><div><b>What it should change:</b><strong>Lead to booking</strong>: 0% (0 of 33) today, 30% by Sun 10 Jan. <strong>Show rate</strong> (the share of booked consultations where the person turns up): not counted yet, target 50% or more.</div><div><b>If it hasn't changed in 2 weeks:</b>Record a few calls, bring them to the Tuesday sales call, and we'll work on the words with you.</div></div></div></details>
+</div></details>
+<h3 class="stage">Show people what Coast is like</h3>
+<details class="step" id="step-5" data-n="5">
+<summary><span class="num" aria-hidden="true"><i>5</i></span><span class="st"><span class="now-tag">Do this now</span><span class="tt">Show people training on your Instagram</span><span class="wk">Step 5 · week of Monday 4 Jan</span></span><span class="chev" aria-hidden="true"></span></summary>
+<div class="body">
+<p class="why">You post every day, mostly showing your members, and you have a plan for each day. That's a real strength. Friday in your plan is a sales and membership post. Most people check your Instagram before they book, and selling is the ads' job. One post a week can help people who are nearly ready to start, without selling.</p>
+<ul class="todo"><li><label><input type="checkbox" data-k="x5t0"><span>Keep posting every day, and keep showing your members.</span></label></li><li><label><input type="checkbox" data-k="x5t1"><span>Turn your Friday sales post into a "how to start" post: answer an "is it for me?" worry, share a member's story (who they were, what they struggled with, what training is like now) or show what a first intro chat looks like. Use your joiner notes from step 1, with the member's OK.</span></label></li><li><label><input type="checkbox" data-k="x5t2"><span>Leave the selling out of every post. No "DM us to book". These posts build trust, show your values and make people curious to come in.</span></label></li></ul>
+<p class="callfor"><b>Coaching call for this step:</b> Monday 2pm ads and marketing call (Mon&nbsp;4&nbsp;Jan). Bring your last 2 weeks of posts.</p>
+<p class="done"><b>Done when</b> 2 weeks in a row with no sales posts, and a "how to start" post every Friday.</p>
+<button type="button" class="mark" data-step="5">I've done this step</button>
+<details class="how"><summary>How we'll know it's working</summary><div class="howin"><div class="wbet"><div><b>Why this works:</b>People join people. Seeing someone like them training at Coast makes the consultation feel easy to book.</div><div><b>What you count each week:</b>Posts that sell, out of the week's 7. Today: 1 of 7 (Friday). Target: 0 of 7, every week.</div><div><b>What it should change:</b>Lead to booking, alongside steps 1 to 4.</div><div><b>If it hasn't changed in 2 weeks:</b>Bring your posts to the Monday call and we'll look at them with you.</div></div></div></details>
+</div></details>
+  </div>
+</section>
+<section id="calls">
+  <h2>Your coaching calls</h2>
+  <p>You're booked into two group calls every week, at the same times, as we agreed on our kick-off call. Please put them in your diary. All times are UK time. If you can't make one, the recording is shared, and you can post your work in your Slack channel instead.</p>
+  <div class="calls"><div class="card"><h3>Monday, 2pm · Ads and marketing call</h3><p>Your scripts, your videos, your ad results and your posts, checked with you.</p><p class="for">For steps 1 and 5. Next one: today, Mon&nbsp;30&nbsp;Nov.</p></div><div class="card"><h3>Tuesday, 1pm · Sales call</h3><p>We practise your calls and consultations together: new leads, booking calls, the sales script and your two options.</p><p class="for">For steps 2, 3 and 4. Next one: Tue&nbsp;1&nbsp;Dec.</p></div></div>
+  <p>There are group calls every other weekday too: Wednesday 1pm Q&amp;A, Thursday 11am growth call and Friday 2pm ads. Join any of them when you have a question.</p>
+</section>
+<section id="number">
+  <h2>The one number we check every Monday</h2>
+  <p><strong>The share of new leads who hear from a person within one working day.</strong> Grow Sales fills it in by itself, as long as every call and message goes through it.</p>
+  <div class="big">24% <span>→</span> <em>100%</em></div>
+  <div class="bar"><i style="width:24%"></i></div>
+  <div class="ends"><span>Today: 8 of 33</span><span>Aim: every lead</span></div>
+  <p>New members only come from leads who get a call. If every lead is being called and lead to booking hasn't moved in 2 weeks, bring your call notes to the Tuesday sales call, and we'll change how.</p>
+</section>
+<section id="monday">
+  <h2>Every Monday</h2>
+  <div class="card"><h3>You report every Monday</h3><ul><li>Grow Sales fills these in by itself: new leads, lead to booking, show rate, close rate, and how fast each lead heard from a person.</li><li>Your part is making every call and message from Grow Sales, and marking every outcome.</li><li>From step 1: ads live that meet the Ads Checklist, for men and for women.</li><li>From step 3: reasons noted for every lead you close, and intro chats booked from closed leads.</li><li>From step 4: which option each new member chose, £247 PT or £69 group.</li><li>From step 5: posts that sell (aim: none).</li></ul></div>
+  <div class="card"><h3>What I'll do</h3><ul><li>Check your Monday numbers every week. If one hasn't moved in 2 weeks, you'll hear about it in your Slack channel, so we can change how you're doing it.</li><li>Sign off your scripts and ads on the ads calls, with the exact changes needed, so you know what to film.</li></ul></div>
+  <details class="fold"><summary>Habits that keep going after each step</summary><ul><li>A call or message from a person to every new lead within one working day, from Grow Sales. <span>You, every day.</span></li><li>3 tries on different days before a lead is closed, with the reason noted. <span>You, every time.</span></li><li>Your reactivation sequence, sent to closed leads. <span>Grow Sales, every 3 months.</span></li><li>A call the day before every consultation, and the same day to anyone who misses. <span>You, every time.</span></li><li>Every consultation outcome marked. <span>You, every time.</span></li><li>Two options at the end of every consultation: £247 PT or £69 group. <span>You, every time.</span></li><li>The Monday 2pm and Tuesday 1pm calls. <span>You, every week.</span></li><li>New scripts from your joiner notes, checked against the Ads Checklist and signed off on the ads call. <span>You, every 2 to 3 weeks.</span></li><li>Daily posts that show your members, with no selling, and a "how to start" post on Fridays. <span>You, every day.</span></li></ul></details>
+  <!-- PLATFORM ROUTINES LINE: remove the hidden attribute once Routines is live for clients -->
+  <p class="src" hidden>Every habit above is added to your Routines in the platform, so it's tracked for you each week.</p>
+</section>
+<section id="next">
+  <h2>After these 5 steps</h2>
+  <p>Your ads follow the checklist, your leads are booking in and turning up, and you're on the way to 98 members, your first 20 new members, by the end of January. Each stage after that is planned in detail once the one before is passed.</p>
+  <details class="fold"><summary>Stage 2: Free up your time, and see your profit</summary><ul><li><b>Why:</b> you work 50 to 60+ hours a week, and only 10 to 15 are coaching: about 15 to 20+ are maintenance, 6 cleaning and 10 admin. Your big goal is to run Coast remotely, and you'd hand over coaching first. One of your coaches is your partner, and her hours shouldn't go up either. You don't do a monthly P&amp;L yet, so profit is a guess (about £1,479 a month after your £1,500 pay, from your answers). You'll also send your members a short survey.</li><li><b>Number I'll watch:</b> your hours a week in the business, checked every Monday.</li><li><b>Builds on:</b> new members from steps 1 to 5, which pay for help.</li></ul></details>
+  <details class="fold"><summary>Stage 3: Grow through your members</summary><ul><li><b>Why:</b> 58 more members need room, and classes stay capped at 12. Your 7am class has 3 to 5 people and 9:30am has 5 to 8, so new members go there first, then you add classes, run by a coach other than you or your partner. 5 of your 82 members have a written goal, a natural point to offer your PT package. You have no local partnerships, and booking on your website takes minutes.</li><li><b>Number I'll watch:</b> members asked to bring a friend each week, at least 4 (5% of members).</li><li><b>Builds on:</b> the time you freed up in Stage 2.</li></ul></details>
+  <details class="fold"><summary>Stage 4: Lock it in, and set your next goal</summary><ul><li><b>Why:</b> every routine from stages 1 to 3 keeps running without being reminded.</li><li><b>Number I'll watch:</b> every number from stages 1 to 3 holding, and 140 members by 31 May.</li><li><b>Builds on:</b> everything before it, holding 140 members and running Coast remotely.</li></ul></details>
+  <p><a href="#report">See your full 6 months, and why each step is in your plan</a></p>
+</section>
+<footer class="foot">
+  <details class="fold"><summary>Where these numbers come from</summary><ol><li>Grow Sales, Coast Functional Fitness, 30 Oct to 30 Nov 2026: 33 new leads, 0 booked; every lead got the automatic text within about a minute; 20 heard from a person, 8 of them within a day, middle wait about 35 hours; 13 with no contact from a person logged; 0 calls and 35 messages logged; 26 marked "not interested", 9 of them with no contact from a person; 6 open leads with no booking on 30 Nov.</li><li>Meta ads through GymGrow, 30 Oct to 30 Nov 2026: £311.31 spent, 33 leads at £9.43 each; "Men · Coach portrait" brought 22 at £8.16; the two women's ads brought 10 and are switched off.</li><li>Your ad videos, watched 30 Nov 2026: they open with an introduction, with no headline on screen and no captions, checked against the GymGrow Ads Checklist.</li><li>Instagram @coastfunctionalfitness, checked 30 Nov 2026: 1,374 followers; 12 posts from 17 to 29 Nov.</li><li>Your starting-numbers answers, 25 Nov 2026: 82 members on Unlimited at £69; 10 joined and 5 left in the last 3 months; your goals (run Coast remotely, with less stress about money); 2 of 2 joined last month; all intro members went onto a membership; your daily posting plan with a Friday sales post.</li><li>Our kick-off call, 30 Nov 2026: goal of about 10 more members a month and 140 by 31 May; £69 stays; a £247 monthly PT package (2 sessions a week); last week's PT sign-up from your ads; Monday 2pm and Tuesday 1pm calls every week.</li><li>Members, worked out: 82 today; 8, 12, 12, 12, 13 and 13 joining from December to May; 2 leaving a month; 98 by 31 Jan, 140 by 31 May. What that needs from your ads is in your report.</li></ol></details>
+  <p>Plan figures are targets, not forecasts. Prepared by Lewis Clare, GymGrow. Updated after our kick-off call, 30 November 2026.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var KEY='gg-plan-coast-70a44f', st={};
+  try{ st=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ st={}; }
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(st)); }catch(e){} }
+  var steps=[].slice.call(document.querySelectorAll('.step'));
+  [].slice.call(document.querySelectorAll('.todo input')).forEach(function(cb){
+    cb.checked=!!st[cb.dataset.k];
+    cb.addEventListener('change',function(){ st[cb.dataset.k]=cb.checked; save(); });
+  });
+  function render(openNow){
+    var done=0, now=null;
+    steps.forEach(function(s){
+      var d=!!st['done'+s.dataset.n]; s.classList.toggle('done',d); s.classList.remove('now');
+      s.querySelector('.mark').textContent=d?'Mark as not done':"I've done this step";
+      if(d) done++; else if(!now) now=s;
+    });
+    if(now){ now.classList.add('now'); if(openNow) now.open=true; }
+    document.getElementById('pcount').textContent=done+' of '+steps.length;
+    document.getElementById('pbar').style.width=(done/steps.length*100)+'%';
+    return now;
+  }
+  steps.forEach(function(s){
+    s.querySelector('.mark').addEventListener('click',function(){
+      var k='done'+s.dataset.n; st[k]=!st[k]; save();
+      if(st[k]){ s.open=false; var n=render(true); if(n) setTimeout(function(){ n.scrollIntoView({behavior:'smooth',block:'start'}); },60); }
+      else render(false);
+    });
+  });
+  var first=render(false);
+  if(first && first.dataset.n!=='1'){ steps[0].open=false; first.open=true; }
+})();
+</script>
+</div>
+<div id="gg-report" style="display:none"><iframe id="gg-report-frame" title="Your next 6 months" loading="eager"></iframe></div>
+<script id="gg-tabs-script">
+(function(){
+  var SRC="/plans/coast-70a44f/report/full.html", PLAN_PATH="/plans/coast-70a44f/";
+  var T_PLAN="Coast Functional Fitness: Your next 6 weeks", T_REP="Coast Functional Fitness: Your next 6 months";
+  var plan=document.getElementById('gg-plan'), rep=document.getElementById('gg-report'), fr=document.getElementById('gg-report-frame');
+  var tabs=[].slice.call(document.querySelectorAll('.gg-tab')), ready=false, want=null;
+  function size(){ try{ var d=fr.contentDocument; if(d&&d.body) fr.style.height=Math.max(d.documentElement.scrollHeight,d.body.scrollHeight)+'px'; }catch(e){} }
+  function toAnchor(id){
+    if(!id) return;
+    try{ var el=fr.contentDocument.getElementById(id); if(!el) return;
+      for(var p=el;p;p=p.parentElement){ if(p.tagName==='DETAILS') p.open=true; }
+      size(); window.scrollTo(0, fr.getBoundingClientRect().top+window.pageYOffset+el.getBoundingClientRect().top-12);
+    }catch(e){}
+  }
+  function wire(){
+    var d=fr.contentDocument; if(!d) return;
+    [].slice.call(d.querySelectorAll('a[href]')).forEach(function(a){
+      var raw=a.getAttribute('href'), u; try{ u=new URL(raw, d.baseURI); }catch(e){ return; }
+      if(raw.charAt(0)==='#'){ a.addEventListener('click',function(e){ e.preventDefault(); location.hash='report/'+raw.slice(1); }); }
+      else if(u.origin===location.origin && (u.pathname===PLAN_PATH || u.pathname===PLAN_PATH+'index.html' || u.pathname===PLAN_PATH.slice(0,-1))){
+        a.addEventListener('click',function(e){ e.preventDefault(); location.hash=u.hash?u.hash.slice(1):'plan'; });
+      } else if(!a.target) a.target='_top';
+    });
+    if(window.ResizeObserver) new ResizeObserver(size).observe(d.body);
+    d.addEventListener('toggle',size,true);
+  }
+  fr.addEventListener('load',function(){ ready=true; wire(); size(); setTimeout(size,300); if(want!==null){ toAnchor(want); want=null; } });
+  window.addEventListener('resize',size);
+  function route(first){
+    var h=decodeURIComponent(location.hash.slice(1)), isRep=h==='report'||h.indexOf('report/')===0;
+    plan.style.display=isRep?'none':''; rep.style.display=isRep?'':'none';
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', String((t.getAttribute('data-tab')==='report')===isRep)); });
+    document.title=isRep?T_REP:T_PLAN;
+    if(isRep){
+      if(!fr.getAttribute('src')) fr.setAttribute('src',SRC);
+      var id=h.indexOf('report/')===0?h.slice(7):'';
+      if(ready){ size(); if(id) toAnchor(id); else if(!first) window.scrollTo(0,0); } else { want=id||null; if(!first) window.scrollTo(0,0); }
+    } else if(h && h!=='plan'){
+      var el=document.getElementById(h); if(el) el.scrollIntoView();
+    } else if(!first) window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',function(){ route(false); });
+  route(true);
+})();
+</script>
+</body></html>

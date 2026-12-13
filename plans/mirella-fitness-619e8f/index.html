@@ -9,6 +9,30 @@
    Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
 .stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
 .road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.jump{max-width:100%;overflow-x:auto}
+
+/* Monthly scorecard. Reusable block for every plan page.
+   Move these rules into plan.css when the scorecard is shared.
+   They use the plan.css variables (--line, --fg, --muted, --lime, --display).
+   Copy them with the section marked "reusable monthly scorecard" below. */
+.mscore-table{border:1px solid var(--line);border-radius:24px;padding:8px 12px;overflow-x:auto;max-width:100%}
+.mscore-table table{width:100%;border-collapse:collapse;font-size:15px}
+.mscore-table th,.mscore-table td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.mscore-table th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:normal}
+.mscore-table tr:last-child td{border-bottom:0}
+.mscore-table td:nth-child(2){color:var(--lime);font-weight:700;font-family:var(--display);font-size:18px}
+.mscore-blank{min-width:4.5em}
+.mscore-blank::after{content:"";display:block;height:22px;border-bottom:1px solid var(--line);max-width:7em}
+@media (max-width:860px){
+  .mscore-table{padding:18px 18px 8px}
+  .mscore-table thead{display:none}
+  .mscore-table table,.mscore-table tbody{display:block;width:100%}
+  .mscore-table tr{display:block;padding:14px 0 16px;border-bottom:1px solid var(--line)}
+  .mscore-table tr:last-child{border-bottom:0}
+  .mscore-table td{display:block;border:0;padding:8px 0 0;font-size:16px;line-height:1.45}
+  .mscore-table td::before{content:attr(data-label);display:block;margin-bottom:2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .mscore-table td:nth-child(2){font-size:16px}
+}
 </style>
 
 </head><body>
@@ -18,9 +42,13 @@
     <a href="#message">Message</a>
     <a href="#six">6 months</a>
     <a href="#members">Members</a>
+    <a href="#start">Day one</a>
     <a href="#challenges">Challenges</a>
     <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
     <a href="#steps">Next</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#questions">Questions</a>
     <a href="#close">Close</a>
     <a href="#review">Review</a>
   </nav>
@@ -55,10 +83,21 @@
   <ul class="stats"><li><b>155</b><strong>Active paying members</strong><span>recurring memberships</span></li><li><b>About 5</b><strong>Members leaving a month</strong><span>16 in September, October and November</span></li><li><b class="word">About 155 euros</b><strong>Average membership a month</strong><span>24,000 euros of memberships, divided by 155</span></li><li><b>20 to 40</b><strong>Google leads a month</strong><span>about 35 in November</span></li></ul>
 </section>
 
+<section id="start">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Starting point, 11 December 2026</p>
+      <h2>The before we compare at the 90-day review.</h2>
+    </div>
+    <p class="aside">These are your day-one numbers, from the form you filled in on 11 December 2026. We look at them again at the one-to-one around 1 March 2027.</p>
+  </div>
+  <ul class="stats"><li><b>155</b><strong>Recurring members</strong></li><li><b>20 to 40</b><strong>Google leads a month</strong><span>about 35 in November</span></li><li><b class="word">About 24,000 euros</b><strong>Memberships last month</strong><span>plus 3,200 euros from the 6-week programme</span></li><li><b>About 5</b><strong>Leavers a month</strong><span>16 across September, October and November</span></li><li><b>14</b><strong>Sales in November</strong></li><li><b>2</b><strong>Instagram posts in 30 days</strong></li><li><b>15</b><strong>Hours a week for this plan</strong></li></ul>
+</section>
+
 <section id="challenges">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
       <h2>What we found.</h2>
     </div>
   </div>
@@ -68,7 +107,7 @@
 <section id="solutions">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
       <h2>What we are going to do about each one.</h2>
     </div>
   </div>
@@ -78,10 +117,21 @@
   <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">14 sales in November (not split into new members and programme starts)</td><td data-label="End of December">About 5</td><td data-label="End of January">About 13</td><td data-label="End of February">About 13</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">About 5 (16 in September, October and November)</td><td data-label="End of December">About 5</td><td data-label="End of January">About 5</td><td data-label="End of February">About 5</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 155 euros</td><td data-label="End of December">About 155 euros</td><td data-label="End of January">About 155 euros</td><td data-label="End of February">About 155 euros</td></tr></tbody></table></div>
 </section>
 
+<section id="weeks">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. First two weeks</p>
+      <h2>What you do in week 1 and week 2.</h2>
+    </div>
+    <p class="aside">Each week is the 15 hours you can give, including your calls. The focus is the same: follow up every lead the same day, from written steps, and Kaitlyn starts the check-ins.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">Week 1</p><h3>Write the steps, and set the daily time</h3><div class="io"><b>What you do</b><ul><li>Write the consultation, the follow-up and the missed-session check-in as short steps.</li><li>Choose the time of day you will call new leads, and keep that time each day.</li><li>GymGrow sets up the follow-up messages. You use them. You do not write them.</li><li>Walk Kaitlyn through the check-in steps.</li><li>Each person still on the 6-week programme: a conversation before it ends.</li></ul></div></article><article class="card month"><p class="when">Week 2</p><h3>Run the follow-up, and Kaitlyn starts</h3><div class="io"><b>What you do</b><ul><li>Each day, at your set time: call every new lead the same day, and everyone booked for tomorrow.</li><li>If they do not answer, use the follow-up GymGrow has set up, then call once more.</li><li>Each consultation: mark came, missed, and joined or not the same day.</li><li>Kaitlyn runs the check-ins from the written steps. You review them once this week.</li><li>Put your booking calendar on the website, next to the enquiry form.</li></ul></div></article></div>
+</section>
+
 <section id="steps">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <p class="kick"><i class="dot"></i>8. Next steps</p>
       <h2>What you do, month by month.</h2>
     </div>
     <p class="aside">Every step below serves our focus: the same follow-up on every lead, written down so someone else can run it.</p>
@@ -89,13 +139,48 @@
   <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: write the steps</h3><div class="io"><b>What you do</b><ul><li>Once: write the consultation, the follow-up and the missed-session check-in as short steps.</li><li>Each day, at a set time: call every new lead. If they do not answer, send a WhatsApp, then call once more.</li><li>Once: put your booking calendar on the website, next to the enquiry form.</li><li>Each person still on the 6-week programme: a conversation before it ends, including anyone who said they would decide in January.</li><li>Once: walk Kaitlyn through the check-in steps.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: every lead called the same day</h3><div class="io"><b>What you do</b><ul><li>Each day: call every new lead the same day, and everyone booked for tomorrow.</li><li>Each consultation: mark came, missed, and joined or not the same day.</li><li>Kaitlyn runs the check-ins from the written steps.</li><li>Once: open the Sunday sessions you planned, so Monday is not the only full day.</li><li>31 January: count members against 163.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: check-ins off your list</h3><div class="io"><b>What you do</b><ul><li>Each week: Kaitlyn runs the check-ins. You review them once.</li><li>Each day: the same-day calls and the day-before calls carry on.</li><li>Every Thursday: join the Growth call.</li><li>28 February: count members against 171.</li></ul></div></article></div>
 </section>
 
+<!-- BEGIN reusable monthly scorecard.
+     Copy this section, and the "Monthly scorecard" rules in the style block above, onto another plan page.
+     Keep the columns. Fill Target members for that gym. Leave Actual members, New joins, Leavers, Leads and On track blank.
+     The matching end comment is after this section. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>9. Monthly scorecard</p>
+      <h2>Members, month by month, from 31 December to 30 June.</h2>
+    </div>
+    <p class="aside">Target members are the plan. Actual members, new joins, leavers, leads and on track are blank until we fill them in with you. We go through this together each month.</p>
+  </div>
+  <div class="mscore-table"><table><thead><tr><th>Month</th><th>Target members</th><th>Actual members</th><th>New joins</th><th>Leavers</th><th>Leads</th><th>On track</th></tr></thead><tbody>
+<tr><td data-label="Month">31 December 2026</td><td data-label="Target members">155</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">31 January 2027</td><td data-label="Target members">163</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">28 February 2027</td><td data-label="Target members">171</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">31 March 2027</td><td data-label="Target members">178</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">30 April 2027</td><td data-label="Target members">186</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">31 May 2027</td><td data-label="Target members">193</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+<tr><td data-label="Month">30 June 2027</td><td data-label="Target members">200</td><td class="mscore-blank" data-label="Actual members"></td><td class="mscore-blank" data-label="New joins"></td><td class="mscore-blank" data-label="Leavers"></td><td class="mscore-blank" data-label="Leads"></td><td class="mscore-blank" data-label="On track"></td></tr>
+</tbody></table></div>
+</section>
+<!-- END reusable monthly scorecard -->
+
+<section id="questions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>10. Onboarding call</p>
+      <h2>Questions we still need answered.</h2>
+    </div>
+    <p class="aside">These are the gaps in your form. Where you do not know, say so. A guess is fine if you mark it as a guess.</p>
+  </div>
+  <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>By 30 June, how many hours a week do you want to work? You work 40 to 60 now, and you want fewer. You did not give the number.</li><li>Do your revenue figures include VAT? You are VAT registered. Your costs are about 10,000 to 11,000 euros plus VAT.</li><li>What was your profit in each of the last 3 months, before your own pay? You do not prepare a monthly profit and loss.</li><li>How many members usually leave in December? You said some do not pay and disappear every year. You did not give a number. The plan holds December at 155.</li><li>Of your 14 sales in November, how many were new members, and how many started the 6-week programme?</li><li>45 people were on the 6-week programme in the last 3 months. 14 are still on it and 10 did not join. What happened to the other 21?</li><li>How many members pay 165 euros, 179 euros and 199 euros? You said about 70 percent are on 10 or 12 sessions, and 30 percent on 16. About 20 percent of long-standing members have a discount. You did not give the counts.</li><li>How much failed or late payment is unpaid right now? You said a few this month, and no amount.</li><li>How many leads did you get in September, October and November, and where from? You wrote a few hundred, as a guess.</li><li>Of the 31 consultations booked in November, how many turned up?</li><li>How many members have not been in for 14 days? You did not give a number.</li><li>What does LegitFit cost you each month? You did not give the price.</li></ul></div></article>
+</section>
+
 <section class="hero close" id="close">
-  <p class="kick"><i class="dot"></i>7. The message</p>
+  <p class="kick"><i class="dot"></i>11. The message</p>
   <h2>We&#x27;re following up every lead the same day, from written steps, so you reach 200 members by 30 June and work fewer hours.</h2>
 </section>
 
 <section class="review-end" id="review">
-  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <p class="kick"><i class="dot"></i>12. Review date</p>
   <div class="card">
     <p class="when">Thursday</p>
     <h3>11am. The Growth call, every week.</h3>

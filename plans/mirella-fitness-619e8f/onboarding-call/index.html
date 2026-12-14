@@ -1,0 +1,183 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mirella Fitness: Onboarding call</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#plan .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stats.two{grid-template-columns:1fr 1fr}
+.jump{max-width:100%;overflow-x:auto}
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.ticks li{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.45;color:var(--fg)}
+.ticks input{width:22px;height:22px;margin-top:2px;accent-color:#D4FF3A;flex:none}
+@media (max-width:720px){
+  .levers ol,.stats.two{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+@media (max-width:640px){
+  #plan .road{grid-template-columns:1fr}
+}
+</style>
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>Mirella Fitness</b><span>Onboarding call</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#welcome">Welcome</a>
+    <a href="#now">Now</a>
+    <a href="#plan">Plan</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#gaps">Gaps</a>
+    <a href="#touch">Keep in touch</a>
+    <a href="#next">Next</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="welcome">
+  <p class="kick"><i class="dot"></i>1. Welcome. About 5 minutes.</p>
+  <h1>We&#x27;re following up every lead the same day, from written steps, so you reach 200 members by 30 June and work fewer hours.</h1>
+  <ul class="stats two"><li><b>155</b><strong>Members now</strong><span>11 December 2026</span></li><li><b>200</b><strong>By 30 June 2027</strong><span>33,000 euros a month</span></li></ul>
+</section>
+
+<section id="now">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. Where you are now. About 8 minutes.</p>
+      <h2>Three levers.</h2>
+    </div>
+  </div>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 155 euros</b><span>a month. About 24,000 euros of memberships across 155 members.</span></li>
+      <li><small>2. New joiners</small><b>14</b><span>in November.</span></li>
+      <li><small>3. Churn. Members who left</small><b>About 5</b><span>a month. 16 left across September to November.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+  </div>
+  <!-- END reusable three levers. -->
+</section>
+
+<section id="plan">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. The 6-month plan. About 10 minutes.</p>
+      <h2>155 today. 200 by 30 June 2027.</h2>
+    </div>
+  </div>
+  <ol class="road" aria-label="Now 155. 30 June 2027, 200 members and 33,000 euros a month. December 2027, 230 members and 35,000 to 40,000 euros a month. The gym runs without you."><li class="today"><small>Now</small><b>155</b><span>Members on 11 December 2026.</span></li><li class="on"><small>30 June 2027</small><b>200</b><span>6-month goal. 33,000 euros a month.</span></li><li><small>December 2027</small><b>230</b><span>12-month goal. 35,000 to 40,000 euros a month.</span></li><li class="bigg"><small>No date set</small><b class="word">The gym runs without you</b><span>Big goal. Part of the year abroad.</span></li></ol>
+  <!-- BEGIN reusable monthly scorecard. -->
+  <ol class="mscore-chart" aria-label="Members from 155 today to 200 on 30 June 2027.">
+    <li class="here" style="--p:25"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>155</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:38"><span class="mscore-hole" aria-hidden="true"></span><b>163</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small></li>
+    <li style="--p:52"><span class="mscore-hole" aria-hidden="true"></span><b>171</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small></li>
+    <li style="--p:63"><span class="mscore-hole" aria-hidden="true"></span><b>178</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small></li>
+    <li style="--p:77"><span class="mscore-hole" aria-hidden="true"></span><b>186</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small></li>
+    <li style="--p:88"><span class="mscore-hole" aria-hidden="true"></span><b>193</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>200</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small></li>
+  </ol>
+  <!-- END reusable monthly scorecard. -->
+</section>
+
+<section id="weeks">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. The first two weeks. About 8 minutes.</p>
+      <h2>Record the ads. Set up the funnel.</h2>
+    </div>
+    <p class="aside">Sales comes after that.</p>
+  </div>
+  <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+</section>
+
+<section id="gaps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Fill the gaps. About 12 minutes.</p>
+      <h2>Tick these off together.</h2>
+    </div>
+    <p class="aside">Where you do not know, say so. A guess is fine if you mark it as a guess.</p>
+  </div>
+  <article class="card"><ul class="ticks"><li><input type="checkbox" id="q1"><label for="q1">By 30 June, how many hours a week do you want to work? You work 40 to 60 now, and you want fewer. You did not give the number.</label></li><li><input type="checkbox" id="q2"><label for="q2">Do your revenue figures include VAT? You are VAT registered. Your costs are about 10,000 to 11,000 euros plus VAT.</label></li><li><input type="checkbox" id="q3"><label for="q3">What was your profit in each of the last 3 months, before your own pay? You do not prepare a monthly profit and loss.</label></li><li><input type="checkbox" id="q4"><label for="q4">How many members usually leave in December? You said some do not pay and disappear every year. You did not give a number. The plan holds December at 155.</label></li><li><input type="checkbox" id="q5"><label for="q5">Of your 14 sales in November, how many were new members, and how many started the 6-week programme?</label></li><li><input type="checkbox" id="q6"><label for="q6">45 people were on the 6-week programme in the last 3 months. 14 are still on it and 10 did not join. What happened to the other 21?</label></li><li><input type="checkbox" id="q7"><label for="q7">How many members pay 165 euros, 179 euros and 199 euros? You said about 70 percent are on 10 or 12 sessions, and 30 percent on 16. About 20 percent of long-standing members have a discount. You did not give the counts.</label></li><li><input type="checkbox" id="q8"><label for="q8">How much failed or late payment is unpaid right now? You said a few this month, and no amount.</label></li><li><input type="checkbox" id="q9"><label for="q9">How many leads did you get in September, October and November, and where from? You wrote a few hundred, as a guess.</label></li><li><input type="checkbox" id="q10"><label for="q10">Of the 31 consultations booked in November, how many turned up?</label></li><li><input type="checkbox" id="q11"><label for="q11">How many members have not been in for 14 days? You did not give a number.</label></li><li><input type="checkbox" id="q12"><label for="q12">What does LegitFit cost you each month? You did not give the price.</label></li></ul></article>
+</section>
+
+<section id="touch">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. How we keep in touch. About 7 minutes.</p>
+      <h2>Calls, then the 90-day review.</h2>
+    </div>
+  </div>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review around 1 March 2027.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>We look again at the 6-month goal, and plan the next 90 days.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins. -->
+  <p class="focus">Bring these three numbers to the monthly call.</p>
+</section>
+
+<section class="hero close" id="next">
+  <p class="kick"><i class="dot"></i>7. Next steps. About 5 minutes.</p>
+  <h2>This week.</h2>
+  <article class="card"><div class="io"><b>What happens this week</b><ul><li>Book the ad recording.</li><li>Send the details for the funnel.</li></ul></div></article>
+</section>
+
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var bar=document.querySelector('.topbar');
+    var line=(bar?bar.getBoundingClientRect().bottom:0)+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  mark();
+})();
+</script>
+</body></html>

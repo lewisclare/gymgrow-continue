@@ -43,6 +43,11 @@
 .levers li span{font-size:16px;line-height:1.45;color:var(--body)}
 .levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
 .levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+/* Check-in row. Reusable block for every plan page.
+   Move this rule into plan.css with the scorecard.
+   The row uses the existing .road dots. Copy it with the block marked "reusable check-ins".
+   The first two steps stay as weeks after onboarding. Keep the 90-day wording already on the page. */
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
 @media (max-width:720px){
   .levers ol{grid-template-columns:1fr}
 }
@@ -209,12 +214,19 @@
     <h3>11am. The Growth call, every week.</h3>
     <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
   </div>
-  <div class="shead">
-    <div>
-      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
-    </div>
-    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
+  <!-- BEGIN reusable check-ins.
+       Copy this block, and the ".checkins-note" rule in the style block, onto every plan page.
+       Label the first two by weeks after onboarding only. Keep that gym's 90-day date and time text as it already is.
+       The matching end comment is after this block. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review. A one-to-one with Lewis, around 1 March 2027. We look again at the 6-month goal, and plan the next 90 days.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>We look again at the 6-month goal, and plan the next 90 days.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
   </div>
+  <!-- END reusable check-ins -->
 </section>
 
 <footer class="foot">

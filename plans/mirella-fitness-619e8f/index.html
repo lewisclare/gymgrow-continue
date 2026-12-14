@@ -9,6 +9,10 @@
    Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
 .stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
 .road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
 .jump{max-width:100%;overflow-x:auto}
 
 /* Monthly scorecard. Reusable block for every plan page.
@@ -80,7 +84,7 @@
     </div>
     <p class="aside">Right now we&#x27;re writing the sales steps, so every new lead gets a call the same day. Your pay stays at 6,000 euros a month.</p>
   </div>
-  <ol class="road" aria-label="Now: 155. Members on 11 December 2026. December holds at 155.; 31 January 2027: 163. Members.; 28 February 2027: 171. Members.; 31 March 2027: 178. Members.; 30 April 2027: 186. Members.; 31 May 2027: 193. Members.; 30 June 2027: 200. 6-month goal. 33,000 euros a month.; December 2027: 230. 12-month goal. 35,000 to 40,000 euros a month.; No date set: The gym runs without you. Big goal. Part of the year abroad."><li class="today"><small>Now</small><b>155</b><span>Members on 11 December 2026. December holds at 155.</span></li><li><small>31 January 2027</small><b>163</b><span>Members.</span></li><li><small>28 February 2027</small><b>171</b><span>Members.</span></li><li><small>31 March 2027</small><b>178</b><span>Members.</span></li><li><small>30 April 2027</small><b>186</b><span>Members.</span></li><li><small>31 May 2027</small><b>193</b><span>Members.</span></li><li class="on"><small>30 June 2027</small><b>200</b><span>6-month goal. 33,000 euros a month.</span></li><li><small>December 2027</small><b>230</b><span>12-month goal. 35,000 to 40,000 euros a month.</span></li><li class="bigg"><small>No date set</small><b class="word">The gym runs without you</b><span>Big goal. Part of the year abroad.</span></li></ol>
+  <ol class="road" aria-label="Now: 155. Members on 11 December 2026.; 30 June 2027: 200. 6-month goal. 33,000 euros a month.; December 2027: 230. 12-month goal. 35,000 to 40,000 euros a month.; No date set: The gym runs without you. Big goal. Part of the year abroad."><li class="today"><small>Now</small><b>155</b><span>Members on 11 December 2026.</span></li><li class="on"><small>30 June 2027</small><b>200</b><span>6-month goal. 33,000 euros a month.</span></li><li><small>December 2027</small><b>230</b><span>12-month goal. 35,000 to 40,000 euros a month.</span></li><li class="bigg"><small>No date set</small><b class="word">The gym runs without you</b><span>Big goal. Part of the year abroad.</span></li></ol>
 </section>
 
 <section id="members">

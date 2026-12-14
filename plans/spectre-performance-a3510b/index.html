@@ -1,0 +1,238 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Spectre Performance: Your plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .card{margin:8px 0 16px}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+</style>
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>Spectre Performance</b><span>Benny&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#clients">Clients</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#steps">Next</a>
+    <a href="#questions">Questions</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>We&#x27;re building one path from the first ad to a paying rider, so Spectre has a steady flow of the right clients and is on the way to hundreds by 30 June.</h1>
+  <p class="focus">Our focus: content, ads and follow-up working as one path.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 30 June 2027, Spectre should be at hundreds of paying clients.</h2>
+    </div>
+    <p class="aside">That is your wording. You did not set a precise count, or a monthly revenue figure, for June.</p>
+  </div>
+  <ol class="road" aria-label="Now: 48 paying clients. About 3,000 pounds a month, your estimate. 30 June 2027: hundreds of paying clients, your words. December 2027: not set yet. No date set: thousands of riders across the UK, Europe and the rest of the world."><li class="today"><small>Now</small><b>48</b><span>Paying clients. About 3,000 pounds a month, your estimate.</span></li><li class="on"><small>30 June 2027</small><b class="word">Hundreds</b><span>6-month goal. Your words. No precise count yet.</span></li><li><small>December 2027</small><b class="word">Not set yet</b><span>12-month goal. You did not give a number.</span></li><li class="bigg"><small>No date set</small><b class="word">Thousands of riders</b><span>Big goal. Across the UK, Europe and the rest of the world.</span></li></ol>
+</section>
+
+<section id="clients">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Clients today</p>
+      <h2>Where Spectre stands today.</h2>
+    </div>
+    <p class="aside">Online coaching for motocross, enduro and road racing. You, Ryan and Craig. Started in late 2022.</p>
+  </div>
+  <ul class="stats"><li><b>48</b><strong>Paying clients</strong><span>almost all monthly</span></li><li><b class="word">About 3,000 pounds</b><strong>A month</strong><span>your estimate for 2026</span></li><li><b class="word">About 63 pounds</b><strong>Average per client a month</strong><span>an estimate: about 3,000 pounds across 48 clients</span></li><li><b>11,100</b><strong>Instagram followers</strong><span>you post most weeks</span></li></ul>
+</section>
+
+<!-- BEGIN reusable monthly scorecard. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>48 today. Hundreds by 30 June 2027.</h2>
+    </div>
+    <p class="aside">You did not set a client number for each month, so those months say not set. This is not a forecast.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="48 paying clients now. January to May not set. Hundreds by 30 June 2027, in your words.">
+    <li class="here" style="--p:100"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>48</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Hundreds</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small></li>
+  </ol>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per client</small><b class="word">About 63 pounds</b><span>a month. An estimate: about 3,000 pounds across 48 clients.</span></li>
+      <li><small>2. New clients</small><b class="word">Not set</b><span>You could not put a number on how many riders join in a month.</span></li>
+      <li><small>3. Churn. Clients who cancel</small><b class="word">Not set</b><span>You did not say how many cancel in a month.</span></li>
+    </ol>
+    <p class="levers-why">New clients minus churn grows your clients. Clients times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers. -->
+</section>
+<!-- END reusable monthly scorecard. -->
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>Ads have not brought riders in.</h3><span>You spent about 4,000 to 5,000 pounds on ads over the past year. Very few leads or sales. You do not run ads every month, only for a campaign.</span></li><li><h3>There is no set path from the first enquiry to a client.</h3><span>People enquire on the website, then you message them on WhatsApp and arrange a call. You are adding book-a-call buttons on the youth page. You could not count how many motorsport calls become clients.</span></li><li><h3>The calls sit with you.</h3><span>You can take sales calls on Friday evenings, Saturdays and Sundays, UK time. A call is 45 minutes to an hour. Ryan and Craig could cover, but you said the close would not be as strong.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Record the ads and set up the funnel.</h3><p>Content, paid ads and follow-up as one path, for committed amateur motocross racers, and for parents of youth riders.</p><p class="focus">Aim: ads recorded and the funnel set up in the first two weeks.</p></article><article class="card"><h3>You run the sales calls, and write them down.</h3><p>Use Friday evenings, Saturdays and Sundays. Write each step as you do it, so someone else can run it later.</p><p class="focus">Aim: a written sales process you can hand over.</p></article><article class="card"><h3>See where people drop off.</h3><p>Count enquiries, calls booked, calls that happen, and who joins. You want to know what it costs to win a client, and which campaigns bring the best leads.</p><p class="focus">Aim: those counts coming in each month.</p></article></div>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks are for bringing new riders in. Record the ads and set up the funnel. Sales comes after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel: content, paid ads and follow-up.</li><li>Run the sales calls yourself first, on Friday evenings, Saturdays and Sundays.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+  </details>
+</section>
+
+<section id="steps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: content, ads and follow-up working as one path.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: the ads and the funnel</h3><div class="io"><b>What you do</b><ul><li>Record the ads for amateur motocross racers, and for parents.</li><li>Set up the funnel, from the first post to a call.</li><li>Block Friday evenings, Saturdays and Sundays for sales calls.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: the calls</h3><div class="io"><b>What you do</b><ul><li>You take the sales calls. Each one is 45 minutes to an hour.</li><li>Write the steps down after each call.</li><li>Count enquiries, calls and new clients.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: a path someone else can run</h3><div class="io"><b>What you do</b><ul><li>Keep the ads and the follow-up running together.</li><li>Hand the written steps to Ryan or Craig for one call, and review it with them.</li><li>Look at which campaigns brought the best leads.</li></ul></div></article></div>
+</section>
+
+<section id="questions">
+  <details class="fold mfold">
+    <summary>Questions for your onboarding call</summary>
+    <p>These are the gaps in your form. Where you do not know, say so.</p>
+    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>What number does &quot;hundreds of paying clients&quot; mean for 30 June 2027?</li><li>What is the client count, and the monthly revenue, for December 2027? You did not set either.</li><li>How many new paying clients do you get in a typical month? You could not put a number on it.</li><li>How many clients cancel in a month? You did not say.</li><li>Is about 3,000 pounds a month the revenue figure we should track? Your answer was hard to read as one number.</li></ul></div></article>
+  </details>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>We&#x27;re building one path from the first ad to a paying rider, so Spectre has a steady flow of the right clients and is on the way to hundreds by 30 June.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>9. Review date</p>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new clients, clients who cancel, and revenue per client, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review around 1 March 2027.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>Not booked yet.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins. -->
+</section>
+
+<footer class="foot">
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your onboarding questionnaire. 48 paying clients is question 3. About 3,000 pounds a month is your estimate in question 4. About 63 pounds a client is that estimate divided by 48, so it is an estimate. You could not give a monthly count of new riders, or of clients who cancel. Hundreds of paying clients by six months, and thousands of riders across the UK, Europe and the rest of the world, are your words in question 6. You did not set a December 2027 number. Instagram 11,100 followers is question 36. Ad spend of about 4,000 to 5,000 pounds over the past year is question 38. Sales calls on Friday evenings, Saturdays and Sundays, UK time, 45 minutes to an hour, are questions 27 and 29. The months between now and June are not set, because you did not give a client number for each month.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 14 December 2026.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  function mark(){
+    var bar=document.querySelector('.topbar');
+    var line=(bar?bar.getBoundingClientRect().bottom:0)+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
+  openFold();
+  mark();
+})();
+</script>
+</body></html>

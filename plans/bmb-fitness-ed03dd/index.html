@@ -16,6 +16,7 @@
 .mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
 .mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
 .mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-chart .note{font-size:13px;line-height:1.35;color:var(--muted);max-width:18ch}
 .mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
 .mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
 .mscore-chart .here small{font-weight:700}
@@ -38,7 +39,8 @@
 @media (max-width:720px){
   .levers ol{grid-template-columns:1fr}
   .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
-  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when" "mark note note";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart .note{grid-area:note;max-width:none}
   .mscore-chart li:first-child{border-top:0}
   .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
   .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
@@ -68,19 +70,19 @@
 
 <section class="hero" id="message">
   <p class="kick"><i class="dot"></i>1. The message</p>
-  <h1>We&#x27;re filling your 4.30pm and 6.30pm classes with new members, so BMB is at 140 members and in profit by 30 June.</h1>
-  <p class="focus">Our focus: new members in the 4.30pm and 6.30pm classes.</p>
+  <h1>We replace the 4.30pm and 6.30pm classes with small group personal training, so clients pay more, get more attention and get a better result, and BMB is at 175 members and 14,460 pounds a month by 30 June.</h1>
+  <p class="focus">Our focus: small group personal training in place of the 4.30pm and 6.30pm classes.</p>
 </section>
 
 <section id="six">
   <div class="shead">
     <div>
       <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
-      <h2>In 6 months, by 30 June 2027, BMB Fitness should be at 140 members and in profit.</h2>
+      <h2>In 6 months, by 30 June 2027, BMB Fitness should be at 175 members and 14,460 pounds a month, and in profit.</h2>
     </div>
-    <p class="aside">You asked for 140. You have 151 paying members today. Your pay stays at 2,000 pounds a month, not counting your PT.</p>
+    <p class="aside">175 is 151 plus 4 members a month, the middle of your net 3 to 5. The 4.30pm and 6.30pm classes become small group personal training at 100 pounds, the price you already planned.</p>
   </div>
-  <ol class="road" aria-label="Now: 151 members on 13 December 2026. 30 June 2027: 140, the 6-month goal you asked for. December 2027: 140 members and 17,000 pounds a month before your PT. No date set: 20,000 pounds a month, excluding VAT."><li class="today"><small>Now</small><b>151</b><span>Members on 13 December 2026.</span></li><li class="on"><small>30 June 2027</small><b>140</b><span>6-month goal. You asked for 140.</span></li><li><small>December 2027</small><b>140</b><span>12-month goal. 17,000 pounds a month, before your PT.</span></li><li class="bigg"><small>No date set</small><b>20,000</b><span>Big goal. Pounds a month, excluding VAT.</span></li></ol>
+  <ol class="road" aria-label="Now: 151 members on 13 December 2026. 30 June 2027: 175 members and 14,460 pounds a month. December 2027: 200 members and 17,000 pounds a month, before PT. Long term: 20,000 pounds a month, excluding VAT."><li class="today"><small>Now</small><b>151</b><span>Members on 13 December 2026. 11,682 pounds of memberships.</span></li><li class="on"><small>30 June 2027</small><b>175</b><span>Members. 14,460 pounds a month. In profit.</span></li><li><small>December 2027</small><b>200</b><span>Members. 17,000 pounds a month, before your PT.</span></li><li class="bigg"><small>Long term</small><b>20,000</b><span>Big goal. Pounds a month, excluding VAT.</span></li></ol>
 </section>
 
 <section id="members">
@@ -99,25 +101,25 @@
   <div class="shead">
     <div>
       <p class="kick"><i class="dot"></i>4. Scorecard</p>
-      <h2>151 today. 140 by 30 June 2027.</h2>
+      <h2>151 today. 175 by 30 June 2027.</h2>
     </div>
-    <p class="aside">You set 140 for June. You did not set a number for each month in between, so those months say not set. This is not a forecast.</p>
+    <p class="aside">Each month: 8 new members, 4 leavers, net 4. New members join small group personal training at 100 pounds. The February price rise of 2.50 pounds is the one you planned.</p>
   </div>
-  <ol class="mscore-chart" aria-label="151 members now. January to May not set. 140 on 30 June 2027, the target you wrote.">
-    <li class="here" style="--p:100"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>151</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
-    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small></li>
-    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small></li>
-    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small></li>
-    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small></li>
-    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small></li>
-    <li class="goal" style="--p:93"><span class="mscore-hole" aria-hidden="true"></span><b>140</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small></li>
+  <ol class="mscore-chart" aria-label="151 members now. January 155, 8 new, 4 leave, 4 small group, 12,082 pounds. February 159, 8 small group, 12,860 pounds. March 163, 12 small group, 13,260 pounds. April 167, 16 small group, 13,660 pounds. May 171, 20 small group, 14,060 pounds. June 175, 24 small group, 14,460 pounds.">
+    <li class="here" style="--p:86"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>151</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small><span class="note">11,682 pounds</span></li>
+    <li style="--p:89"><span class="mscore-hole" aria-hidden="true"></span><b>155</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small><span class="note">8 new, 4 leave. 4 small group. 12,082 pounds.</span></li>
+    <li style="--p:91"><span class="mscore-hole" aria-hidden="true"></span><b>159</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small><span class="note">8 new, 4 leave. 8 small group. 12,860 pounds.</span></li>
+    <li style="--p:93"><span class="mscore-hole" aria-hidden="true"></span><b>163</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small><span class="note">8 new, 4 leave. 12 small group. 13,260 pounds.</span></li>
+    <li style="--p:95"><span class="mscore-hole" aria-hidden="true"></span><b>167</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small><span class="note">8 new, 4 leave. 16 small group. 13,660 pounds.</span></li>
+    <li style="--p:98"><span class="mscore-hole" aria-hidden="true"></span><b>171</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small><span class="note">8 new, 4 leave. 20 small group. 14,060 pounds.</span></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>175</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small><span class="note">8 new, 4 leave. 24 small group. 14,460 pounds.</span></li>
   </ol>
   <!-- BEGIN reusable three levers. -->
   <div class="levers">
     <ol>
-      <li><small>1. Average revenue per member</small><b class="word">About 77 pounds</b><span>a month. An estimate: 11,682.29 pounds of memberships across 151 members.</span></li>
-      <li><small>2. New joiners</small><b>2</b><span>direct sign ups last month. 13 joiners or rejoiners in the last 3 months, not split by month.</span></li>
-      <li><small>3. Churn. Members who left</small><b>About 2</b><span>a month, an estimate. 6 left in the last 3 months, not split by month.</span></li>
+      <li><small>1. Average revenue per member</small><b class="word">About 83 pounds</b><span>by 30 June. 14,460 pounds across 175 members. Today it is about 77 pounds.</span></li>
+      <li><small>2. New joiners</small><b>8</b><span>a month, into small group personal training. The low end of your 8 to 10. Last month you had 2 direct sign ups.</span></li>
+      <li><small>3. Churn. Members who left</small><b>4</b><span>a month, so net growth is 4. You had about 2 leavers a month recently. 4 is a working target.</span></li>
     </ol>
     <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
     <p class="levers-due">Bring these three numbers to the monthly call.</p>
@@ -133,7 +135,7 @@
       <h2>What we found.</h2>
     </div>
   </div>
-  <ul class="stats three"><li><h3>The 4.30pm and 6.30pm classes need people.</h3><span>You said filling those two times with new members is the one thing to fix. Your 6am classes are already full.</span></li><li><h3>New leads have dried up.</h3><span>17 leads in the last 3 months, mostly people coming back and referrals. You spend 0 on ads. Last month, 4 leads and 2 of them joined. You cannot book a consultation on the website.</span></li><li><h3>You are the bottleneck.</h3><span>You work 55 to 60 hours a week. If you were away, there would be no one to coach the classes to your standard. You would hand sales over first, if the conversion was high.</span></li></ul>
+  <ul class="stats three"><li><h3>The 4.30pm and 6.30pm classes are the wrong fix.</h3><span>Those two times become small group personal training. Fewer people in the session, more attention, a higher price, and a client who is bought in. Your 6am classes stay as they are. They are already full.</span></li><li><h3>New leads have dried up.</h3><span>17 leads in the last 3 months, mostly people coming back and referrals. You spend 0 on ads. Last month, 4 leads and 2 of them joined. You cannot book a consultation on the website.</span></li><li><h3>You are the bottleneck.</h3><span>You work 55 to 60 hours a week. You run the small group sales calls first and write the steps down. A walkthrough of the offer is being set up.</span></li></ul>
 </section>
 
 <section id="solutions">
@@ -143,14 +145,14 @@
       <h2>What we are going to do about each one.</h2>
     </div>
   </div>
-  <div class="sols"><article class="card"><h3>Point the first ads at 4.30pm and 6.30pm.</h3><p>Record the ads and set up the funnel so new people can ask to join those classes. You set 1,200 pounds a month to start.</p><p class="focus">Aim: ads recorded and the funnel set up in the first two weeks.</p></article><article class="card"><h3>You run the sales calls, and write them down.</h3><p>You and Lisa handle leads now, usually within 24 hours. You do not have a set sales process. You follow up up to 5 times, then it stops. Write the steps as you do them, so someone else can run them later.</p><p class="focus">Aim: every new lead gets a call from you, and the steps are written down.</p></article><article class="card"><h3>Fill the evening times before you add classes.</h3><p>6am is already full, and you would rather those sessions stayed at 16 for quality. Do not add classes until 4.30pm and 6.30pm are filling.</p><p class="focus">Aim: new members in the 4.30pm and 6.30pm classes.</p></article></div>
+  <div class="sols"><article class="card"><h3>Record the ads for small group personal training.</h3><p>The 4.30pm and 6.30pm classes are replaced by that offer. Price is 100 pounds a month, the two session small group price you planned to move to, from 95 pounds. You set 1,200 pounds a month of ads to start.</p><p class="focus">Aim: ads recorded and the funnel set up in the first two weeks.</p></article><article class="card"><h3>You run the sales calls, and write them down.</h3><p>You and Lisa handle leads now, usually within 24 hours. Write the small group steps as you do them, so someone else can run them later. Do the walkthrough that is being set up.</p><p class="focus">Aim: every new lead gets a call from you, and the steps are written down.</p></article><article class="card"><h3>Charge more, and deliver more.</h3><p>A higher price means a client who is bought in, more attention in the session, and a better result. 6am stays full. Do not add those people back into a big class.</p><p class="focus">Aim: 24 people on the new small group price by 30 June.</p></article></div>
 </section>
 
 <section id="weeks">
   <details class="fold mfold">
     <summary>First two weeks</summary>
-    <p>These two weeks are for bringing new members in. Record the ads and set up the funnel. Sales comes after that.</p>
-    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+    <p>These two weeks replace the 4.30pm and 6.30pm classes with small group personal training. Record the ads and set up the funnel for that offer. A walkthrough of the offer is being set up. Sales calls come after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads for small group personal training, in place of the 4.30pm and 6.30pm classes.</li><li>Set up the acquisition funnel for that offer.</li><li>Do the small group walkthrough.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
   </details>
 </section>
 
@@ -160,22 +162,22 @@
       <p class="kick"><i class="dot"></i>7. Next steps</p>
       <h2>What you do, month by month.</h2>
     </div>
-    <p class="aside">Every step below serves our focus: new members in the 4.30pm and 6.30pm classes. You can give 10 to 12 hours a week.</p>
+    <p class="aside">Every step below serves our focus: small group personal training in place of the 4.30pm and 6.30pm classes. You can give 10 to 12 hours a week.</p>
   </div>
-  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: the ads and the funnel</h3><div class="io"><b>What you do</b><ul><li>Record the ads for the 4.30pm and 6.30pm classes.</li><li>Set up the acquisition funnel.</li><li>Take the sales calls yourself. Write each step down as you do it.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: ads on</h3><div class="io"><b>What you do</b><ul><li>Turn the ads on, at the 1,200 pounds a month you set.</li><li>Each new lead: you call them.</li><li>Put new members into the 4.30pm and 6.30pm classes.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: the price change you planned</h3><div class="io"><b>What you do</b><ul><li>Put membership prices up by 2.50 pounds, as you planned.</li><li>Move the small group two-session price from 95 pounds to 100 pounds, as you planned.</li><li>Keep the sales steps written so someone else can run them later.</li></ul></div></article></div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: the small group offer</h3><div class="io"><b>What you do</b><ul><li>Record the ads for small group personal training.</li><li>Set up the funnel, and do the walkthrough.</li><li>Take the sales calls yourself. Write each step down as you do it.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: ads on</h3><div class="io"><b>What you do</b><ul><li>Turn the ads on, at the 1,200 pounds a month you set.</li><li>Each new lead: you call them, and sell the small group, not the old class.</li><li>January target: 8 new, 4 leavers, 155 members.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: the price change you planned</h3><div class="io"><b>What you do</b><ul><li>Put membership prices up by 2.50 pounds, as you planned.</li><li>Small group personal training is 100 pounds a month, up from 95 pounds, as you planned.</li><li>February target: 159 members, 8 of them on the new small group price.</li></ul></div></article></div>
 </section>
 
 <section id="questions">
   <details class="fold mfold">
     <summary>Questions for your onboarding call</summary>
-    <p>These are the gaps in your form. Where you do not know, say so. A guess is fine if you mark it as a guess.</p>
-    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>Does 140 active members mean all 151 paying members, or large group only? Your list adds up to 126 large group, 19 small group and 6 teens.</li><li>Is 140 still the June goal if you also want 8 to 10 new memberships a month, and net growth of 3 to 5?</li><li>Do the 11,682.29 pounds, the approximate 14,000 pounds, and the 17,000 pounds target include VAT? The 20,000 pounds target is excluding VAT. You are VAT registered.</li><li>Are the 6 leavers and the 13 joiners the total for the last 3 months? You did not split them by month.</li><li>Is the approximate 14,000 pounds all of last month&#x27;s revenue, and is your 2,500 pounds of PT inside it or on top?</li></ul></div></article>
+    <p>Please confirm these on the call.</p>
+    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>Is 100 pounds a month the right small group price? That is the two session price you planned to move to, from 95 pounds.</li><li>Are 8 new members and 4 leavers a month the right pace? You had about 2 leavers a month recently.</li><li>Do the 11,682.29 pounds and the 17,000 pounds target include VAT? The 20,000 pounds target is excluding VAT. You are VAT registered.</li><li>Is your 2,500 pounds of PT inside the approximate 14,000 pounds, or on top of it?</li></ul></div></article>
   </details>
 </section>
 
 <section class="hero close" id="close">
   <p class="kick"><i class="dot"></i>8. The message</p>
-  <h2>We&#x27;re filling your 4.30pm and 6.30pm classes with new members, so BMB is at 140 members and in profit by 30 June.</h2>
+  <h2>We replace the 4.30pm and 6.30pm classes with small group personal training, so clients pay more, get more attention and get a better result, and BMB is at 175 members and 14,460 pounds a month by 30 June.</h2>
 </section>
 
 <section class="review-end" id="review">
@@ -200,7 +202,7 @@
 <footer class="foot">
   <details class="fold">
     <summary>Where these numbers come from</summary>
-    <ol><li>Your starting numbers, 13 December 2026. 151 paying members is the total you wrote, marked exact. Large group 126, small group 19 and teens 6 are those rows added up. Membership revenue last month is 11,682.29 pounds. About 77 pounds a member is that figure divided by 151, so it is an estimate. 6 leavers and 13 joiners or rejoiners are what you wrote for the last 3 months, not split by month, so about 2 leavers a month is an estimate. Last month you had 4 leads: 2 direct sign ups, 1 mentoring enquiry, 1 booked a consultation. You spend 0 on ads. 140 members, 30 small group members, 8 to 10 new memberships a month, net growth of 3 to 5, 1,200 pounds of ads, a 2.50 pound price rise, and the small group two-session price from 95 pounds to 100 pounds are goals you wrote. 17,000 pounds a month before your PT, and coaching of 30 to 35 hours a week, are your 12-month figures. 20,000 pounds a month excluding VAT is your long-term target. You pay yourself 2,000 pounds a month, not counting PT. You said that after your wage and VAT you do not make a profit. The months between now and June are not set, because you did not give a member number for each month. Figures on the chart are targets or blanks, not forecasts.</li></ol>
+    <ol><li>Your starting numbers, 13 December 2026. 151 paying members is the total you wrote, marked exact. Membership revenue last month is 11,682.29 pounds, shown as 11,682 pounds on the chart. About 77 pounds a member is that figure divided by 151. The chart then adds 4 members a month, the middle of your net 3 to 5, from 8 new members (the low end of your 8 to 10) and 4 leavers. New members are priced at 100 pounds, the small group two session price you planned to move to, from 95 pounds. From February the existing memberships rise by 2.50 pounds, as you planned: 151 times 2.50 is 378 pounds, so the base becomes 12,060 pounds. June is 175 members and 14,460 pounds. December is 200 members and 17,000 pounds a month before your PT, which is the 12 month figure you wrote. 20,000 pounds a month excluding VAT is your long term target. You pay yourself 2,000 pounds a month, not counting PT.</li></ol>
   </details>
   <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
   <p>Prepared by Lewis Clare, GymGrow. Prepared 14 December 2026.</p>

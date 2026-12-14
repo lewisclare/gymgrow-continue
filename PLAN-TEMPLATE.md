@@ -2,12 +2,7 @@
 
 Use `plans/mirella-fitness-619e8f/` as the reference. Copy `plans/_template/` for a new gym, then fill the `{{PLACEHOLDERS}}`. Do not link `plans/_template/` from a public page. The skeleton is for us, not for clients.
 
-The live plan is one folder:
-
-- `plans/<gym-name>-<6 hex letters>/index.html` is the plan.
-- `plans/<gym-name>-<6 hex letters>/onboarding-call/index.html` is the call page Lewis screen-shares.
-
-Both pages use `/plans/plan.css`. Both are `noindex`.
+The live plan is one folder: `plans/<gym-name>-<6 hex letters>/index.html`. Lewis runs the call straight from that page. It uses `/plans/plan.css` and is `noindex`.
 
 ## Section order on the plan page
 
@@ -19,7 +14,7 @@ Both pages use `/plans/plan.css`. Both are `noindex`.
 6. Solutions. One short action for each challenge.
 7. First two weeks. Closed until opened. Record the ads and set up the acquisition funnel. Sales comes after that. The client runs the sales calls first and writes the steps down, so they can hand them to someone on the team later.
 8. Next steps. What they do over the next few months. Every step serves the focus.
-9. Questions for the onboarding call. Closed until opened. Only the gaps the form left. One link to the call page sits here.
+9. Questions for the onboarding call. Closed until opened. Only the gaps the form left. Lewis works through these on the call.
 10. The message again.
 11. Review. The weekly Growth call, then the check-in row: week 2, week 6, and the 90-day review.
 
@@ -57,17 +52,3 @@ The monthly member targets on the chart are an even climb from question 16 to th
 - One short line under the check-ins: "More calls early on, while the funnel is getting going."
 - Plain British English. No en dashes or em dashes. Write amounts as euros, with no currency symbol. Never write "done for you", "free", or "GHL". Do not put ready-to-use client messages or scripts on the page.
 - The scorecard, the three levers, and the check-in row are marked in the HTML as reusable blocks. Copy those blocks. Do not redraw them.
-
-## The onboarding call page
-
-Every new plan also gets `onboarding-call/index.html`, built like Morella's call page. Lewis screen-shares it. One section per step, very little text, about 45 to 60 minutes, with a rough number of minutes on each step.
-
-1. Welcome and the goal. The key message, then members now and the 6-month members and revenue.
-2. Where you are now. The three levers with the current figures only.
-3. The 6-month plan. The four-step timeline and the scorecard chart.
-4. The first two weeks. Ads and the funnel, then they run sales and write the steps down.
-5. Fill the gaps. The same questions as on the plan, as tick boxes.
-6. How we keep in touch. The weekly Growth call, week 2, week 6, the 90-day review, and the three numbers at the monthly call.
-7. Next steps for this week. Keep it general. No dates and no booking links.
-
-Use only figures and dates that are already on the plan or in the form.

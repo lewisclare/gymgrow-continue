@@ -1,0 +1,238 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BMB Fitness: Your plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .card{margin:8px 0 16px}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+</style>
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>BMB Fitness</b><span>Ben&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#steps">Next</a>
+    <a href="#questions">Questions</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>We&#x27;re filling your 4.30pm and 6.30pm classes with new members, so BMB is at 140 members and in profit by 30 June.</h1>
+  <p class="focus">Our focus: new members in the 4.30pm and 6.30pm classes.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 30 June 2027, BMB Fitness should be at 140 members and in profit.</h2>
+    </div>
+    <p class="aside">You asked for 140. You have 151 paying members today. Your pay stays at 2,000 pounds a month, not counting your PT.</p>
+  </div>
+  <ol class="road" aria-label="Now: 151 members on 13 December 2026. 30 June 2027: 140, the 6-month goal you asked for. December 2027: 140 members and 17,000 pounds a month before your PT. No date set: 20,000 pounds a month, excluding VAT."><li class="today"><small>Now</small><b>151</b><span>Members on 13 December 2026.</span></li><li class="on"><small>30 June 2027</small><b>140</b><span>6-month goal. You asked for 140.</span></li><li><small>December 2027</small><b>140</b><span>12-month goal. 17,000 pounds a month, before your PT.</span></li><li class="bigg"><small>No date set</small><b>20,000</b><span>Big goal. Pounds a month, excluding VAT.</span></li></ol>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">From your starting numbers on 13 December 2026. The 151 is exact. The average is an estimate.</p>
+  </div>
+  <ul class="stats"><li><b>151</b><strong>Active paying members</strong><span>your list, marked exact</span></li><li><b class="word">About 77 pounds</b><strong>Average membership a month</strong><span>an estimate: 11,682.29 pounds across 151 members</span></li><li><b>6</b><strong>Left in the last 3 months</strong><span>not split by month. 9 pauses on top</span></li><li><b>0</b><strong>On ads a month</strong><span>17 leads in the last 3 months</span></li></ul>
+</section>
+
+<!-- BEGIN reusable monthly scorecard. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>151 today. 140 by 30 June 2027.</h2>
+    </div>
+    <p class="aside">You set 140 for June. You did not set a number for each month in between, so those months say not set. This is not a forecast.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="151 members now. January to May not set. 140 on 30 June 2027, the target you wrote.">
+    <li class="here" style="--p:100"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>151</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small></li>
+    <li style="--p:8"><span class="mscore-hole" aria-hidden="true"></span><b class="word">Not set</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small></li>
+    <li class="goal" style="--p:93"><span class="mscore-hole" aria-hidden="true"></span><b>140</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small></li>
+  </ol>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 77 pounds</b><span>a month. An estimate: 11,682.29 pounds of memberships across 151 members.</span></li>
+      <li><small>2. New joiners</small><b>2</b><span>direct sign ups last month. 13 joiners or rejoiners in the last 3 months, not split by month.</span></li>
+      <li><small>3. Churn. Members who left</small><b>About 2</b><span>a month, an estimate. 6 left in the last 3 months, not split by month.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers. -->
+</section>
+<!-- END reusable monthly scorecard. -->
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>The 4.30pm and 6.30pm classes need people.</h3><span>You said filling those two times with new members is the one thing to fix. Your 6am classes are already full.</span></li><li><h3>New leads have dried up.</h3><span>17 leads in the last 3 months, mostly people coming back and referrals. You spend 0 on ads. Last month, 4 leads and 2 of them joined. You cannot book a consultation on the website.</span></li><li><h3>You are the bottleneck.</h3><span>You work 55 to 60 hours a week. If you were away, there would be no one to coach the classes to your standard. You would hand sales over first, if the conversion was high.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>Point the first ads at 4.30pm and 6.30pm.</h3><p>Record the ads and set up the funnel so new people can ask to join those classes. You set 1,200 pounds a month to start.</p><p class="focus">Aim: ads recorded and the funnel set up in the first two weeks.</p></article><article class="card"><h3>You run the sales calls, and write them down.</h3><p>You and Lisa handle leads now, usually within 24 hours. You do not have a set sales process. You follow up up to 5 times, then it stops. Write the steps as you do them, so someone else can run them later.</p><p class="focus">Aim: every new lead gets a call from you, and the steps are written down.</p></article><article class="card"><h3>Fill the evening times before you add classes.</h3><p>6am is already full, and you would rather those sessions stayed at 16 for quality. Do not add classes until 4.30pm and 6.30pm are filling.</p><p class="focus">Aim: new members in the 4.30pm and 6.30pm classes.</p></article></div>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks are for bringing new members in. Record the ads and set up the funnel. Sales comes after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+  </details>
+</section>
+
+<section id="steps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: new members in the 4.30pm and 6.30pm classes. You can give 10 to 12 hours a week.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: the ads and the funnel</h3><div class="io"><b>What you do</b><ul><li>Record the ads for the 4.30pm and 6.30pm classes.</li><li>Set up the acquisition funnel.</li><li>Take the sales calls yourself. Write each step down as you do it.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: ads on</h3><div class="io"><b>What you do</b><ul><li>Turn the ads on, at the 1,200 pounds a month you set.</li><li>Each new lead: you call them.</li><li>Put new members into the 4.30pm and 6.30pm classes.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: the price change you planned</h3><div class="io"><b>What you do</b><ul><li>Put membership prices up by 2.50 pounds, as you planned.</li><li>Move the small group two-session price from 95 pounds to 100 pounds, as you planned.</li><li>Keep the sales steps written so someone else can run them later.</li></ul></div></article></div>
+</section>
+
+<section id="questions">
+  <details class="fold mfold">
+    <summary>Questions for your onboarding call</summary>
+    <p>These are the gaps in your form. Where you do not know, say so. A guess is fine if you mark it as a guess.</p>
+    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>Does 140 active members mean all 151 paying members, or large group only? Your list adds up to 126 large group, 19 small group and 6 teens.</li><li>Is 140 still the June goal if you also want 8 to 10 new memberships a month, and net growth of 3 to 5?</li><li>Do the 11,682.29 pounds, the approximate 14,000 pounds, and the 17,000 pounds target include VAT? The 20,000 pounds target is excluding VAT. You are VAT registered.</li><li>Are the 6 leavers and the 13 joiners the total for the last 3 months? You did not split them by month.</li><li>Is the approximate 14,000 pounds all of last month&#x27;s revenue, and is your 2,500 pounds of PT inside it or on top?</li></ul></div></article>
+  </details>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>We&#x27;re filling your 4.30pm and 6.30pm classes with new members, so BMB is at 140 members and in profit by 30 June.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>9. Review date</p>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review around 1 March 2027.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>Not booked yet.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins. -->
+</section>
+
+<footer class="foot">
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your starting numbers, 13 December 2026. 151 paying members is the total you wrote, marked exact. Large group 126, small group 19 and teens 6 are those rows added up. Membership revenue last month is 11,682.29 pounds. About 77 pounds a member is that figure divided by 151, so it is an estimate. 6 leavers and 13 joiners or rejoiners are what you wrote for the last 3 months, not split by month, so about 2 leavers a month is an estimate. Last month you had 4 leads: 2 direct sign ups, 1 mentoring enquiry, 1 booked a consultation. You spend 0 on ads. 140 members, 30 small group members, 8 to 10 new memberships a month, net growth of 3 to 5, 1,200 pounds of ads, a 2.50 pound price rise, and the small group two-session price from 95 pounds to 100 pounds are goals you wrote. 17,000 pounds a month before your PT, and coaching of 30 to 35 hours a week, are your 12-month figures. 20,000 pounds a month excluding VAT is your long-term target. You pay yourself 2,000 pounds a month, not counting PT. You said that after your wage and VAT you do not make a profit. The months between now and June are not set, because you did not give a member number for each month. Figures on the chart are targets or blanks, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 14 December 2026.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  function mark(){
+    var bar=document.querySelector('.topbar');
+    var line=(bar?bar.getBoundingClientRect().bottom:0)+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
+  openFold();
+  mark();
+})();
+</script>
+</body></html>

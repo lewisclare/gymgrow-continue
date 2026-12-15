@@ -1,0 +1,241 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BMB Fitness: Your plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-chart .note{font-size:13px;line-height:1.35;color:var(--muted);max-width:18ch}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .card{margin:8px 0 16px}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when" "mark note note";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart .note{grid-area:note;max-width:none}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+</style>
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>BMB Fitness</b><span>Ben&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#steps">Next</a>
+    <a href="#questions">Questions</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>We fill your 4.30pm and 6.30pm classes with a 28 day starter, so BMB is at 175 members and around 15,000 pounds a month by 30 June.</h1>
+  <p class="focus">Our focus: new regular members in the 4.30pm and 6.30pm large group classes.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 30 June 2027, BMB Fitness should be at 175 members and around 15,000 pounds a month, in profit.</h2>
+    </div>
+    <p class="aside">175 is 151 plus 4 members a month. Around 15,000 pounds a month is what was said on the call. The scorecard uses today&#x27;s average, plus your 2.50 pound rise from February.</p>
+  </div>
+  <ol class="road" aria-label="Now: 151 members and 11,682 pounds of memberships. 30 June 2027: 175 members and around 15,000 pounds a month, in profit. December 2027: 214 members and 17,000 pounds a month. Long term: 20,000 pounds a month."><li class="today"><small>Now</small><b>151</b><span>Active paying members. About 11,700 pounds a month.</span></li><li class="on"><small>30 June 2027</small><b>175</b><span>Members. Around 15,000 pounds a month, in profit.</span></li><li><small>December 2027</small><b>214</b><span>Members. 17,000 pounds a month, before your PT.</span></li><li class="bigg"><small>Long term</small><b>20,000</b><span>Pounds a month.</span></li></ol>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">From your starting numbers on 13 December 2026. The 151 is exact. The average is an estimate.</p>
+  </div>
+  <ul class="stats"><li><b>151</b><strong>Active paying members</strong><span>your list, marked exact</span></li><li><b class="word">About 77 pounds</b><strong>Average membership a month</strong><span>an estimate: 11,682.29 pounds across 151 members</span></li><li><b>6</b><strong>Left in the last 3 months</strong><span>not split by month. 9 pauses on top</span></li><li><b>0</b><strong>On ads a month</strong><span>17 leads in the last 3 months</span></li></ul>
+</section>
+
+<!-- BEGIN reusable monthly scorecard. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>151 today. 175 by 30 June 2027.</h2>
+    </div>
+    <p class="aside">8 new members and 4 leavers each month. The pounds are members times about 77 pounds, then about 79.50 pounds from February. On that sum, June is 13,913 pounds. Around 15,000 pounds a month is the aim from the call.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="151 members now, 11,682 pounds. January 155, 8 new, 4 leave, 11,935 pounds. February 159, 12,641 pounds. March 163, 12,959 pounds. April 167, 13,277 pounds. May 171, 13,595 pounds. June 175, 13,913 pounds.">
+    <li class="here" style="--p:86"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>151</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small><span class="note">11,682 pounds</span></li>
+    <li style="--p:89"><span class="mscore-hole" aria-hidden="true"></span><b>155</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small><span class="note">8 new, 4 leave. 11,935 pounds.</span></li>
+    <li style="--p:91"><span class="mscore-hole" aria-hidden="true"></span><b>159</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small><span class="note">8 new, 4 leave. 12,641 pounds.</span></li>
+    <li style="--p:93"><span class="mscore-hole" aria-hidden="true"></span><b>163</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small><span class="note">8 new, 4 leave. 12,959 pounds.</span></li>
+    <li style="--p:95"><span class="mscore-hole" aria-hidden="true"></span><b>167</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small><span class="note">8 new, 4 leave. 13,277 pounds.</span></li>
+    <li style="--p:98"><span class="mscore-hole" aria-hidden="true"></span><b>171</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small><span class="note">8 new, 4 leave. 13,595 pounds.</span></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>175</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small><span class="note">8 new, 4 leave. 13,913 pounds.</span></li>
+  </ol>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 77 pounds</b><span>a month today. From February, about 79.50 pounds, after your 2.50 pound rise.</span></li>
+      <li><small>2. New joiners</small><b>8</b><span>a month from this plan, into the 4.30pm and 6.30pm classes. Last month you had 2 direct sign ups.</span></li>
+      <li><small>3. Churn. Members who left</small><b>4</b><span>a month on this plan, so 8 new members land on 175 by June. You had 6 leave in the last 3 months, about 2 a month.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers. -->
+</section>
+<!-- END reusable monthly scorecard. -->
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>The 4.30pm and 6.30pm classes need regular members.</h3><span>The people already in the 4.30pm class will not move to a higher price. Your small group clients, often in high stress jobs, cannot make 4.30pm. So we fill those large group classes.</span></li><li><h3>New leads have dried up, and Meta is blocked.</h3><span>17 leads in the last 3 months. You spend 0 on ads. Your Meta ad account has been restricted since 2021, so a new business portfolio is the way through.</span></li><li><h3>The sales calls sit with you.</h3><span>You work 55 to 60 hours a week. You run the calls first and write the steps down, so someone else can take them later.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>A 28 day starter for those two classes.</h3><p>Two sessions a week for four weeks, 8 sessions, in the 4.30pm and 6.30pm classes. Price under 100 pounds, around 95 to 97 pounds. You finalise the price, and which sessions each week.</p><p class="focus">Aim: the offer finalised, and ads launched around 21 December.</p></article><article class="card"><h3>Sort Meta, then record the ads.</h3><p>Set up a new Meta Business Portfolio and connect your Facebook page and Instagram. Elle is helping. Record the ads for the large group avatar, using the course examples, and bring them to the ads training.</p><p class="focus">Aim: the account ready, and the ads recorded, in the first two weeks.</p></article><article class="card"><h3>You run the sales calls, and write them down.</h3><p>You and Lisa handle leads now, usually within 24 hours. Write each step as you do it, so someone else can run them later.</p><p class="focus">Aim: a written sales process you can hand over.</p></article></div>
+  <p class="aside">Early in the new year, after these classes are filling, invite members you already have into small group personal training.</p>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks get the 28 day starter ready for the 4.30pm and 6.30pm classes, then the ads go on around 21 December. Sales calls come after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Sort the Meta ad account. It has been restricted since 2021. Set up a new Meta Business Portfolio and connect your Facebook page and Instagram. Elle is helping.</li><li>Record the ads for the large group avatar, using the course examples, and bring them to the ads training.</li><li>Finalise the 28 day offer: which sessions each week, and the price, around 95 to 97 pounds.</li><li>Set up the acquisition funnel.</li><li>Launch the ads around 21 December.</li><li>Run the sales calls yourself, and write the steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+  </details>
+</section>
+
+<section id="steps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: new regular members in the 4.30pm and 6.30pm classes. You can give 10 to 12 hours a week.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: the 28 day starter</h3><div class="io"><b>What you do</b><ul><li>Set up the new Meta Business Portfolio, with Elle.</li><li>Record the ads and finalise the offer: two sessions a week for four weeks, around 95 to 97 pounds.</li><li>Launch the ads around 21 December. Then take the sales calls and write the steps down.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: the classes filling</h3><div class="io"><b>What you do</b><ul><li>Keep the ads on, at the 1,200 pounds a month you set.</li><li>Put new members into the 4.30pm and 6.30pm classes.</li><li>January target: 8 new, 4 leavers, 155 members.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: the price rise you planned</h3><div class="io"><b>What you do</b><ul><li>Put membership prices up by 2.50 pounds, as you planned.</li><li>Keep selling the 28 day starter into the same two class times.</li><li>February target: 8 new, 4 leavers, 159 members.</li></ul></div></article></div>
+</section>
+
+<section id="questions">
+  <details class="fold mfold">
+    <summary>Questions for your onboarding call</summary>
+    <p>A few points still to lock.</p>
+    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>Is the 28 day starter 95 pounds or 97 pounds? You said you would finalise it. It stays under 100 pounds.</li><li>Which two sessions each week, inside the 4.30pm and 6.30pm classes?</li><li>Are 4 leavers a month fair? You had 6 leave in the last 3 months, about 2 a month. With 8 new members, 4 leavers is what lands on 175 by June.</li><li>June on today&#x27;s prices, after the 2.50 pound rise, is 13,913 pounds. The call aim is around 15,000 pounds a month. Which figure should we track?</li></ul></div></article>
+  </details>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>We fill your 4.30pm and 6.30pm classes with a 28 day starter, so BMB is at 175 members and around 15,000 pounds a month by 30 June.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>9. Review date</p>
+  <div class="card">
+    <p class="when">Tuesday</p>
+    <h3>The sales call, every week.</h3>
+    <p>It starts with a question and answer, and a focus for the week. Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member. The Thursday growth call is optional, if you can move your PT client. All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review around 1 March 2027.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>Not booked yet.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins. -->
+</section>
+
+<footer class="foot">
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>151 active paying members, and 6 leavers in the last 3 months, are from the 14 December call and your starting numbers. Membership revenue last month is 11,682.29 pounds, about 11,700 pounds, shown as 11,682 pounds on the chart. About 77 pounds a member is 11,682.29 divided by 151. The chart adds 4 members a month, from 8 new members and 4 leavers, so June is 175, the 6 month count from the call. January is 155 times 77 pounds, which is 11,935 pounds. From February the price rise you planned adds 2.50 pounds, so the average is 79.50 pounds. February is 159 times 79.50, which is 12,640.50 pounds, shown as 12,641. March is 12,958.50, shown as 12,959. April is 13,276.50, shown as 13,277. May is 13,594.50, shown as 13,595. June is 175 times 79.50, which is 13,912.50 pounds, shown as 13,913. Around 15,000 pounds a month, in profit, is what was said on the call. 17,000 pounds a month before your PT is your 12 month figure. 214 members times 79.50 pounds is 17,013 pounds, shown as 17,000. 20,000 pounds a month is the long term goal from the call. The 28 day starter is two sessions a week for four weeks, around 95 to 97 pounds, for you to finalise, with ads around 21 December. You pay yourself 2,000 pounds a month, not counting PT. Profit before that pay is roughly 1,700 pounds.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 14 December 2026.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  function mark(){
+    var bar=document.querySelector('.topbar');
+    var line=(bar?bar.getBoundingClientRect().bottom:0)+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
+  openFold();
+  mark();
+})();
+</script>
+</body></html>

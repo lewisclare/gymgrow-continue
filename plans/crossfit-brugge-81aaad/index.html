@@ -1,0 +1,265 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CrossFit Brugge: Your plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+
+/* Monthly scorecard. Reusable block for every plan page.
+   Move these rules into plan.css when the scorecard is shared.
+   They use the plan.css variables (--bg, --line, --fg, --muted, --lime, --display).
+   Copy them with the section marked "reusable monthly scorecard".
+   --p is the bar length from 150 members (0) to 250 (100), so the climb from 176 shows.
+   Eight steps: you are here, then December, January, February, March, April, May and 30 June. */
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(22px,2.6vw,36px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+/* Three levers. Reusable block for every plan page.
+   Move these rules into plan.css with the scorecard.
+   Copy them with the section marked "reusable three levers".
+   Fill the current figure only. Do not add a target. */
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+/* Check-in row. Reusable block for every plan page.
+   Move this rule into plan.css with the scorecard.
+   The row uses the existing .road dots. Copy it with the block marked "reusable check-ins".
+   The first two steps are weeks after the plan starts. The 90-day review is around 1 March 2027. */
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+}
+.mscore .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .sols{margin:4px 0 18px}
+@media (max-width:720px){
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+</style>
+
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>CrossFit Brugge</b><span>Jannick&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#steps">Next</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>If we keep new members through their first three months, and follow up every lead and every leaver, CrossFit Brugge reaches 250 recurring members by 30 June 2027.</h1>
+  <p class="focus">Our focus: keeping the members your Foundations already bring in, and turning more leads into Foundations starters.</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by 30 June 2027, CrossFit Brugge should be at 250 recurring members, about 21,250 euros a month in recurring revenue and about 25,000 euros a month overall.</h2>
+    </div>
+    <p class="aside">Your ads and sales already work: 24 of 64 leads booked a consultation last month, and 15 joined. The gap is keeping people. You have about 176 recurring adult members, and about 3 leave each month, mostly new ones.</p>
+  </div>
+  <ol class="road" aria-label="Now: 176. Recurring adult members on 27 November 2026. 30 June 2027: 250. 6-month goal. About 21,250 euros recurring, about 25,000 euros overall. 30 November 2027: 300. 12-month goal. About 25,500 euros recurring, about 30,000 euros overall. No date set: 400. Big goal. About 400 people paying monthly, about 44,000 euros a month, the building bought, and coaching only because you want to."><li class="today"><small>Now</small><b>176</b><span>Recurring adult members on 27 November 2026.</span></li><li class="on"><small>30 June 2027</small><b>250</b><span>6-month goal. About 21,250 euros recurring, about 25,000 euros overall.</span></li><li><small>30 November 2027</small><b>300</b><span>12-month goal. About 25,500 euros recurring, about 30,000 euros overall.</span></li><li class="bigg"><small>No date set</small><b>400</b><span>Big goal. About 400 people paying monthly, about 44,000 euros a month, the building bought, and coaching only because you want to.</span></li></ol>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from your starting numbers on 27 November 2026, not live data. Your members are in Club Planner.</p>
+  </div>
+  <ul class="stats"><li><b>176</b><strong>Active recurring adult members</strong><span>Plus 10 on grandfathered yearly memberships and about 25 kids.</span></li><li><b>About 3</b><strong>Members leaving a month</strong><span>9 recurring payments stopped in September, October and November.</span></li><li><b class="word">About 89 euros</b><strong>Average membership a month</strong><span>15,751 euros of monthly membership revenue, divided by 176.</span></li><li><b>64</b><strong>Leads last month</strong><span>24 booked a consultation, 18 came, 15 joined.</span></li></ul>
+</section>
+
+<!-- BEGIN reusable monthly scorecard.
+     Copy this section, and the "Monthly scorecard" rules in the style block, onto another plan page.
+     Set --p from that gym's member range. Mark today with class "here". Leave .mscore-hole empty for each later month.
+     The matching end comment is after this section. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>176 today. 250 by 30 June 2027.</h2>
+    </div>
+    <p class="aside">You are here at 176 recurring adult members, on 27 November 2026. The bars show the climb to 250, not from zero. Each empty ring is where we plot the actual number that month.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="Members. You are here at 176 on 27 November 2026. Targets are 182 in December, 188 in January, 201 in February, 213 in March, 225 in April, 238 in May and 250 on 30 June 2027. Empty rings are for the actual number each month.">
+    <li class="here" style="--p:26"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>176</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:32"><span class="mscore-hole" aria-hidden="true"></span><b>182</b><span class="mscore-bar" aria-hidden="true"></span><small>December</small></li>
+    <li style="--p:38"><span class="mscore-hole" aria-hidden="true"></span><b>188</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small></li>
+    <li style="--p:51"><span class="mscore-hole" aria-hidden="true"></span><b>201</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small></li>
+    <li style="--p:63"><span class="mscore-hole" aria-hidden="true"></span><b>213</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small></li>
+    <li style="--p:75"><span class="mscore-hole" aria-hidden="true"></span><b>225</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small></li>
+    <li style="--p:88"><span class="mscore-hole" aria-hidden="true"></span><b>238</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>250</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small></li>
+  </ol>
+  <!-- BEGIN reusable three levers.
+       Copy this block, and the ".levers" rules in the style block, onto every plan page.
+       Fill the three current figures for that gym. Do not add targets.
+       The matching end comment is after this block. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 89 euros</b><span>a month. 15,751 euros of monthly membership revenue across 176 members.</span></li>
+      <li><small>2. New joiners</small><b>About 7</b><span>a month. 22 recurring memberships started or restarted in September, October and November. 15 people joined last month.</span></li>
+      <li><small>3. Churn. Members who left</small><b>About 3</b><span>a month. 9 recurring payments stopped in September, October and November.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers -->
+</section>
+<!-- END reusable monthly scorecard -->
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>After Foundations, new members are left on their own.</h3><span>You said that after Foundations nothing really happens. You try to check in, but it is manual, so it gets forgotten, or it does not happen if you do not see them in class. No member has a written goal that you track. In the last Foundations group, 11 joined and 9 left, mostly new members.</span></li><li><h3>Members who want to leave are rarely spoken to.</h3><span>The reasons they give are time, a busy schedule, and movements they feel they cannot do. You ask why, and try to meet if the reason can be fixed. You have done exit calls with two or three people: they stayed a few more months, and one is still a member. Most do not come in for the call.</span></li><li><h3>Most leads never book, and nobody follows them up by hand.</h3><span>Last month 64 leads came in, and 24 booked a consultation. Nobody calls a new lead. If they do not book and do not reply to the automatic messages, nothing happens. If they miss the consultation you send a text, and if they do not answer, nothing more happens. When a Foundations group is full, you have almost no sales calls.</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>A written first 90 days for every new member.</h3><p>Map what happens from the first Foundations session to day 90: a welcome, a written goal, a check-in at the end of Foundations, then check-ins at day 30, day 60 and day 90. Maxime is already learning onboarding and check-ins, so the steps are written for Maxime to run.</p><p class="focus">Aim: the 90-day journey written down by 31 January, and every new member from February getting each check-in.</p></article><article class="card"><h3>A conversation with every member who asks to leave, and with members who stop coming.</h3><p>Call every member who asks to cancel, and push to get them on the call. Check each week who has not booked in 14 days, about 40 members on your guess, and call them before they cancel.</p><p class="focus">Aim: every cancellation request gets a call from January, and the weekly list of quiet members is checked every week.</p></article><article class="card"><h3>Follow up every lead, and fill two Foundations groups a month.</h3><p>Call every new lead, not only those who book. Anyone who does not book, misses the consultation or does not join gets followed up for two weeks. Run two Foundations intakes about two weeks apart, as you planned on 10 December, so there is room for twice as many starters.</p><p class="focus">Aim: every lead called, and two Foundations intakes running, from January.</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts. On these targets, about 15 new members and 3 leavers a month adds about 12 members a month. That takes 176 to about 188 by the end of January, 201 by the end of February and 213 by the end of March. The end of December is 182, halfway from 176 on 27 November to 188 at the end of January.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of January</th><th>End of February</th><th>End of March</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">About 7 (22 in September to November)</td><td data-label="End of January">15</td><td data-label="End of February">15</td><td data-label="End of March">15</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">About 3 (9 in September to November)</td><td data-label="End of January">3</td><td data-label="End of February">3</td><td data-label="End of March">2</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 89 euros</td><td data-label="End of January">About 89 euros</td><td data-label="End of February">About 89 euros</td><td data-label="End of March">About 89 euros</td></tr></tbody></table></div>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks are for bringing new members in. Record the ads and set up the funnel. Sales comes after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+  </details>
+</section>
+
+<section id="steps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: keeping the members your Foundations already bring in, and turning more leads into Foundations starters.</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: record the ads, and map the first 90 days</h3><div class="io"><b>What you do</b><ul><li>Record the ads and set up the acquisition funnel.</li><li>Run the sales calls yourself, and write your consultation steps down as you go.</li><li>Once: write down what happens to a new member from their first Foundations session to day 90.</li><li>Once: list the members who asked to cancel in the last 3 months, and the reason each gave.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: follow up every lead and every leaver</h3><div class="io"><b>What you do</b><ul><li>Each day, at a set time: call every new lead. Follow up anyone who does not book, misses or does not join.</li><li>Each cancellation request: a call with the member.</li><li>Each week: check who has not booked in 14 days, and call them.</li><li>Once: start the second Foundations intake, about two weeks after the first.</li><li>31 January: count members against 188.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: the 90-day journey running</h3><div class="io"><b>What you do</b><ul><li>Every new member: each check-in in the 90-day journey, run by Maxime from the written steps.</li><li>Each day: the lead calls and follow-ups carry on.</li><li>Every Thursday: join the Growth call on business management, which covers retention.</li><li>28 February: count members against 201.</li></ul></div></article></div>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>If we keep new members through their first three months, and follow up every lead and every leaver, CrossFit Brugge reaches 250 recurring members by 30 June 2027.</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>9. Review date</p>
+  <div class="card">
+    <p class="when">Thursday</p>
+    <h3>11am. The Growth call, every week.</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins.
+       Copy this block, and the ".checkins-note" rule in the style block, onto every plan page.
+       Label the first two by weeks after the plan starts. The 90-day review is around 1 March 2027.
+       The matching end comment is after this block. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after the plan starts. Week 6 check-in, 6 weeks after the plan starts. 90-day review. A one-to-one with Lewis, around 1 March 2027. We look again at the 6-month goal, and plan the next 90 days.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after the plan starts</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after the plan starts</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>We look again at the 6-month goal, and plan the next 90 days.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins -->
+</section>
+
+<footer class="foot">
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>Your starting numbers, 27 November 2026, and your calls with Lewis on 25 November and 10 December 2026. You have about 176 recurring adult members. Your Club Planner export lists 191 recurring membership records, which includes 5 kids&#x27; monthly memberships. 9 recurring payments stopped in September, October and November, about 3 a month. 22 started or restarted, about 7 a month. About 89 euros a member is 15,751.47 euros of monthly membership revenue in October divided by 176. On the 25 November call you put the average at about 85 to 90 euros. The monthly member targets are an even climb from 176 to your 6-month goal of 250 by 30 June 2027, about 12 more members a month (188, 201, 213, 225, 238, 250). December is 182, halfway between 176 on 27 November and 188 at the end of January, on that same even climb. Your 6-month figures, 250 recurring members, about 21,250 euros recurring and about 25,000 euros overall, are yours. Your 12-month figures, about 300 recurring members and about 30,000 euros a month, are yours. Your big goal, about 400 members and about 44,000 euros a month, is yours. 64 leads, 24 consultations booked, 18 attended and 15 joined last month are your figures. Figures in the targets table are targets, not forecasts.</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+</footer>
+</main>
+<script>
+(function(){
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  openFold();
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
+  mark();
+})();
+</script>
+
+</body></html>

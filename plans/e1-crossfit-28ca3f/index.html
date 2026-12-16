@@ -9,6 +9,55 @@
    Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
 .stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
 .road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+
+/* Monthly scorecard. Same block as the Mirella plan page.
+   --p is the bar length from 120 members (0) to 150 (100), so the climb from 130 shows, not from zero. */
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-chart .mscore-note{display:block;max-width:100%;font-size:16px;line-height:1.35;color:var(--muted)}
+@media (min-width:721px){
+  .mscore-chart .mscore-note{min-height:2.7em}
+}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+/* Three levers. Same block as the Mirella plan page.
+   The big figure is the current number. */
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .card{margin:8px 0 16px}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when" "mark pounds pounds";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+  .mscore-chart .mscore-note{grid-area:pounds}
+}
 </style>
 
 </head><body>
@@ -18,8 +67,10 @@
     <a href="#message">Message</a>
     <a href="#six">6 months</a>
     <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
     <a href="#challenges">Challenges</a>
     <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
     <a href="#steps">Next</a>
     <a href="#close">Close</a>
     <a href="#review">Review</a>
@@ -29,19 +80,19 @@
 
 <section class="hero" id="message">
   <p class="kick"><i class="dot"></i>1. The message</p>
-  <h1>We&#x27;re signing up more of the people you meet, so every meeting counts.</h1>
-  <p class="focus">Our focus: more sign-ups from the meetings you hold.</p>
+  <h1>If we get ads that bring in better leads, and every lead hears from you within the hour, E1 reaches 150 members and 35,000 to 40,000 pounds a month by 31 May 2027.</h1>
+  <p class="focus">Our focus: higher quality leads from your ads, called within the hour.</p>
 </section>
 
 <section id="six">
   <div class="shead">
     <div>
       <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
-      <h2>In 6 months, by 31 May 2027.</h2>
+      <h2>In 6 months, by 31 May 2027, E1 CrossFit should be at 150 members and 35,000 to 40,000 pounds a month.</h2>
     </div>
-    <p class="aside">Right now we&#x27;re getting every meeting outcome marked, so we can see where sign-ups are lost, and giving your working professionals ad a proper test.</p>
+    <p class="aside">Right now we&#x27;re recording new ads aimed at people who want to commit long term, and setting up the funnel behind them. You run the sales yourself and write the steps down, so the coach you hire can take sales on later.</p>
   </div>
-  <ol class="road" aria-label="Now: 94 leads and 18 sign-ups in the last 30 days. GymGrow data to 8 December 2026, live.; 31 December 2026: Every meeting outcome marked the same day. Milestone 1; 28 February 2027: Working professionals ads tested to 500 to 600 pounds of spend. Milestone 2; 31 May 2027: -. 6-month goal.; 12 months: A steady 150 members at E1, a full-time coach leading sales and retention, and a second site within 12 months. Big goal."><li class="today"><small>Now</small><b class="word">94 leads and 18 sign-ups in the last 30 days</b><span>GymGrow data to 8 December 2026, live.</span></li><li><small>31 December 2026</small><b class="word">Every meeting outcome marked the same day</b><span>Milestone 1</span></li><li><small>28 February 2027</small><b class="word">Working professionals ads tested to 500 to 600 pounds of spend</b><span>Milestone 2</span></li><li class="on"><small>31 May 2027</small><b>-</b><span>6-month goal.</span></li><li class="bigg"><small>12 months</small><b class="word">A steady 150 members at E1, a full-time coach leading sales and retention, and a second site within 12 months</b><span>Big goal.</span></li></ol>
+  <ol class="road" aria-label="Now: 130 adult recurring members. About 27,500 pounds in November. About 179 pounds a member a month. 31 May 2027: 150 members and 35,000 to 40,000 pounds a month. 6-month goal. 12 months: a steady 150 members at E1, about 40,000 pounds a month, and a team that looks after retention, sales and the admin. You coach 6 to 7 hours a week. Big goal: a second gym, both gyms above 40,000 pounds a month, and a bigger space where you can host large competitions."><li class="today"><small>Now</small><b>130</b><span>Adult recurring members. About 27,500 pounds in November. About 179 pounds a member a month.</span></li><li class="on"><small>31 May 2027</small><b>150</b><span>6-month goal. 35,000 to 40,000 pounds a month.</span></li><li><small>12 months</small><b>150</b><span>12-month goal. A steady 150 members, about 40,000 pounds a month, and a team that looks after retention, sales and the admin. You coach 6 to 7 hours a week.</span></li><li class="bigg"><small>Big goal</small><b class="word">A second gym</b><span>Both gyms above 40,000 pounds a month, and a bigger space where you can host large competitions.</span></li></ol>
 </section>
 
 <section id="members">
@@ -50,72 +101,116 @@
       <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
       <h2>Where the membership stands today.</h2>
     </div>
-    <p class="aside">Lead figures are live data to 8 December 2026. Member figures start once you have moved to GrowHQ.</p>
+    <p class="aside">From your starting numbers, sent on 9 December 2026, and your profit and loss for August to November. Member figures are yours, not live data.</p>
   </div>
-  <ul class="stats"><li><b>4,465</b><strong>Cash taken, last 30 days</strong><span>pounds</span></li><li><b class="word">About 4,592</b><strong>Monthly recurring revenue contracted</strong><span>pounds (live data)</span></li></ul>
+  <ul class="stats"><li><b>130</b><strong>Active paying members</strong><span>on recurring memberships. 85 on a 24 week commitment, 4 on 12 weeks, 12 on rolling 4 weeks, 8 on Mums and Babies. Plus 33 active 10 class packs.</span></li><li><b class="word">About 179 pounds</b><strong>Average membership a month</strong><span>23,332.58 pounds of recurring memberships in October, divided by 130</span></li><li><b>About 4</b><strong>Members leaving a month</strong><span>4 in September, 3 in October, about 6 in November. August, with 14, was an outlier.</span></li><li><b>18</b><strong>Members frozen right now</strong></li></ul>
 </section>
+
+<!-- BEGIN reusable monthly scorecard. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>130 today. 150 by 31 May 2027.</h2>
+    </div>
+    <p class="aside">You are here at 130 members. The bars show the climb to 150, not from zero. Each empty ring is where we plot the actual number that month. December usually brings moves and pauses, so it holds at 130. From January, 8 new members and 4 leaving adds 4 a month. The pounds under each bar are recurring memberships. By 31 May that is about 26,800 pounds, plus class packs, one-off passes and Wellhub.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="Members. You are here at 130, about 23,300 pounds of memberships. December holds at 130, about 23,300 pounds. January 134, 8 new and 4 leave, about 24,000 pounds. February 138, about 24,700 pounds. March 142, about 25,400 pounds. April 146, about 26,100 pounds. 31 May 150, about 26,800 pounds of memberships, plus class packs, one-off passes and Wellhub. Empty rings are for the actual number each month.">
+    <li class="here" style="--p:33"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>130</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small><span class="mscore-note">About 23,300 pounds</span></li>
+    <li style="--p:33"><span class="mscore-hole" aria-hidden="true"></span><b>130</b><span class="mscore-bar" aria-hidden="true"></span><small>December</small><span class="mscore-note">About 23,300 pounds</span></li>
+    <li style="--p:47"><span class="mscore-hole" aria-hidden="true"></span><b>134</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small><span class="mscore-note">8 new, 4 leave. About 24,000 pounds.</span></li>
+    <li style="--p:60"><span class="mscore-hole" aria-hidden="true"></span><b>138</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small><span class="mscore-note">8 new, 4 leave. About 24,700 pounds.</span></li>
+    <li style="--p:73"><span class="mscore-hole" aria-hidden="true"></span><b>142</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small><span class="mscore-note">8 new, 4 leave. About 25,400 pounds.</span></li>
+    <li style="--p:87"><span class="mscore-hole" aria-hidden="true"></span><b>146</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small><span class="mscore-note">8 new, 4 leave. About 26,100 pounds.</span></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>150</b><span class="mscore-bar" aria-hidden="true"></span><small>31 May</small><span class="mscore-note">8 new, 4 leave. About 26,800 pounds.</span></li>
+  </ol>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 179 pounds</b><span>a month. 23,332.58 pounds of recurring memberships in October, divided by 130.</span></li>
+      <li><small>2. New joiners</small><b class="word">About 10</b><span>in November. 14 in October. From January, the target is 8 or more a month.</span></li>
+      <li><small>3. Churn. Members who left</small><b>About 4</b><span>a month. 4 in September, 3 in October, about 6 in November.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers -->
+</section>
+<!-- END reusable monthly scorecard -->
 
 <section id="challenges">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
       <h2>What we found.</h2>
     </div>
   </div>
-  <ul class="stats three"><li><h3>Some meetings have no outcome marked.</h3><span>Of 36 meetings in the last 30 days, 18 attended and 15 missed, and 3 have no outcome. That hides the real sign-up rate.</span></li><li><h3>The sign-up rate is below target.</h3><span>41% sign up after attending against a target of 50%, and the show rate is 55%.</span></li><li><h3>Ads attract low-intent leads.</h3><span>Your working professionals ad set was paused after 113 pounds and 3 leads. A fair test needs about 3 times the intro price, so 500 to 600 pounds.</span></li></ul>
+  <ul class="stats three"><li><h3>Your ads bring in leads who are not ready to commit.</h3><span>You said the one thing to fix in the next 30 days is ads that bring in high quality leads. The ads that brought lots of leads brought low quality ones, and the change in style and qualification has left hardly any leads. The working professionals ads were paused after 113 pounds of spend and 3 leads, too early to judge them. You want people who think long term and are ready to invest.</span></li><li><h3>New leads wait too long to hear from a person.</h3><span>The median time before a lead hears from a real person is 15.4 hours. In November, 96 leads became 31 bookings, 21 people turned up and 7 joined.</span></li><li><h3>Follow-up stops too soon, and sales still sits with you.</h3><span>Leads who book but do not turn up are left after a few days if you hear nothing. You follow the general sales script, and some of your steps are written down, but not all. You tried handing consultations to another coach and it has not worked. Sales is the job you would hand over first, and the new coach you are hiring is meant to lead sales and retention.</span></li></ul>
 </section>
 
 <section id="solutions">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
       <h2>What we are going to do about each one.</h2>
     </div>
   </div>
-  <div class="sols"><article class="card"><h3>Mark every meeting the same day.</h3><p>Came or missed, and joined or not.</p><p class="focus">Aim: every outcome marked from 1 January.</p></article><article class="card"><h3>Re-run the working professionals ads properly.</h3><p>Spend 500 to 600 pounds before judging them, aimed at high income people who train inconsistently alone.</p><p class="focus">Aim: test complete by end of February.</p></article><article class="card"><h3>Move to GrowHQ when the blockers are fixed.</h3><p>4-week billing is live and Proven Programming is nearly done.</p><p class="focus">Aim: a move date agreed by end of February.</p></article></div>
+  <div class="sols"><article class="card"><h3>Ads for people ready to commit, tested properly.</h3><p>Record new ads that speak to people who want to train long term and want accountability, in their own words, not &quot;working professionals&quot;. Keep one qualifying question on the lead form. Give each new ad set enough spend to judge it, about 500 to 600 pounds, before pausing it.</p><p class="focus">Aim: new ads live by early January, and a fair test finished by the end of February.</p></article><article class="card"><h3>Every new lead called within the hour.</h3><p>Call every new lead within the hour it comes in, and everyone booked for tomorrow the day before. Mark came, missed, and joined or not the same day.</p><p class="focus">Aim: median first response under 1 hour from January.</p></article><article class="card"><h3>Keep following up, and write the sales steps down.</h3><p>Anyone who does not book, does not turn up, or does not join gets another call and a message, for two weeks, not a few days. Write the call, the consultation and the follow-up as short steps as you run them. When your new coach starts, they learn sales from those steps.</p><p class="focus">Aim: a two-week follow-up on every lead from January, and the sales steps written by the end of January.</p></article></div>
   <h3>The numbers we are tracking</h3>
-  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
-  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">18 in the last 30 days (live data)</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">-</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">-</td><td data-label="End of December">-</td><td data-label="End of January">-</td><td data-label="End of February">-</td></tr></tbody></table></div>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts. In December, about 4 new members replace about 4 leavers, so the membership holds at 130. From January, 8 new members a month covers about 4 leaving and adds 4.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">About 10 in November (call, 26 November)</td><td data-label="End of December">About 4</td><td data-label="End of January">8</td><td data-label="End of February">8</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">About 4 (4 in September, 3 in October, about 6 in November)</td><td data-label="End of December">About 4</td><td data-label="End of January">4</td><td data-label="End of February">4</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 179 pounds</td><td data-label="End of December">About 179 pounds</td><td data-label="End of January">About 179 pounds</td><td data-label="End of February">About 179 pounds</td></tr></tbody></table></div>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks are for bringing new members in. Record the ads and set up the funnel. Sales comes after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to your new coach later.</li></ul></div></article>
+  </details>
 </section>
 
 <section id="steps">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
       <h2>What you do, month by month.</h2>
     </div>
-    <p class="aside">Every step below serves our focus: more sign-ups from the meetings you hold.</p>
+    <p class="aside">Every step below serves our focus: higher quality leads from your ads, called within the hour.</p>
   </div>
-  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: clean numbers</h3><div class="io"><b>What you do</b><ul><li>Each meeting: mark came, missed, and joined or not the same day.</li><li>Once: finish the starting numbers questionnaire, so we can set targets.</li><li>Once: sort Instagram access in the CRM.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: the ad test</h3><div class="io"><b>What you do</b><ul><li>Once: relaunch the working professionals ads.</li><li>Each day: call every new lead.</li><li>Each booking: a call the day before.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: a decision on the move</h3><div class="io"><b>What you do</b><ul><li>Once: review the test and keep what works.</li><li>Every Thursday: join the Growth call.</li><li>28 February: count members against the path to 150.</li></ul></div></article></div>
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: new ads and the funnel</h3><div class="io"><b>What you do</b><ul><li>Once: record the new ads and set up the funnel.</li><li>Each day: call every new lead within the hour.</li><li>Each consultation: mark came, missed, and joined or not the same day.</li><li>Once: start writing the sales steps as you run your calls.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: every lead called within the hour</h3><div class="io"><b>What you do</b><ul><li>Each day: call every new lead within the hour, and everyone booked for tomorrow.</li><li>Each lead who does not book, turn up or join: follow up for two weeks.</li><li>Once: finish writing the sales steps.</li><li>Each week: check which new ads bring bookings and sign-ups, not just leads.</li><li>31 January: count members against 134.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: judge the ads and hand over sales</h3><div class="io"><b>What you do</b><ul><li>Once: review the new ads after about 500 to 600 pounds of spend each, and keep what brings members.</li><li>Once: walk your new coach through the written sales steps.</li><li>Every Thursday: join the Growth call.</li><li>28 February: count members against 138.</li></ul></div></article></div>
 </section>
 
 <section class="hero close" id="close">
-  <p class="kick"><i class="dot"></i>7. The message</p>
-  <h2>We&#x27;re signing up more of the people you meet, so every meeting counts.</h2>
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>If we get ads that bring in better leads, and every lead hears from you within the hour, E1 reaches 150 members and 35,000 to 40,000 pounds a month by 31 May 2027.</h2>
 </section>
 
 <section class="review-end" id="review">
-  <p class="kick"><i class="dot"></i>8. Review date</p>
+  <p class="kick"><i class="dot"></i>9. Review date</p>
   <div class="card">
     <p class="when">Thursday</p>
     <h3>11am. The Growth call, every week.</h3>
     <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
   </div>
-  <div class="shead">
-    <div>
-      <h2>A one-to-one with Lewis, around 1 March 2027.</h2>
-    </div>
-    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
+  <!-- BEGIN reusable check-ins. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after the plan starts. Week 6 check-in, 6 weeks after the plan starts. 90-day review. A one-to-one with Lewis, around 1 March 2027. We look again at the 6-month goal, and plan the next 90 days.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after the plan starts</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after the plan starts</span></li>
+      <li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 1 March 2027.</b><span>We look again at the 6-month goal, and plan the next 90 days.</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
   </div>
+  <!-- END reusable check-ins -->
 </section>
 
 <footer class="foot">
   <details class="fold">
     <summary>Where these numbers come from</summary>
-    <ol><li>Our call, 26 November 2026. GrowHQ data for E1, 1 September to 8 December 2026. Figures in the targets table are targets, not forecasts.</li></ol>
+    <ol><li>Your starting numbers and profit and loss, sent 9 December 2026. Our call, 26 November 2026. You have 130 adult recurring members. Recurring memberships brought in 23,332.58 pounds in October, about 179 pounds a member. Total income was 22,915 pounds in August, 24,421 pounds in September, 29,168 pounds in October and 27,483 pounds in November. The monthly member targets hold December at 130, then add 4 a month from January: 8 new members less about 4 leaving. Your 6-month goal of 150 members and 35,000 to 40,000 pounds a month is yours. Figures in the targets table are targets, not forecasts.</li></ol>
   </details>
   <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
-  <p>Prepared by Lewis Clare, GymGrow. Prepared 8 December 2026.</p>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 16 December 2026.</p>
 </footer>
 </main>
 <script>
@@ -123,6 +218,14 @@
   var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
   if(old[location.hash]) location.replace(old[location.hash]);
   else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  openFold();
   var links=[].slice.call(document.querySelectorAll('.jump a'));
   var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function mark(){
@@ -137,7 +240,7 @@
     });
   }
   document.addEventListener('scroll', mark, {passive:true});
-  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
   mark();
 })();
 </script>

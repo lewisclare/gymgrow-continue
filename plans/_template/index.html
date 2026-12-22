@@ -1,0 +1,273 @@
+<!doctype html><html lang="en-GB"><head>
+<meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{GYM_NAME}}: Your plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/plans/plan.css">
+<style>
+/* Challenge headings. plan.css on main has no .stats.three h3 yet (that rule is in PR #121).
+   Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
+.stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
+.road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+
+/* Monthly scorecard. Reusable block for every plan page.
+   Move these rules into plan.css when the scorecard is shared.
+   They use the plan.css variables (--bg, --line, --fg, --muted, --lime, --display).
+   Copy them with the section marked "reusable monthly scorecard".
+   --p is the bar length from 140 members (0) to 200 (100), so the climb from {{MEMBERS_NOW}} to {{MEMBERS_6_MONTH}} shows. */
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+/* Three levers. Reusable block for every plan page.
+   Move these rules into plan.css with the scorecard.
+   Copy them with the section marked "reusable three levers".
+   Fill the current figure only. Do not add a target. */
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+/* Check-in row. Reusable block for every plan page.
+   Move this rule into plan.css with the scorecard.
+   The row uses the existing .road dots. Copy it with the block marked "reusable check-ins".
+   The first two steps stay as weeks after onboarding. Keep the 90-day wording already on the page. */
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+}
+.mscore .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .sols{margin:4px 0 18px}
+@media (max-width:720px){
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+}
+</style>
+
+</head><body>
+<header class="topbar"><div class="topin">
+  <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>{{GYM_NAME}}</b><span>{{OWNER_NAME}}&#x27;s plan</span></span></div>
+  <nav class="jump" aria-label="On this page">
+    <a href="#message">Message</a>
+    <a href="#six">6 months</a>
+    <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
+    <a href="#challenges">Challenges</a>
+    <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
+    <a href="#steps">Next</a>
+    <a href="#questions">Questions</a>
+    <a href="#close">Close</a>
+    <a href="#review">Review</a>
+  </nav>
+</div></header>
+<main class="wrap">
+
+<section class="hero" id="message">
+  <p class="kick"><i class="dot"></i>1. The message</p>
+  <h1>{{KEY_MESSAGE}}</h1>
+  <p class="focus">{{FOCUS}}</p>
+</section>
+
+<section id="six">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
+      <h2>In 6 months, by {{DATE_6_MONTH}}, {{GYM_NAME}} should be at {{MEMBERS_6_MONTH}} members and {{REVENUE_6_MONTH}} a month.</h2>
+    </div>
+    <p class="aside">{{NOW_ASIDE}}</p>
+  </div>
+  <ol class="road" aria-label="Now: {{MEMBERS_NOW}}. {{DATE_NOW}}. {{DATE_6_MONTH}}: {{MEMBERS_6_MONTH}}. {{DATE_12_MONTH}}: {{MEMBERS_12_MONTH}}. {{BIG_GOAL}}."><li class="today"><small>Now</small><b>{{MEMBERS_NOW}}</b><span>{{DATE_NOW}}</span></li><li class="on"><small>{{DATE_6_MONTH}}</small><b>{{MEMBERS_6_MONTH}}</b><span>6-month goal. {{REVENUE_6_MONTH}} a month.</span></li><li><small>{{DATE_12_MONTH}}</small><b>{{MEMBERS_12_MONTH}}</b><span>12-month goal. {{REVENUE_12_MONTH}} a month.</span></li><li class="bigg"><small>No date set</small><b class="word">{{BIG_GOAL}}</b><span>{{BIG_GOAL_NOTE}}</span></li></ol>
+</section>
+
+<section id="members">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
+      <h2>Where the membership stands today.</h2>
+    </div>
+    <p class="aside">These figures are from the starting numbers on {{DATE_NOW}}, not live data. Members are on {{BOOKING_SYSTEM}}.</p>
+  </div>
+  <ul class="stats"><li><b>{{MEMBERS_NOW}}</b><strong>Active paying members</strong><span>{{MEMBERS_NOTE}}</span></li><li><b>{{CHURN}}</b><strong>Members leaving a month</strong><span>{{CHURN_NOTE}}</span></li><li><b class="word">{{ARPM}}</b><strong>Average membership a month</strong><span>{{ARPM_BASIS}}</span></li><li><b>{{LEADS}}</b><strong>{{LEADS_LABEL}}</strong><span>{{LEADS_NOTE}}</span></li></ul>
+</section>
+
+<!-- BEGIN reusable monthly scorecard.
+     Copy this section, and the "Monthly scorecard" rules in the style block, onto another plan page.
+     Set --p from that gym's member range. Mark today with class "here". Leave .mscore-hole empty for each later month.
+     The matching end comment is after this section. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>{{MEMBERS_NOW}} today. {{MEMBERS_6_MONTH}} by {{DATE_6_MONTH}}.</h2>
+    </div>
+    <p class="aside">You are here at {{MEMBERS_NOW}} members, on {{DATE_NOW}}. The bars show the climb to {{MEMBERS_6_MONTH}}, not from zero. Each empty ring is where we plot the actual number that month.</p>
+  </div>
+  <ol class="mscore-chart" aria-label="Members. You are here at {{MEMBERS_NOW}} on {{DATE_NOW}}. Targets climb to {{MEMBERS_6_MONTH}} on {{DATE_6_MONTH}}. Empty rings are for the actual number each month.">
+    <li class="here" style="--p:{{P_NOW}}"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>{{MEMBERS_NOW}}</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:{{P_M1}}"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_M1}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{MONTH_1}}</small></li>
+    <li style="--p:{{P_M2}}"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_M2}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{MONTH_2}}</small></li>
+    <li style="--p:{{P_M3}}"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_M3}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{MONTH_3}}</small></li>
+    <li style="--p:{{P_M4}}"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_M4}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{MONTH_4}}</small></li>
+    <li style="--p:{{P_M5}}"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_M5}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{MONTH_5}}</small></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>{{MEMBERS_6_MONTH}}</b><span class="mscore-bar" aria-hidden="true"></span><small>{{DATE_6_MONTH_SHORT}}</small></li>
+  </ol>
+  <!-- BEGIN reusable three levers.
+       Copy this block, and the ".levers" rules in the style block, onto every plan page.
+       Fill the three current figures for that gym. Do not add targets.
+       The matching end comment is after this block. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">{{ARPM}}</b><span>{{ARPM_BASIS}}</span></li>
+      <li><small>2. New joiners</small><b>{{NEW_JOINERS}}</b><span>{{NEW_JOINERS_WHEN}}</span></li>
+      <li><small>3. Churn. Members who left</small><b>{{CHURN}}</b><span>{{CHURN_NOTE}}</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers -->
+</section>
+<!-- END reusable monthly scorecard -->
+
+<section id="challenges">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
+      <h2>What we found.</h2>
+    </div>
+  </div>
+  <ul class="stats three"><li><h3>{{CHALLENGE_1_TITLE}}</h3><span>{{CHALLENGE_1}}</span></li><li><h3>{{CHALLENGE_2_TITLE}}</h3><span>{{CHALLENGE_2}}</span></li><li><h3>{{CHALLENGE_3_TITLE}}</h3><span>{{CHALLENGE_3}}</span></li></ul>
+</section>
+
+<section id="solutions">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
+      <h2>What we are going to do about each one.</h2>
+    </div>
+  </div>
+  <div class="sols"><article class="card"><h3>{{SOLUTION_1_TITLE}}</h3><p>{{SOLUTION_1}}</p><p class="focus">{{SOLUTION_1_AIM}}</p></article><article class="card"><h3>{{SOLUTION_2_TITLE}}</h3><p>{{SOLUTION_2}}</p><p class="focus">{{SOLUTION_2_AIM}}</p></article><article class="card"><h3>{{SOLUTION_3_TITLE}}</h3><p>{{SOLUTION_3}}</p><p class="focus">{{SOLUTION_3_AIM}}</p></article></div>
+  <h3>The numbers we are tracking</h3>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts. {{TRACKING_NOTE}}</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">{{NEW_JOINERS_TODAY}}</td><td data-label="End of December">{{JOINS_HOLD}}</td><td data-label="End of January">{{JOINS_M1}}</td><td data-label="End of February">{{JOINS_M2}}</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">{{CHURN_NOTE}}</td><td data-label="End of December">{{CHURN}}</td><td data-label="End of January">{{CHURN}}</td><td data-label="End of February">{{CHURN}}</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">{{ARPM}}</td><td data-label="End of December">{{ARPM}}</td><td data-label="End of January">{{ARPM}}</td><td data-label="End of February">{{ARPM}}</td></tr></tbody></table></div>
+</section>
+
+<section id="weeks">
+  <details class="fold mfold">
+    <summary>First two weeks</summary>
+    <p>These two weeks are for bringing new members in. Record the ads and set up the funnel. Sales comes after that.</p>
+    <article class="card"><div class="io"><b>What you do</b><ul><li>Record the ads.</li><li>Set up the acquisition funnel.</li><li>Run the sales calls yourself first.</li><li>Write the sales steps down as you go, so you can hand them to someone on your team later.</li></ul></div></article>
+  </details>
+</section>
+
+<section id="steps">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
+      <h2>What you do, month by month.</h2>
+    </div>
+    <p class="aside">Every step below serves our focus: {{FOCUS}}</p>
+  </div>
+  <div class="sols"><article class="card month now"><p class="when">{{MONTH_A}}</p><h3>{{MONTH_A_TITLE}}</h3><div class="io"><b>What you do</b><ul><li>{{MONTH_A_STEP_1}}</li><li>{{MONTH_A_STEP_2}}</li><li>{{MONTH_A_STEP_3}}</li></ul></div></article><article class="card month"><p class="when">{{MONTH_B}}</p><h3>{{MONTH_B_TITLE}}</h3><div class="io"><b>What you do</b><ul><li>{{MONTH_B_STEP_1}}</li><li>{{MONTH_B_STEP_2}}</li></ul></div></article><article class="card month"><p class="when">{{MONTH_C}}</p><h3>{{MONTH_C_TITLE}}</h3><div class="io"><b>What you do</b><ul><li>{{MONTH_C_STEP_1}}</li><li>{{MONTH_C_STEP_2}}</li></ul></div></article></div>
+</section>
+
+<section id="questions">
+  <details class="fold mfold">
+    <summary>Questions for your onboarding call</summary>
+    <p>These are the gaps in your form. Where you do not know, say so. A guess is fine if you mark it as a guess.</p>
+    <article class="card"><div class="io"><b>Please bring answers to these</b><ul><li>{{GAP_1}}</li><li>{{GAP_2}}</li><li>{{GAP_3}}</li></ul></div></article></article>
+  </details>
+</section>
+
+<section class="hero close" id="close">
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>{{KEY_MESSAGE}}</h2>
+</section>
+
+<section class="review-end" id="review">
+  <p class="kick"><i class="dot"></i>9. Review date</p>
+  <div class="card">
+    <p class="when">{{GROWTH_CALL_DAY}}</p>
+    <h3>{{GROWTH_CALL_TIME}}</h3>
+    <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
+  </div>
+  <!-- BEGIN reusable check-ins.
+       Copy this block, and the ".checkins-note" rule in the style block, onto every plan page.
+       Label the first two by weeks after onboarding only. Keep that gym's 90-day date and time text as it already is.
+       The matching end comment is after this block. -->
+  <div class="checkins">
+    <ol class="road" aria-label="Week 2 check-in, 2 weeks after onboarding. Week 6 check-in, 6 weeks after onboarding. 90-day review. {{REVIEW_LINE}} {{REVIEW_NOTE}}.">
+      <li class="today"><small>Week 2 check-in</small><b class="word">2 weeks</b><span>after onboarding</span></li>
+      <li><small>Week 6 check-in</small><b class="word">6 weeks</b><span>after onboarding</span></li>
+      <li class="on"><small>90-day review</small><b class="word">{{REVIEW_LINE}}</b><span>{{REVIEW_NOTE}}</span></li>
+    </ol>
+    <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
+  </div>
+  <!-- END reusable check-ins -->
+</section>
+
+<footer class="foot">
+  <details class="fold">
+    <summary>Where these numbers come from</summary>
+    <ol><li>{{SOURCES}}</li></ol>
+  </details>
+  <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared {{PREPARED_DATE}}.</p>
+</footer>
+</main>
+<script>
+(function(){
+  var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
+  if(old[location.hash]) location.replace(old[location.hash]);
+  else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  openFold();
+  var links=[].slice.call(document.querySelectorAll('.jump a'));
+  var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function mark(){
+    var line=document.querySelector('.topbar').getBoundingClientRect().bottom+140, cur=ids[0];
+    ids.forEach(function(el){
+      if(!el) return;
+      var head=el.querySelector('h1,h2,h3')||el;
+      if(head.getBoundingClientRect().top<=line) cur=el;
+    });
+    links.forEach(function(a){
+      a.setAttribute('aria-current', (cur && a.getAttribute('href')==='#'+cur.id) ? 'true' : 'false');
+    });
+  }
+  document.addEventListener('scroll', mark, {passive:true});
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
+  mark();
+})();
+</script>
+
+</body></html>

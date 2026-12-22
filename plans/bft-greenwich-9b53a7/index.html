@@ -9,17 +9,69 @@
    Kept on the page so it does not depend on plan.css changing, and it matches that rule. */
 .stats.three h3{font-size:clamp(22px,2.4vw,28px);letter-spacing:-.03em;line-height:1.25;margin:0}
 .road b.word{font-size:clamp(22px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+#six .road{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:640px){
+  #six .road{grid-template-columns:1fr}
+}
+.jump{max-width:100%;overflow-x:auto}
+
+/* Monthly scorecard. Same block as the Mirella plan page.
+   --p is the bar length from 120 members (0) to 150 (100), so the climb from 130 shows, not from zero. */
+.mscore-chart{list-style:none;margin:0;padding:8px 0 0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;align-items:end}
+.mscore-chart li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0;text-align:center}
+.mscore-chart b{font-family:var(--display);font-size:clamp(26px,3vw,40px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.mscore-chart small{font-size:16px;line-height:1.3;color:var(--body)}
+.mscore-chart .mscore-note{display:block;max-width:100%;font-size:16px;line-height:1.35;color:var(--muted)}
+@media (min-width:721px){
+  .mscore-chart .mscore-note{min-height:2.7em}
+}
+.mscore-bar{display:block;width:min(100%,56px);height:calc(var(--p) * 1.7px);min-height:36px;border-radius:14px 14px 6px 6px;background:var(--line)}
+.mscore-chart .here b,.mscore-chart .here small{color:var(--lime)}
+.mscore-chart .here small{font-weight:700}
+.mscore-chart .here .mscore-bar,.mscore-chart .goal .mscore-bar{background:var(--lime)}
+.mscore-chart .mscore-hole{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px dashed var(--muted);box-sizing:border-box;background:transparent}
+.mscore-chart .here-fill{border-style:solid;border-color:var(--lime);background:var(--lime)}
+/* Three levers. Same block as the Mirella plan page.
+   The big figure is the current number. */
+.levers{margin-top:20px}
+.levers ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.levers li{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:22px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.levers small{font-size:16px;line-height:1.3;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.levers b{font-family:var(--display);font-size:clamp(32px,4vw,44px);font-weight:700;letter-spacing:-.04em;line-height:1;color:var(--fg)}
+.levers b.word{font-size:clamp(26px,3vw,34px);letter-spacing:-.03em;line-height:1.05}
+.levers li span{font-size:16px;line-height:1.45;color:var(--body)}
+.levers-why{margin:14px 0 0;font-size:16px;line-height:1.45;color:var(--muted)}
+.levers-due{margin:6px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.checkins-note{margin:8px 0 0;font-size:16px;line-height:1.45;color:var(--lime);font-weight:600}
+.mfold{border:1px solid var(--line);border-radius:18px;padding:4px 18px}
+.mfold>summary{min-height:44px;display:flex;align-items:center;font-size:18px;font-weight:700;color:var(--fg);cursor:pointer}
+.mfold .card{margin:8px 0 16px}
+@media (max-width:720px){
+  .levers ol{grid-template-columns:1fr}
+  .mscore-chart{grid-template-columns:1fr;gap:0;padding:0}
+  .mscore-chart li{display:grid;grid-template-columns:28px 1fr auto;grid-template-areas:"mark num tag" "mark bar bar" "mark when when" "mark pounds pounds";align-items:center;text-align:left;gap:6px 12px;padding:16px 0;border-top:1px solid var(--line)}
+  .mscore-chart li:first-child{border-top:0}
+  .mscore-chart .mscore-hole{display:block;grid-area:mark;width:18px;height:18px;justify-self:center}
+  .mscore-chart .here-fill{box-shadow:0 0 0 5px rgba(212,255,58,.18)}
+  .mscore-chart b{grid-area:num;font-size:36px}
+  .mscore-bar{grid-area:bar;width:calc(var(--p) * 1%);max-width:100%;height:12px;min-height:12px;border-radius:99px}
+  .mscore-chart small{grid-area:when}
+  .mscore-chart .mscore-note{grid-area:pounds}
+}
 </style>
 
-</head><body>
+</head>
+<body>
 <header class="topbar"><div class="topin">
   <div class="brand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"><span class="gym"><b>BFT Greenwich</b><span>Karen&#x27;s plan</span></span></div>
   <nav class="jump" aria-label="On this page">
     <a href="#message">Message</a>
     <a href="#six">6 months</a>
     <a href="#members">Members</a>
+    <a href="#scorecard">Scorecard</a>
     <a href="#challenges">Challenges</a>
     <a href="#solutions">Solutions</a>
+    <a href="#weeks">Weeks</a>
     <a href="#steps">Next</a>
     <a href="#close">Close</a>
     <a href="#review">Review</a>
@@ -29,97 +81,133 @@
 
 <section class="hero" id="message">
   <p class="kick"><i class="dot"></i>1. The message</p>
-  <h1>Plenty of people ask about BFT Greenwich, but most who book never turn up. If every person who books gets a call the day before, you&#x27;ll get far more new members from the ads you already run. That&#x27;s our focus.</h1>
-  <p class="focus">Our focus: getting more new members.</p>
+  <h1>If we keep more of the members you have, go back to the 28 days for 200 pounds offer, and follow up every lead, BFT Greenwich reaches 250 members by 30 June 2027 and 200 full-paying members within 12 months.</h1>
+  <p class="focus">Our focus: keeping the members you have, and turning starters on the 200 pounds, 28-day offer into full-paying members.</p>
 </section>
 
 <section id="six">
   <div class="shead">
     <div>
       <p class="kick"><i class="dot"></i>2. The 6-month plan</p>
-      <h2>In 6 months, by 31 May 2027, BFT Greenwich should be signing up 18 or more people every month.</h2>
+      <h2>In 6 months, by 30 June 2027, BFT Greenwich should be at 250 members. Within 12 months, 200 members should be paying the full rate of 110 pounds every two weeks.</h2>
     </div>
-    <p class="aside">Right now we&#x27;re calling everyone who books, so more of them turn up.</p>
+    <p class="aside">Right now we&#x27;re setting up the 28 days for 200 pounds offer for January, and putting a follow-up process in place for leads and for members who stop coming.</p>
   </div>
-  <ol class="road" aria-label="Now: About 12. Sign-ups a month. Grow Sales, September to November 2026.; 31 December 2026: Every booking called the day before. Milestone 1; 28 February 2027: 18. Sign-ups a month.; 31 May 2027: 18. 6-month goal. Or more every month, with half of bookings turning up."><li class="today"><small>Now</small><b>About 12</b><span>Sign-ups a month. Grow Sales, September to November 2026.</span></li><li><small>31 December 2026</small><b class="word">Every booking called the day before</b><span>Milestone 1</span></li><li><small>28 February 2027</small><b>18</b><span>Sign-ups a month.</span></li><li class="on"><small>31 May 2027</small><b>18</b><span>6-month goal. Or more every month, with half of bookings turning up.</span></li></ol>
-  <p>From September to November your ads brought 589 new leads for about 4,500 pounds, under 10 pounds a lead. 35 people signed up.</p>
+  <ol class="road"><li class="today"><small>Now</small><b>180</b><span>Members, including 40 paused over Christmas. 142 active today. 90 pay the full rate.</span></li><li class="on"><small>30 June 2027</small><b>250</b><span>6-month goal. Your goal: from 180 to 250, 70 more members, about 37% growth.</span></li><li><small>12 months</small><b>200</b><span>12-month goal. Members paying the full rate of 110 pounds every two weeks, about 47,667 pounds a month from full-paying members alone.</span></li><li class="bigg"><small>Big goal</small><b>10,000</b><span>pounds. At least 10,000 pounds a month profit, and 10,000 pounds a month take-home pay, from a business that grows without relying only on you, with a dedicated salesperson.</span></li></ol>
 </section>
 
 <section id="members">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>3. Members, and who is leaving</p>
+      <p class="kick"><i class="dot"></i>3. Members and who is leaving</p>
       <h2>Where the membership stands today.</h2>
     </div>
-    <p class="aside">These figures are from Grow Sales. Your member figures start once your members are on GrowHQ.</p>
+    <p class="aside">From your starting numbers, filled in by 21 December 2026. Member figures are yours, not live data. Your members are in Glofox.</p>
   </div>
-  <ul class="stats"><li><b>7,690</b><strong>Monthly recurring revenue under contract</strong><span>pounds</span></li><li><b>24,285</b><strong>Cash collected</strong><span>pounds, September to November</span></li></ul>
+  <ul class="stats"><li><b>180</b><strong>Members</strong><span>140 active and 40 paused over Christmas. You also gave 142 active members, all adults on a recurring membership.</span></li><li><b>90</b><strong>Members paying the full rate</strong><span>110 pounds every two weeks. The rest are on reduced rates: 20 at 80, 10 at 90, 40 at 95 and 25 at 100 pounds every two weeks.</span></li><li><b>About 13</b><strong>Members leaving a month</strong><span>16 cancelled in September, 14 in October and 9 in November.</span></li><li><b>48</b><strong>Joined in September to November</strong><span>26 in September, 13 in October and 9 in November.</span></li><li><b class="word">43,579 pounds</b><strong>Last month</strong><span>Recurring revenue including extras. September about 41,000, October about 43,000, November about 43,000 pounds. Profit: 10,000, 10,300 and 11,600 pounds.</span></li></ul>
 </section>
+
+<!-- BEGIN reusable monthly scorecard. -->
+<section class="mscore" id="scorecard">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>4. Scorecard</p>
+      <h2>180 today. 250 by 30 June 2027.</h2>
+    </div>
+    <p class="aside">You are here at 180 members, counting the 40 paused over Christmas. The bars show the climb to 250, not from zero. Each empty ring is where we plot the actual number that month. December holds at 180 while members are paused. From January, 24 new members and 12 leaving adds 12 a month, apart from April, which adds 10.</p>
+  </div>
+  <ol class="mscore-chart">
+    <li class="here" style="--p:12"><span class="mscore-hole here-fill" aria-hidden="true"></span><b>180</b><span class="mscore-bar" aria-hidden="true"></span><small>You are here</small></li>
+    <li style="--p:12"><span class="mscore-hole" aria-hidden="true"></span><b>180</b><span class="mscore-bar" aria-hidden="true"></span><small>December</small></li>
+    <li style="--p:28"><span class="mscore-hole" aria-hidden="true"></span><b>192</b><span class="mscore-bar" aria-hidden="true"></span><small>January</small><span class="mscore-note">24 new, 12 leave.</span></li>
+    <li style="--p:42"><span class="mscore-hole" aria-hidden="true"></span><b>204</b><span class="mscore-bar" aria-hidden="true"></span><small>February</small><span class="mscore-note">24 new, 12 leave.</span></li>
+    <li style="--p:57"><span class="mscore-hole" aria-hidden="true"></span><b>216</b><span class="mscore-bar" aria-hidden="true"></span><small>March</small><span class="mscore-note">24 new, 12 leave.</span></li>
+    <li style="--p:70"><span class="mscore-hole" aria-hidden="true"></span><b>226</b><span class="mscore-bar" aria-hidden="true"></span><small>April</small><span class="mscore-note">24 new, 12 leave.</span></li>
+    <li style="--p:85"><span class="mscore-hole" aria-hidden="true"></span><b>238</b><span class="mscore-bar" aria-hidden="true"></span><small>May</small><span class="mscore-note">24 new, 12 leave.</span></li>
+    <li class="goal" style="--p:100"><span class="mscore-hole" aria-hidden="true"></span><b>250</b><span class="mscore-bar" aria-hidden="true"></span><small>30 June</small><span class="mscore-note">24 new, 12 leave.</span></li>
+  </ol>
+  <!-- BEGIN reusable three levers. -->
+  <div class="levers">
+    <ol>
+      <li><small>1. Average revenue per member</small><b class="word">About 219 pounds</b><span>a month. Your price breakdown adds up to about 40,517 pounds a month across 185 memberships.</span></li>
+      <li><small>2. New joiners</small><b class="word">About 16</b><span>a month. 48 joined in September, October and November, falling from 26 to 13 to 9.</span></li>
+      <li><small>3. Churn. Members who left</small><b>About 13</b><span>a month. 39 cancelled in September, October and November.</span></li>
+    </ol>
+    <p class="levers-why">New joiners minus churn grows your members. Members times average revenue is your monthly revenue.</p>
+    <p class="levers-due">Bring these three numbers to the monthly call.</p>
+  </div>
+  <!-- END reusable three levers -->
+</section>
+<!-- END reusable monthly scorecard -->
 
 <section id="challenges">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>4. Three challenges</p>
+      <p class="kick"><i class="dot"></i>5. Three challenges</p>
       <h2>What we found.</h2>
     </div>
   </div>
-  <ul class="stats three"><li><h3>Most people who book don&#x27;t turn up.</h3><span>From September to November, 48 people came to their consultation and 102 didn&#x27;t. That&#x27;s 32% turning up. 46 of 171 bookings had a call the day before.</span></li><li><h3>Most leads never hear from a person.</h3><b>416</b><span>416 leads on the board have no booking, and 13% of them have had a call. In November, 31 of 265 new leads booked (12%).</span></li><li><h3>Your ads haven&#x27;t changed since September.</h3><span>Your last new ad went live on 24 September. Ads shown to the same people again and again bring fewer leads over time.</span></li></ul>
+  <ul class="stats three"><li><h3>Members are leaving as fast as new ones join.</h3><span>48 people joined in September, October and November, and 39 cancelled. In October and November, joins and cancellations were level: 13 and 14, then 9 and 9. When a member asks to cancel, nothing is in place beyond an email, with 2 weeks&#x27; notice. The reasons you hear are lack of time, cost, moving away and injury. You guess about 20% of members haven&#x27;t visited in the last 14 days, and you message them yourself.</span></li><li><h3>The intro offer has moved away from the one that worked.</h3><span>You are currently running a 6-week programme for 149 pounds. On the recent campaign, 87 leads cost 836 pounds, about 9.61 pounds a lead, and about 15 people signed up, about 56 pounds of ad spend per starter. On the call on 21 December you said the 28 days for 200 pounds worked well before, and agreed to go back to it in January. You want to know how to structure the 200 pounds cashback offer, and how the 149 pounds heart rate monitor, which is mandatory for full members, can be part of it without hurting profit.</span></li><li><h3>Leads who don&#x27;t join are not followed up, and sales sits with you.</h3><span>You said there is no follow-up process for leads who don&#x27;t book, don&#x27;t turn up or don&#x27;t join. New leads get a phone conversation, but you don&#x27;t have the booking, attendance or join numbers. People can join on the franchise website, but it isn&#x27;t an easy process and it can&#x27;t be changed. You work Monday to Friday, 8am to 9pm, and you handle sales yourself. Your goal is to hire a dedicated salesperson.</span></li></ul>
 </section>
 
 <section id="solutions">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>5. Solutions</p>
+      <p class="kick"><i class="dot"></i>6. Solutions</p>
       <h2>What we are going to do about each one.</h2>
     </div>
   </div>
-  <div class="sols"><article class="card"><h3>Call everyone the day before their consultation.</h3><p>A call from a person the day before every booking, and a call to rebook anyone who misses.</p><p class="focus">Aim: half of bookings turning up every week by end of January.</p></article><article class="card"><h3>Call every new lead within one working day.</h3><p>A daily calling slot for new leads, then work back through the 416 older leads, newest first.</p><p class="focus">Aim: lead to booking at 25% by end of February.</p></article><article class="card"><h3>Launch new ads every two weeks.</h3><p>Build on the ads that work, like &quot;Greenwich professionals, if you&#x27;ve finished work tired...&quot;, with fresh versions for men and women.</p><p class="focus">Aim: a new ad live at least every two weeks from January.</p></article></div>
+  <div class="sols"><article class="card"><h3>A call with every member who asks to cancel, and a weekly check on members who stop coming.</h3><p>Call every member who asks to cancel before their 2 weeks&#x27; notice runs out, and offer a pause instead of a cancellation where the reason is time, cost or injury. Each week, list members who haven&#x27;t visited in 14 days and call them. Keep the in-person onboarding session you already run, and add a check-in at day 30, day 60 and day 90 for every new member.</p><p class="focus">Aim: every cancellation request gets a call from January, and fewer members leaving each month.</p></article><article class="card"><h3>Back to 28 days for 200 pounds, with the cashback and heart rate monitor built in.</h3><p>Launch the 28 days for 200 pounds offer in January, as agreed on 21 December. Agree how the cashback works, and whether it goes towards the 149 pounds heart rate monitor when a starter becomes a full member. Before their 28 days end, every starter has a conversation about becoming a full-paying member.</p><p class="focus">Aim: the offer live in January, and the cashback and heart rate monitor structure agreed on the onboarding call.</p></article><article class="card"><h3>A follow-up process for every lead, written down so a salesperson can run it.</h3><p>Every new lead gets a call from a person, and anyone who doesn&#x27;t book, doesn&#x27;t turn up or doesn&#x27;t join gets followed up for two weeks. Record for each lead: booked, came, started the programme, and joined as a member. Write the call and the follow-up steps down as you run them, so the salesperson you plan to hire can learn them.</p><p class="focus">Aim: a two-week follow-up on every lead from January, and the sales steps written down by the end of January.</p></article></div>
   <h3>The numbers we are tracking</h3>
-  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts.</p>
-  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">About 12 sign-ups</td><td data-label="End of December">-</td><td data-label="End of January">15</td><td data-label="End of February">18</td></tr></tbody></table></div>
+  <p>We track the same three numbers for every gym: new members joining, members leaving, and revenue per member. Your monthly targets. They are targets, not forecasts. In December the membership holds at 180 while members are paused. From January, 24 new members a month covers about 12 leaving and adds 12.</p>
+  <div class="deliver track"><table><thead><tr><th>Number</th><th>Today</th><th>End of December</th><th>End of January</th><th>End of February</th></tr></thead><tbody><tr><td data-label="Number">New members joining a month</td><td data-label="Today">About 16 (48 in September to November)</td><td data-label="End of December">To confirm</td><td data-label="End of January">24</td><td data-label="End of February">24</td></tr><tr><td data-label="Number">Members leaving a month</td><td data-label="Today">About 13 (39 in September to November)</td><td data-label="End of December">To confirm</td><td data-label="End of January">12</td><td data-label="End of February">12</td></tr><tr><td data-label="Number">Revenue per member a month</td><td data-label="Today">About 219 pounds</td><td data-label="End of December">About 219 pounds</td><td data-label="End of January">About 219 pounds</td><td data-label="End of February">About 219 pounds</td></tr></tbody></table></div>
+</section>
+
+<section id="weeks">
+  <div class="shead">
+    <div>
+      <p class="kick"><i class="dot"></i>First two weeks</p>
+      <h2>These two weeks are for setting January up.</h2>
+    </div>
+    <p class="aside">Get the offer, the ads and the follow-up ready before January.</p>
+  </div>
+  <div class="card"><b>What you do</b><ul><li>Confirm the 28 days for 200 pounds offer, and agree the cashback and heart rate monitor structure.</li><li>Record new ads for the 28-day offer, speaking to your typical member: someone who doesn&#x27;t particularly like the gym, but wants to get stronger and fitter, with more energy for their kids or work, and wants support and accountability.</li><li>Start the weekly list of members who haven&#x27;t visited in 14 days, and call them.</li><li>Write down the follow-up steps for leads as you run them.</li></ul></div>
 </section>
 
 <section id="steps">
   <div class="shead">
     <div>
-      <p class="kick"><i class="dot"></i>6. Next steps</p>
+      <p class="kick"><i class="dot"></i>7. Next steps</p>
       <h2>What you do, month by month.</h2>
     </div>
-    <p class="aside">Every step below serves our focus: getting more new members.</p>
+    <p class="aside">Every step below serves our focus: keeping the members you have, and turning starters on the 200 pounds, 28-day offer into full-paying members.</p>
   </div>
-  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month's focus: every booking called</h3><div class="io"><b>What you do</b><ul><li>Once, this week: book your one-to-one with Lewis.</li><li>Once: decide who makes the day-before calls and the new lead calls.</li><li>Each day: call everyone booked for tomorrow. Anyone who misses gets a call to rebook.</li><li>Once: connect Stripe and turn on members in the software, so we can see joins and leavers.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month's focus: more people turning up</h3><div class="io"><b>What you do</b><ul><li>Each day: call every new lead within one working day, then the older leads, newest first.</li><li>Each day: the day-before calls carry on.</li><li>Every two weeks: a new ad live.</li><li>Each consultation: mark came, missed, and joined or not on the same day.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month's focus: turning starters into members</h3><div class="io"><b>What you do</b><ul><li>Each new starter: a conversation before their intro ends, to move them onto a membership.</li><li>Every week: the lead calls and day-before calls carry on.</li><li>28 February: count sign-ups against the target of 18.</li></ul></div></article></div>
-  
+  <div class="sols"><article class="card month now"><p class="when">December 2026</p><h3>This month&#x27;s focus: set January up</h3><div class="io"><b>What you do</b><ul><li>Wednesday 23 December: onboarding call with Lewis, 10:00 UK time.</li><li>Once: confirm the 28 days for 200 pounds offer and the cashback structure.</li><li>Once: record the new ads and set up the funnel for January.</li><li>Each cancellation request: a call with the member before their notice runs out.</li></ul></div></article><article class="card month"><p class="when">January 2027</p><h3>This month&#x27;s focus: the 28-day offer live, and every lead followed up</h3><div class="io"><b>What you do</b><ul><li>Once: launch the 28 days for 200 pounds offer.</li><li>Each day, at a set time: call every new lead, and follow up anyone who doesn&#x27;t book, turn up or join, for two weeks.</li><li>Each week: call members who haven&#x27;t visited in 14 days.</li><li>Each starter: a conversation before their 28 days end about becoming a full-paying member.</li><li>Once: finish writing down the sales and follow-up steps.</li><li>31 January: count members against 192.</li></ul></div></article><article class="card month"><p class="when">February 2027</p><h3>This month&#x27;s focus: keeping new members through their first 90 days</h3><div class="io"><b>What you do</b><ul><li>Every new member: check-ins at day 30, day 60 and day 90.</li><li>Each day: the lead calls and follow-ups carry on.</li><li>Every Thursday: join the Growth call.</li><li>28 February: count members against 204.</li></ul></div></article></div>
 </section>
 
 <section class="hero close" id="close">
-  <p class="kick"><i class="dot"></i>7. The message</p>
-  <h2>Plenty of people ask about BFT Greenwich, but most who book never turn up. If every person who books gets a call the day before, you&#x27;ll get far more new members from the ads you already run. That&#x27;s our focus.</h2>
+  <p class="kick"><i class="dot"></i>8. The message</p>
+  <h2>If we keep more of the members you have, go back to the 28 days for 200 pounds offer, and follow up every lead, BFT Greenwich reaches 250 members by 30 June 2027 and 200 full-paying members within 12 months.</h2>
 </section>
 
 <section class="review-end" id="review">
-  <p class="kick"><i class="dot"></i>8. Review date</p>
-  
+  <p class="kick"><i class="dot"></i>9. Review date</p>
   <div class="card">
     <p class="when">Thursday</p>
     <h3>11am. The Growth call, every week.</h3>
     <p>Bring last week&#x27;s three numbers: new members joining, members leaving, and revenue per member, plus the actions you did from this month&#x27;s list. We say whether each number is on its target. All times are UK time.</p>
   </div>
-  
-  <div class="shead">
-    <div>
-      <h2>A one-to-one with Lewis, Wednesday 17 March 2027, 09:00 UK time.</h2>
-    </div>
-    <p class="aside">We look again at the 6-month goal, and plan the next 90 days.</p>
-  </div>
+  <ol class="road"><li><small>Week 2 check-in</small><b>2 weeks</b><span>after the plan starts</span></li><li><small>Week 6 check-in</small><b>6 weeks</b><span>after the plan starts</span></li><li class="on"><small>90-day review</small><b class="word">A one-to-one with Lewis, around 23 March 2027.</b><span>We look again at the 6-month goal, and plan the next 90 days.</span></li></ol>
+  <p class="checkins-note">More calls early on, while the funnel is getting going.</p>
 </section>
 
 <footer class="foot">
   <details class="fold">
     <summary>Where these numbers come from</summary>
-    <ol><li>Grow Sales, 1 September to 30 November 2026 and 1 to 7 December 2026. Your ads, 1 September to 30 November 2026. Sign-up targets assume about half of bookings turning up. Figures in the targets table are targets, not forecasts.</li></ol>
+    <ol><li>Your starting numbers, filled in by 21 December 2026, and our call on 21 December 2026. You have 180 members, including 40 paused over Christmas, and 142 active today. 90 pay the full rate of 110 pounds every two weeks. Your price breakdown (20 at 80, 10 at 90, 40 at 95, 25 at 100 and 90 at 110 pounds every two weeks) adds up to 185 memberships and about 18,700 pounds every two weeks, about 40,517 pounds a month, about 219 pounds a membership. Last month&#x27;s revenue including extras was 43,579 pounds. Monthly expenses excluding your pay are 30,906 pounds, and you pay yourself 1,000 pounds a month. Average monthly revenue over the last 12 months was 33,333 pounds, with average profit of 5,663 pounds (17%). The monthly member targets hold December at 180, then add 12 a month from January (24 new members less 12 leaving), apart from April, which adds 10, reaching your 6-month goal of 250 by 30 June 2027. Your 12-month goal, 200 members paying the full rate, about 47,667 pounds a month from full-paying members alone, is yours. Your big goal, at least 10,000 pounds a month profit and 10,000 pounds a month take-home pay, is yours. Figures in the targets table are targets, not forecasts.</li></ol>
   </details>
   <div class="fbrand"><img src="/logo-white.png" alt="GymGrow" width="655" height="118" class="logo"></div>
-  <p>Prepared by Lewis Clare, GymGrow. Prepared 7 December 2026.</p>
+  <p>Prepared by Lewis Clare, GymGrow. Prepared 22 December 2026.</p>
 </footer>
 </main>
 <script>
@@ -127,6 +215,14 @@
   var old={ '#report':'#six', '#plan':'#message', '#goal':'#message', '#now':'#message', '#found':'#challenges', '#numbers':'#challenges', '#problems':'#challenges', '#next':'#solutions', '#tracker':'#solutions', '#months':'#steps', '#thursday':'#review', '#onetoone':'#review' };
   if(old[location.hash]) location.replace(old[location.hash]);
   else if(location.hash.indexOf('#report/')===0) location.replace('#six');
+  function openFold(){
+    var id=location.hash.slice(1);
+    var el=id&&document.getElementById(id);
+    if(!el) return;
+    var fold=el.querySelector('details');
+    if(fold) fold.open=true;
+  }
+  openFold();
   var links=[].slice.call(document.querySelectorAll('.jump a'));
   var ids=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
   function mark(){
@@ -141,7 +237,7 @@
     });
   }
   document.addEventListener('scroll', mark, {passive:true});
-  window.addEventListener('hashchange', function(){ setTimeout(mark, 60); });
+  window.addEventListener('hashchange', function(){ openFold(); setTimeout(mark, 60); });
   mark();
 })();
 </script>
